@@ -1,4 +1,6 @@
+from copy import copy
 from io import BytesIO
+from pathlib import Path
 from unittest.mock import patch
 from uuid import UUID, uuid4
 from zipfile import ZipFile
@@ -10,6 +12,7 @@ from openpyxl import Workbook
 from pypdf import PdfWriter
 from werkzeug.wrappers import Request
 
+from helpdesk.api import feedback_attachment as policy
 from helpdesk.api import remote_intake
 from helpdesk.test_utils import (
     create_customer,
@@ -36,6 +39,92 @@ class TestRemoteIntake(IntegrationTestCase):
         )
         request.start()
         self.addCleanup(request.stop)
+
+    def test_compound_attachment_streams(self):
+        # Tiny CFB containers with a Word FIB/table or an xlwt workbook.
+        # Negative fixtures add an inert VBA storage or EncryptionInfo stream.
+        fixture = Path(__file__).with_name("fixtures") / "feedback_compound.zip"
+        with ZipFile(fixture) as samples:
+            for ext, mime in (
+                ("doc", "application/msword"),
+                ("xls", "application/vnd.ms-excel"),
+            ):
+                valid = f"plain.{ext}"
+                self.assertEqual(
+                    policy.validate_attachment(valid, samples.read(valid)), mime
+                )
+                for marker in ("macro", "encrypted"):
+                    name = f"{marker}.{ext}"
+                    with (
+                        self.subTest(name=name),
+                        self.assertRaises(frappe.ValidationError),
+                    ):
+                        policy.validate_attachment(name, samples.read(name))
+
+    def test_package_checks_actual_member_sizes(self):
+        word = BytesIO()
+        WordDocument().save(word)
+        with ZipFile(word) as archive:
+            members = archive.infolist()
+        # Simulate a disagreeing directory entry without constructing a malformed ZIP.
+        entry = next(item for item in members if item.filename == "word/document.xml")
+        for difference in (-1, 1):
+            changed = copy(entry)
+            changed.file_size += difference
+            directory = [changed if member is entry else member for member in members]
+            with (
+                self.subTest(difference=difference),
+                patch.object(ZipFile, "infolist", return_value=directory),
+                self.assertRaises(frappe.ValidationError),
+            ):
+                policy.validate_attachment("case.docx", word.getvalue())
+        actual = sum(member.file_size for member in members)
+        with patch.object(policy, "PACKAGE_BYTES", actual):
+            self.assertEqual(
+                policy.validate_attachment("case.docx", word.getvalue()),
+                policy.MIME["docx"],
+            )
+        with (
+            patch.object(policy, "PACKAGE_BYTES", actual - 1),
+            self.assertRaises(frappe.ValidationError),
+        ):
+            policy.validate_attachment("case.docx", word.getvalue())
+
+    def test_package_rejects_traversal_and_embedded_members(self):
+        for name in ("../outside.txt", "word/embeddings/marker.txt"):
+            word = BytesIO()
+            WordDocument().save(word)
+            with ZipFile(word, "a") as archive:
+                archive.writestr(name, b"inert marker")
+            with self.subTest(name=name), self.assertRaises(frappe.ValidationError):
+                policy.validate_attachment("case.docx", word.getvalue())
+
+    def test_pdf_rejects_javascript_action(self):
+        output = BytesIO()
+        writer = PdfWriter()
+        writer.add_blank_page(width=72, height=72)
+        writer.add_js("")
+        writer.write(output)
+        with self.assertRaises(frappe.ValidationError):
+            policy.validate_attachment("case.pdf", output.getvalue())
+
+    def test_attachment_honors_site_extension_and_size_limits(self):
+        with patch.object(
+            frappe.local,
+            "system_settings",
+            {"allowed_file_extensions": "TXT", "max_file_size": 1},
+            create=True,
+        ):
+            self.assertEqual(
+                policy.validate_attachment("case.txt", b"x" * (1024 * 1024)),
+                "text/plain",
+            )
+            for name, data in (
+                ("case.log", b"x"),
+                ("case.txt", b"x" * (1024 * 1024 + 1)),
+            ):
+                with self.subTest(name=name), self.assertRaises(frappe.ValidationError):
+                    policy.validate_attachment(name, data)
 
     def test_office_attachments(self):
         pdf = BytesIO()

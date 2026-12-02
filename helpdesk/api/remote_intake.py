@@ -93,7 +93,7 @@ def submit_ticket(
         "HD Ticket Type", filters={"name": ticket_type, "disabled": 0}, limit=1
     ):
         frappe.throw(_("Select an active ticket type."))
-    files = _get_uploads(attachments or [], owner)
+    files = _get_uploads([] if attachments is None else attachments, owner)
     contact = _resolve_contact(email, _text(reporter.get("full_name"), 90))
     ticket = frappe.get_doc(
         {
@@ -244,7 +244,8 @@ def _resolve_contact(email: str, name: str) -> str:
 
 def _get_uploads(names: list[str], owner: str) -> list:
     if (
-        len(names) > FILE_LIMIT
+        not isinstance(names, list)
+        or len(names) > FILE_LIMIT
         or any(
             not isinstance(name, str) or not name or len(name) > 140 for name in names
         )

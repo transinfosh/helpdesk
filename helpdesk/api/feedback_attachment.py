@@ -3,9 +3,10 @@
 import re
 import struct
 import zlib
+from copy import copy
 from io import BytesIO
 from pathlib import PurePosixPath
-from zipfile import ZIP_DEFLATED, ZIP_STORED, BadZipFile, ZipFile
+from zipfile import ZIP_DEFLATED, ZIP_STORED, BadZipFile, ZipFile, ZipInfo
 
 import frappe
 from frappe import _
@@ -19,6 +20,7 @@ from pypdf.errors import PyPdfError
 
 FILE_LIMIT = 5
 FILE_BYTES = 10 * 1024 * 1024
+PACKAGE_BYTES = 64 * 1024 * 1024
 TOTAL_FILE_BYTES = 20 * 1024 * 1024
 IMAGE_FORMAT = {"png": "PNG", "jpg": "JPEG", "jpeg": "JPEG", "webp": "WEBP"}
 MIME = {
@@ -103,6 +105,27 @@ def validate_attachment(filename: str, data: bytes, mime: str = "") -> str:
     return MIME[ext]
 
 
+def _read_member(
+    archive: ZipFile, item: ZipInfo, remaining: int, content: BytesIO | None
+) -> int:
+    # ZipExtFile clips output to ZipInfo.file_size. Allow one extra byte so
+    # an understated directory entry cannot hide additional decompressed data.
+    probe = copy(item)
+    probe.file_size += 1
+    limit = min(remaining, item.file_size)
+    actual = 0
+    with archive.open(probe) as stream:
+        while chunk := stream.read(min(64 * 1024, limit - actual + 1)):
+            actual += len(chunk)
+            if actual > limit:
+                raise ValueError
+            if content is not None:
+                content.write(chunk)
+    if actual != item.file_size:
+        raise ValueError
+    return actual
+
+
 def validate_package(ext: str, data: bytes) -> None:
     if not data.startswith(b"PK\x03\x04"):
         raise ValueError
@@ -113,13 +136,17 @@ def validate_package(ext: str, data: bytes) -> None:
         if (
             len(members) > 2048
             or len(names) != len(members)
-            or sum(item.file_size for item in members) > 64 * 1024 * 1024
+            or sum(item.file_size for item in members) > PACKAGE_BYTES
         ):
             raise ValueError
+        required = {
+            name: BytesIO() for name in ("[Content_Types].xml", "_rels/.rels", part)
+        }
+        remaining = PACKAGE_BYTES
         for item in members:
             name = item.filename.lower()
             if (
-                item.flag_bits & 1
+                item.flag_bits & 0x61  # encrypted, patched, or strongly encrypted
                 or item.compress_type not in (ZIP_STORED, ZIP_DEFLATED)
                 or name.startswith("/")
                 or "\\" in name
@@ -129,12 +156,13 @@ def validate_package(ext: str, data: bytes) -> None:
                 or "/embeddings/" in name
             ):
                 raise ValueError
-        if archive.testzip() is not None:
-            raise ValueError
+            remaining -= _read_member(
+                archive, item, remaining, required.get(item.filename)
+            )
         parser = etree.XMLParser(
             resolve_entities=False, no_network=True, load_dtd=False
         )
-        manifest = etree.fromstring(archive.read("[Content_Types].xml"), parser)
+        manifest = etree.fromstring(required["[Content_Types].xml"].getvalue(), parser)
         if (
             manifest.tag
             != "{http://schemas.openxmlformats.org/package/2006/content-types}Types"
@@ -150,7 +178,7 @@ def validate_package(ext: str, data: bytes) -> None:
                 declarations.append(kind)
         if declarations != [expected]:
             raise ValueError
-        rels = etree.fromstring(archive.read("_rels/.rels"), parser)
+        rels = etree.fromstring(required["_rels/.rels"].getvalue(), parser)
         if (
             rels.tag
             != "{http://schemas.openxmlformats.org/package/2006/relationships}Relationships"
@@ -168,7 +196,7 @@ def validate_package(ext: str, data: bytes) -> None:
         ]
         if targets != [part]:
             raise ValueError
-        main = etree.fromstring(archive.read(part), parser)
+        main = etree.fromstring(required[part].getvalue(), parser)
         namespace = "wordprocessingml" if ext == "docx" else "spreadsheetml"
         if main.tag not in (
             f"{{http://schemas.openxmlformats.org/{namespace}/2006/main}}{root_name}",

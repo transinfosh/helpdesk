@@ -423,6 +423,75 @@ class TestRemoteIntake(IntegrationTestCase):
             self.assertEqual(counts[0], counts[1])
             print(f"Remote intake list SQL (1 vs 5 rows, active Agent): {counts}")
 
+    def submit_as_reporter(self, email):
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            frappe.set_user(self.agent)
+            return remote_intake.submit_ticket(
+                "Reporter contact", "", self.customer, {"email": email}, str(uuid4())
+            )["name"]
+
+    def test_repeat_internal_reporter_with_distinct_login_and_email(self):
+        # Use a fresh address on this transaction's Administrator fixture.
+        frappe.db.set_value("User", "Administrator", "email", self.reporter)
+        for _ in range(2):
+            ticket = self.submit_as_reporter(self.reporter)
+            raised_by, contact = frappe.db.get_value(
+                "HD Ticket", ticket, ["raised_by", "contact"]
+            )
+            self.assertEqual(raised_by, self.reporter)
+            self.assertFalse(contact)
+        self.assertFalse(frappe.db.exists("Contact", {"email_id": self.reporter}))
+
+        # An existing primary-email contact is auto-linked by Contact.validate.
+        contact = frappe.get_doc(
+            {
+                "doctype": "Contact",
+                "first_name": "Internal Reporter",
+                "email_ids": [{"email_id": self.reporter, "is_primary": 1}],
+            }
+        ).insert()
+        self.assertEqual(contact.user, "Administrator")
+        for linked_user in ("Administrator", None):
+            frappe.db.set_value("Contact", contact.name, "user", linked_user)
+            for _ in range(2):
+                ticket = self.submit_as_reporter(self.reporter)
+                self.assertEqual(
+                    frappe.db.get_value("HD Ticket", ticket, "contact"), contact.name
+                )
+            self.assertEqual(
+                frappe.db.get_value("Contact", contact.name, "user"), linked_user
+            )
+
+    def test_repeat_internal_reporter_with_email_login(self):
+        reporter = make_remote_intake_agent()
+        contact = frappe.db.get_value("Contact", {"email_id": reporter}, "name")
+        for _ in range(2):
+            ticket = self.submit_as_reporter(reporter)
+            raised_by, ticket_contact = frappe.db.get_value(
+                "HD Ticket", ticket, ["raised_by", "contact"]
+            )
+            self.assertEqual(raised_by, reporter)
+            self.assertEqual(ticket_contact or None, contact)
+
+    def test_rejects_disabled_ambiguous_and_mismatched_reporters(self):
+        reporter = make_contact("reporter-identity")
+        email = reporter["user"]
+        frappe.db.set_value("User", email, "enabled", 0)
+        with self.assertRaises(frappe.ValidationError):
+            self.submit_as_reporter(email)
+        frappe.db.set_value("User", email, "enabled", 1)
+        admin_email = frappe.db.get_value("User", "Administrator", "email")
+        frappe.db.set_value("User", "Administrator", "email", email)
+        with self.assertRaises(frappe.ValidationError):
+            self.submit_as_reporter(email)
+        frappe.db.set_value("User", "Administrator", "email", admin_email)
+        frappe.db.set_value("Contact", reporter["contact"], "user", "Administrator")
+        with self.assertRaises(frappe.ValidationError):
+            self.submit_as_reporter(email)
+        self.assertFalse(frappe.db.exists("HD Ticket", {"raised_by": email}))
+
     def test_links_existing_website_user_without_opening_a_portal_account(self):
         reporter = frappe.get_doc(
             {

@@ -207,31 +207,40 @@ def _reporter_email(owner: str, raw_email: str | None, raw_username: str | None)
     return f"{_digest(owner, username)[:32]}@{_digest(owner)[:24]}.feedback"
 
 
-def _resolve_contact(email: str, name: str) -> str:
-    account = frappe.db.get_value(
-        "User", email, ["name", "enabled", "user_type"], as_dict=True
+def _resolve_contact(email: str, name: str) -> str | None:
+    accounts = frappe.db.get_values(
+        "User",
+        {"email": email},
+        ["name", "enabled", "user_type"],
+        as_dict=True,
+        limit=2,
     )
-    if account and (not account.enabled or account.user_type != "Website User"):
+    if len(accounts) > 1:
+        frappe.throw(_("The reporter email matches multiple Helpdesk accounts."))
+    account = accounts[0] if accounts else None
+    if account and (
+        not account.enabled or account.user_type not in ("Website User", "System User")
+    ):
         frappe.throw(
             _("The reporter email is already used by an incompatible Helpdesk account.")
         )
-    existing = frappe.db.get_value(
-        "Contact",
-        {"email_id": email},
-        ["name", "user"],
-        as_dict=True,
-        order_by="creation asc, name asc",
+    contact_name = frappe.db.get_value(
+        "Contact", {"email_id": email}, "name", order_by="creation asc, name asc"
     )
-    if existing:
-        contact = frappe.get_doc("Contact", existing.name, check_permission="read")
-        if existing.user and (not account or existing.user != account.name):
+    if contact_name:
+        contact = frappe.get_doc("Contact", contact_name, check_permission="read")
+        if contact.user and (not account or contact.user != account.name):
             frappe.throw(
                 _("The reporter email is already linked to another Helpdesk account.")
             )
-        if account and not existing.user:
+        if account and account.user_type == "Website User" and not contact.user:
             contact.user = account.name
             contact.save()
         return contact.name
+
+    # Contact.validate would link a new contact to this internal login by email.
+    if account and account.user_type == "System User":
+        return None
 
     contact = frappe.new_doc("Contact")
     contact.first_name = name or email.split("@", 1)[0]

@@ -6863,3 +6863,7 @@ msgstr "反馈附件超过大小限制或为空文件。"
 #: api/remote_intake.py:271
 msgid "Feedback attachments must be 20 MiB or smaller in total."
 msgstr "反馈附件总大小不得超过 20 MiB。"
+
+#: api/remote_intake.py:219
+msgid "The reporter email matches multiple Helpdesk accounts."
+msgstr "反馈人邮箱与多个服务台账号匹配。"

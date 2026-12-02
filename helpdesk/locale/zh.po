@@ -6839,3 +6839,11 @@ msgstr "诊断信息"
 #: DocType: HD Ticket
 msgid "Remote Submission Key"
 msgstr "远程提交标识"
+
+#: helpdesk/api/remote_intake.py:324
+msgid "Recent Console Errors"
+msgstr "近期控制台错误"
+
+#: helpdesk/api/remote_intake.py:325
+msgid "Recent Console Warnings"
+msgstr "近期控制台警告"

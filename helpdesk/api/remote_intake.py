@@ -21,6 +21,19 @@ TOTAL_FILE_BYTES = 9 * 1024 * 1024
 IMAGE_PIXELS = 25_000_000
 TICKET_FIELDS = ("name", "status", "subject", "creation")
 DIAGNOSTIC_FIELDS = ("url", "route", "doctype", "docname", "viewport", "user_agent")
+CONSOLE_DIAGNOSTIC_LIMITS = {"console_errors": 5, "console_warnings": 3}
+CONSOLE_ENTRY_LIMIT = 160
+CONSOLE_LINE_BREAK = re.compile(r"[\r\n\u2028\u2029]")
+CONSOLE_URL = re.compile(r"(?:[\w+.-]+://|(?<!\w)/)[^\s<>\"'`]+")
+CONSOLE_EMAIL = re.compile(r"[\w.!#$%&'*+/=?^`{|}~-]+@[\w-]+(?:\.[\w-]+)+")
+CONSOLE_SECRET = re.compile(
+    r"\b(?:bearer|basic|token)\s+[\w.+/=:~-]+"
+    r"|\b(?:api[-_ ]?(?:key|secret)|access[-_ ]?token|refresh[-_ ]?token|csrf[-_ ]?token"
+    r"|password|passwd|secret|token|session[-_ ]?id|sid)[\"']?\s*[:=]\s*"
+    r"(?:\"[^\"\n]*\"|'[^'\n]*'|[^\s,;<>\]}]+)"
+    r"|\beyJ[\w-]+\.[\w-]+\.[\w-]+",
+    re.IGNORECASE,
+)
 
 
 @frappe.whitelist(methods=["GET"])
@@ -307,7 +320,34 @@ def _description(
     if lines:
         parts.append(f"<p><strong>{escape(_('Diagnostics'))}</strong></p>")
         parts.append("<pre>" + escape("\n".join(lines)) + "</pre>")
+    for field, label in (
+        ("console_errors", _("Recent Console Errors")),
+        ("console_warnings", _("Recent Console Warnings")),
+    ):
+        if messages := _console_lines(diagnostics.get(field), CONSOLE_DIAGNOSTIC_LIMITS[field]):
+            parts.append(f"<p><strong>{escape(label)}</strong></p>")
+            parts.append("<pre>" + escape("\n".join(messages)) + "</pre>")
     return "".join(parts)
+
+
+def _console_lines(value: object, limit: int) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    lines = []
+    for raw in value[:limit]:
+        if not isinstance(raw, str):
+            continue
+        line = CONSOLE_LINE_BREAK.split(raw[:4000], maxsplit=1)[0]
+        line = CONSOLE_URL.sub(
+            lambda match: re.sub(r"(://)[^/]*@", r"\1", re.split(r"[?#]", match[0], maxsplit=1)[0]),
+            line,
+        )
+        line = CONSOLE_SECRET.sub("[redacted]", line)
+        line = CONSOLE_EMAIL.sub("[redacted]", line)
+        line = "".join(char for char in line if char.isprintable()).strip()
+        if line:
+            lines.append(line[:CONSOLE_ENTRY_LIMIT])
+    return lines
 
 
 def _diagnostic_url(value: str) -> str:

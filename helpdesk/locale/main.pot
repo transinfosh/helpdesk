@@ -10105,3 +10105,10 @@ msgstr ""
 msgid "{0}/10 steps"
 msgstr ""
 
+#: helpdesk/api/remote_intake.py:324
+msgid "Recent Console Errors"
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:325
+msgid "Recent Console Warnings"
+msgstr ""

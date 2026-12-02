@@ -114,6 +114,36 @@ class TestRemoteIntake(IntegrationTestCase):
                     str(first["name"]), self.customer, "someone@example.net"
                 )
 
+    def test_console_diagnostics_are_redacted_and_html_escaped(self):
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            frappe.set_user(self.agent)
+            ticket = remote_intake.submit_ticket(
+                "Console diagnostics",
+                "Reported a problem",
+                self.customer,
+                {"email": self.reporter},
+                str(uuid4()),
+                diagnostics={
+                    "errors": ["Script error 42"],
+                    "console_errors": [
+                        "<img> https://example.net/desk#private user@example.net\nstack frame",
+                    ],
+                    "console_warnings": ["token key:secret", "second", "third", "too many"],
+                },
+            )
+        frappe.set_user("Administrator")
+        description = frappe.get_doc("HD Ticket", ticket["name"]).description
+        self.assertIn("Script error 42", description)
+        self.assertIn("&lt;img&gt; https://example.net/desk [redacted]", description)
+        self.assertIn("second", description)
+        self.assertNotIn("<img>", description)
+        self.assertNotIn("private", description)
+        self.assertNotIn("stack frame", description)
+        self.assertNotIn("key:secret", description)
+        self.assertNotIn("too many", description)
+
     def test_detail_includes_reporter_and_customer_replies_only(self):
         with patch.dict(
             frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}

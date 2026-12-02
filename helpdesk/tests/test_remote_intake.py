@@ -1,8 +1,13 @@
+from io import BytesIO
 from unittest.mock import patch
 from uuid import UUID, uuid4
+from zipfile import ZipFile
 
 import frappe
+from docx import Document as WordDocument
 from frappe.tests import IntegrationTestCase
+from openpyxl import Workbook
+from pypdf import PdfWriter
 from werkzeug.wrappers import Request
 
 from helpdesk.api import remote_intake
@@ -31,6 +36,95 @@ class TestRemoteIntake(IntegrationTestCase):
         )
         request.start()
         self.addCleanup(request.stop)
+
+    def test_office_attachments(self):
+        pdf = BytesIO()
+        writer = PdfWriter()
+        writer.add_blank_page(width=72, height=72)
+        writer.write(pdf)
+        word = BytesIO()
+        WordDocument().save(word)
+        spreadsheet = BytesIO()
+        Workbook().save(spreadsheet)
+        files = [
+            ("report.pdf", pdf.getvalue()), ("notes.docx", word.getvalue()), ("log.txt", b"checked"),
+            ("table.xlsx", spreadsheet.getvalue()), ("data.csv", b"invoice,total\nA,10"),
+        ]
+
+        frappe.set_user(self.agent)
+        uploads = [
+            frappe.get_doc(
+                {"doctype": "File", "file_name": name, "content": data, "is_private": 1}
+            ).insert()
+            for name, data in files
+        ]
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            ticket = remote_intake.submit_ticket(
+                "Attachments",
+                "",
+                self.customer,
+                {"email": self.reporter},
+                str(uuid4()),
+                attachments=[upload.name for upload in uploads],
+            )
+        for upload in uploads:
+            upload.reload()
+            self.assertEqual(
+                (
+                    upload.is_private,
+                    upload.attached_to_doctype,
+                    upload.attached_to_name,
+                ),
+                (1, "HD Ticket", str(ticket["name"])),
+            )
+
+    def test_rejects_unsafe_attachment_types(self):
+        word = BytesIO()
+        WordDocument().save(word)
+        with ZipFile(word, "a") as archive:
+            archive.writestr("word/vbaProject.bin", b"fixture marker")
+        encrypted = BytesIO()
+        writer = PdfWriter()
+        writer.add_blank_page(width=72, height=72)
+        writer.encrypt("test")
+        writer.write(encrypted)
+        for name, data in (
+            ("encrypted.pdf", encrypted.getvalue()),
+            ("macro.docx", word.getvalue()),
+            ("drawing.svg", b"<svg/>"),
+            ("page.html", b"<html>"),
+            ("book.xlsx", b"fake"),
+            ("note.txt", b"<script>"),
+            ("note.log", b"bad\x00log"),
+        ):
+            with self.subTest(name=name):
+                frappe.set_user(self.agent)
+                upload = frappe.get_doc(
+                    {
+                        "doctype": "File",
+                        "file_name": name,
+                        "content": data,
+                        "is_private": 1,
+                    }
+                ).insert()
+                with (
+                    patch.dict(
+                        frappe.conf,
+                        helpdesk_remote_intake_customers={self.agent: self.customer},
+                    ),
+                    self.assertRaises(frappe.ValidationError),
+                ):
+                    remote_intake.submit_ticket(
+                        "Invalid",
+                        "",
+                        self.customer,
+                        {"email": self.reporter},
+                        str(uuid4()),
+                        attachments=[upload.name],
+                    )
+                self.assertFalse(upload.reload().attached_to_name)
 
     def test_unbound_agent_cannot_use_remote_intake(self):
         frappe.set_user(self.agent)

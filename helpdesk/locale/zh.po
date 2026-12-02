@@ -6847,3 +6847,19 @@ msgstr "近期控制台错误"
 #: helpdesk/api/remote_intake.py:325
 msgid "Recent Console Warnings"
 msgstr "近期控制台警告"
+
+#: api/feedback_attachment.py:53
+msgid "This feedback attachment type is not allowed."
+msgstr "不允许上传此类型的反馈附件。"
+
+#: api/feedback_attachment.py:61 api/feedback_attachment.py:96
+msgid "The attachment type does not match its contents."
+msgstr "附件类型与内容不符。"
+
+#: api/feedback_attachment.py:56
+msgid "The feedback attachment exceeds the file size limit or is empty."
+msgstr "反馈附件超过大小限制或为空文件。"
+
+#: api/remote_intake.py:271
+msgid "Feedback attachments must be 20 MiB or smaller in total."
+msgstr "反馈附件总大小不得超过 20 MiB。"

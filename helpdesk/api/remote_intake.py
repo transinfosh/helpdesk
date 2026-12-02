@@ -4,7 +4,7 @@ import hashlib
 import re
 from email.utils import getaddresses
 from html import escape
-from io import BytesIO
+from pathlib import Path
 from urllib.parse import urlsplit
 from uuid import UUID
 
@@ -12,13 +12,15 @@ import frappe
 from bs4 import BeautifulSoup
 from frappe import _
 from frappe.utils import cint, validate_email_address
-from PIL import Image
+
+from helpdesk.api.feedback_attachment import (
+    FILE_BYTES,
+    FILE_LIMIT,
+    TOTAL_FILE_BYTES,
+    validate_attachment,
+)
 
 ORIGIN = "remote-desk-widget"
-FILE_LIMIT = 3
-FILE_BYTES = 4 * 1024 * 1024
-TOTAL_FILE_BYTES = 9 * 1024 * 1024
-IMAGE_PIXELS = 25_000_000
 TICKET_FIELDS = ("name", "status", "subject", "creation")
 DIAGNOSTIC_FIELDS = ("url", "route", "doctype", "docname", "viewport", "user_agent")
 CONSOLE_DIAGNOSTIC_LIMITS = {"console_errors": 5, "console_warnings": 3}
@@ -265,26 +267,16 @@ def _get_uploads(names: list[str], owner: str) -> list:
             frappe.throw(_("Invalid feedback attachments."))
         upload.validate_file_path()
         upload.validate_file_url()
-        with open(upload.get_full_path(), "rb") as image_file:
-            data = image_file.read(FILE_BYTES + 1)
+        if Path(upload.file_url).suffix.lower() != Path(upload.file_name).suffix.lower():
+            frappe.throw(_("Invalid feedback attachments."))
+        with open(upload.get_full_path(), "rb") as attachment_file:
+            data = attachment_file.read(FILE_BYTES + 1)
         total += len(data)
         if total > TOTAL_FILE_BYTES:
-            frappe.throw(_("Feedback screenshots must be 9 MB or smaller in total."))
-        _validate_image(data)
+            frappe.throw(_("Feedback attachments must be 20 MiB or smaller in total."))
+        validate_attachment(upload.file_name, data)
         uploads.append(upload)
     return uploads
-
-
-def _validate_image(data: bytes) -> None:
-    if not data or len(data) > FILE_BYTES:
-        frappe.throw(_("Each feedback screenshot must be 4 MB or smaller."))
-    try:
-        with Image.open(BytesIO(data), formats=("PNG", "JPEG", "WEBP")) as image:
-            if image.width * image.height > IMAGE_PIXELS:
-                frappe.throw(_("The screenshot dimensions are too large."))
-            image.load()
-    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
-        frappe.throw(_("Upload a valid PNG, JPEG, or WebP screenshot."))
 
 
 def _description(

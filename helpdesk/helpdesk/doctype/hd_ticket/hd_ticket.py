@@ -24,7 +24,7 @@ from frappe.utils import (
 from frappe.utils.html_utils import sanitize_html
 from pypika.functions import Count
 from pypika.queries import Query
-from pypika.terms import Criterion
+from pypika.terms import Criterion, LiteralValue
 
 from helpdesk.consts import SERVER_COMPUTED_FIELDS, TICKET_INTERNAL_FIELD_PERMLEVEL
 from helpdesk.helpdesk.doctype.hd_customer.hd_customer import is_customer_manager
@@ -48,6 +48,7 @@ from helpdesk.utils import (
     is_admin,
     is_agent,
     publish_event,
+    ticket_assigned_to,
 )
 
 from ..hd_service_level_agreement.utils import get_sla
@@ -452,7 +453,7 @@ class HDTicket(Document, CustomerEditController):
         )
 
     def generate_key(self):
-        self.key = uuid.uuid4()
+        self.key = str(uuid.uuid4())
 
     def remove_assignment_if_not_in_team(self):
         """
@@ -1583,9 +1584,13 @@ def _agent_query(user: str) -> str | None:
             query += " OR (`tabHD Ticket`.agent_group is null)"
         return query
 
-    query += " OR (JSON_SEARCH(`tabHD Ticket`._assign, 'all', {u}) IS NOT NULL)".format(
-        u=frappe.db.escape(user)
+    ticket = frappe.qb.DocType("HD Ticket")
+    assignment = ticket_assigned_to(ticket, LiteralValue(frappe.db.escape(user)))
+    assignment_sql = assignment.get_sql(
+        quote_char='"' if frappe.db.db_type == "postgres" else "`",
+        with_namespace=True,
     )
+    query += f" OR ({assignment_sql})"
     team_names = [t.get("team_name") for t in teams]
     if team_names:
         query += " OR (" + _build_in_clause("agent_group", team_names) + ")"

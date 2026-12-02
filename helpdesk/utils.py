@@ -1,6 +1,5 @@
 import functools
 import json
-import re
 
 import frappe
 import phonenumbers
@@ -8,15 +7,28 @@ from bs4 import BeautifulSoup
 from frappe import _
 from frappe.model.document import Document
 from frappe.query_builder import Order
+from frappe.query_builder.functions import Function
+from frappe.query_builder.terms import ParameterizedValueWrapper
 from frappe.realtime import get_site_room
 from frappe.utils import floor
 from frappe.utils.safe_exec import get_safe_globals
 from frappe.utils.telemetry import capture as _capture
 from phonenumbers import NumberParseException
 from phonenumbers import PhoneNumberFormat as PNF
-from pypika.functions import Replace
+from pypika.functions import Cast, NullIf, Replace
+from pypika.terms import Term
 
 CUSTOMER_PORTAL_ROOT = "/help"
+
+
+def ticket_assigned_to(ticket, user):
+    user = Term.wrap_constant(user, wrapper_cls=ParameterizedValueWrapper)
+    if frappe.db.db_type == "postgres":
+        # Frappe stores assignments as JSON text and clears the column to an empty string.
+        assignments = Cast(NullIf(ticket._assign, ""), "JSONB")
+        return Function("JSONB_EXISTS", assignments, user)
+
+    return Function("JSON_SEARCH", ticket._assign, "one", user).isnotnull()
 
 
 def check_permissions(doctype, parent, doc=None):
@@ -147,23 +159,6 @@ def extract_mentions(html):
             frappe._dict(full_name=d.get("data-label"), email=d.get("data-id"))
         )
     return mentions
-
-
-def alphanumeric_to_int(s: str) -> int | None:
-    """
-    Get int from alphanumeric string, using regex
-    String example: "foo-123" -> 123
-
-
-    :param s: Alphanumeric string to be searched for
-    :return: Integer if a number is found
-    """
-    s = re.search(r"\d+", s)
-
-    if not s:
-        return
-
-    return int(s.group(0))
 
 
 def get_context(d: Document) -> dict:

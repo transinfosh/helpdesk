@@ -651,7 +651,7 @@ def get_categories() -> list[dict]:
 
 def _get_categories(with_creators: bool = False) -> list[dict]:
     counts, authors, updated = {}, {}, {}
-    for category, author, total, modified in frappe.get_all(
+    query = frappe.qb.get_query(
         "HD Article",
         filters=make_article_filters(category=["is", "set"]),
         fields=[
@@ -661,9 +661,8 @@ def _get_categories(with_creators: bool = False) -> list[dict]:
             {"MAX": "modified", "as": "modified"},
         ],
         group_by="category, author",
-        order_by="total desc",
-        as_list=True,
-    ):
+    ).orderby(frappe.qb.Field("total"), order=frappe.qb.desc)
+    for category, author, total, modified in query.run():
         counts[category] = counts.get(category, 0) + total
         authors.setdefault(category, []).append(author)
         updated[category] = max(updated.get(category, modified), modified)

@@ -26,7 +26,7 @@ def get_sla(ticket: Document) -> frappe._dict | None:
     q = (
         frappe.qb.from_(QBSla)
         .select(QBSla.name, QBSla.condition, QBSla.default_sla)
-        .where(QBSla.enabled == True)
+        .where(QBSla.enabled == 1)
         .where(Criterion.any([QBSla.start_date.isnull(), QBSla.start_date <= now]))
         .where(Criterion.any([QBSla.end_date.isnull(), QBSla.end_date >= now]))
         .orderby(QBSla.default_sla)  # the Default SLA is considered last

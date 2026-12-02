@@ -7,8 +7,9 @@ from frappe import _
 from frappe.query_builder import DocType
 from frappe.query_builder.functions import Avg, Count, Function
 from pypika import Case
+from pypika.functions import NullIf
 
-from helpdesk.utils import agent_only, is_frappe_version
+from helpdesk.utils import agent_only, is_frappe_version, ticket_assigned_to
 
 HD_TICKET = "HD Ticket"
 
@@ -17,8 +18,6 @@ COUNT_NAME = (
     if is_frappe_version("16", above=True)
     else "count(name) as count"
 )
-
-COUNT_DESC = "count desc"
 
 
 @frappe.whitelist()
@@ -110,12 +109,7 @@ class HelpdeskDashboard:
         if self.team:
             conds.append(self.ticket.agent_group == self.team)
         if self.agent:
-            # Pass args to Function(...) directly. ParameterizedFunction is not callable.
-            conds.append(
-                Function(
-                    "JSON_SEARCH", self.ticket._assign, "one", self.agent
-                ).isnotnull()
-            )
+            conds.append(ticket_assigned_to(self.ticket, self.agent))
         return conds
 
     def _get_case(self, start, end, value, func, extra_cond=None, date_field=None):
@@ -321,9 +315,12 @@ class HelpdeskDashboard:
                         )
                         .else_(None)
                     )
-                    * 100
-                    / Count(
-                        Case().when(sla_resolved_cond, self.ticket.name).else_(None)
+                    * 100.0
+                    / NullIf(
+                        Count(
+                            Case().when(sla_resolved_cond, self.ticket.name).else_(None)
+                        ),
+                        0,
                     )
                 ).as_(sla_fulfilled_status),
             )
@@ -441,16 +438,13 @@ class HelpdeskDashboard:
 
         query = (
             frappe.qb.from_(self.ticket)
-            .select(
-                Count(self.ticket.name).as_("total_tickets"),
-                Function("DATEDIFF", self.to_date_next, self.from_date).as_("days"),
-            )
+            .select(Count(self.ticket.name).as_("total_tickets"))
             .where(base_cond)
         )
 
         result = query.run(as_dict=True)
         total_tickets = result[0].total_tickets or 0
-        days = result[0].days or 1
+        days = self.period_days or 1
         return total_tickets / days
 
 
@@ -478,13 +472,7 @@ def get_team_chart_data(
     """
     Get team chart data for the dashboard.
     """
-    result = frappe.get_all(
-        HD_TICKET,
-        fields=["agent_group as team", COUNT_NAME],
-        filters=filters,
-        group_by="agent_group",
-        order_by=COUNT_DESC,
-    )
+    result = _get_ticket_breakdown("agent_group", "team", filters)
     for r in result:
         if not r.team:
             r.team = _("No Team")
@@ -517,13 +505,7 @@ def get_ticket_type_chart_data(
     """
     Get ticket type chart data for the dashboard.
     """
-    result = frappe.get_all(
-        HD_TICKET,
-        fields=["ticket_type as type", COUNT_NAME],
-        filters=filters,
-        group_by="ticket_type",
-        order_by=COUNT_DESC,
-    )
+    result = _get_ticket_breakdown("ticket_type", "type", filters)
     # based on length show different chart, if len greater than 5 then show pie chart else bar chart
     if len(result) < 7:
         return get_pie_chart_config(
@@ -553,13 +535,7 @@ def get_ticket_priority_chart_data(
     """
     Get ticket priority chart data for the dashboard.
     """
-    result = frappe.get_all(
-        HD_TICKET,
-        fields=["priority as priority", COUNT_NAME],
-        filters=filters,
-        group_by="priority",
-        order_by=COUNT_DESC,
-    )
+    result = _get_ticket_breakdown("priority", "priority", filters)
     # based on length show different chart, if len greater than 5 then show pie chart else bar chart
     if len(result) < 7:
         return get_pie_chart_config(
@@ -589,12 +565,8 @@ def get_ticket_channel_chart_data(
     """
     Get ticket channel chart data for the dashboard.
     """
-    result = frappe.get_all(
-        HD_TICKET,
-        fields=["via_customer_portal as channel ", COUNT_NAME],
-        filters=filters,
-        group_by="via_customer_portal",
-        order_by="via_customer_portal desc",
+    result = _get_ticket_breakdown(
+        "via_customer_portal", "channel", filters, sort_by="channel"
     )
 
     for row in result:
@@ -607,6 +579,20 @@ def get_ticket_channel_chart_data(
         _("Percentage of total tickets by channel"),
         "channel",
         "count",
+    )
+
+
+def _get_ticket_breakdown(field, alias, filters, sort_by="count"):
+    return (
+        frappe.qb.get_query(
+            HD_TICKET,
+            fields=[frappe.qb.DocType(HD_TICKET)[field].as_(alias), COUNT_NAME],
+            filters=filters,
+            group_by=field,
+            db_query_compat=True,
+        )
+        .orderby(frappe.qb.Field(sort_by), order=frappe.qb.desc)
+        .run(as_dict=True)
     )
 
 

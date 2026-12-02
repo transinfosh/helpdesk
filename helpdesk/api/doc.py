@@ -1,5 +1,6 @@
 import frappe
 from frappe import _
+from frappe.database.query import Engine
 from frappe.desk.form.assign_to import set_status
 from frappe.model import no_value_fields
 from frappe.model.document import get_controller
@@ -249,9 +250,13 @@ def get_list_data(
         "columns": columns,
         "rows": rows,
         "fields": fields if doctype == "HD Ticket" else [],
-        "total_count": frappe.get_list(doctype, fields=[COUNT_NAME], filters=filters)[
-            0
-        ].get("count", 0),
+        "total_count": frappe.qb.get_query(
+            doctype,
+            fields=[COUNT_NAME],
+            filters=filters,
+            db_query_compat=True,
+            ignore_permissions=False,
+        ).run(pluck=True)[0],
         "row_count": len(data),
         "group_by_field": group_by_field,
         "view_type": view_type,
@@ -563,15 +568,24 @@ def get_grouped_list(
     handle_at_me_support(filters)
     handle_assigned_on_filter(filters, doctype)
     handle_category_filter(filters, doctype)
-    return frappe.get_list(
+    return _grouped_query(
         doctype,
         fields=frappe.parse_json(fields),
         filters=filters,
         group_by=group_by,
         order_by=order_by,
-        limit_start=limit_start,
-        limit_page_length=limit_page_length,
-    )
+        offset=limit_start,
+        limit=limit_page_length,
+    ).run(as_dict=True)
+
+
+def _grouped_query(doctype: str, *, order_by: str | None, **kwargs):
+    engine = Engine()
+    engine.get_query(doctype, ignore_permissions=False, db_query_compat=True, **kwargs)
+    # The framework drops all grouped ORDER BY clauses on PostgreSQL.
+    # Apply the validated sort before the database handles pagination.
+    engine.apply_order_by(order_by or kwargs.get("group_by"))
+    return engine.query
 
 
 @frappe.whitelist()
@@ -585,7 +599,88 @@ def export_grouped_list(doctype: str, filters: str | list | dict | None = None):
     handle_assigned_on_filter(filters, doctype)
     handle_category_filter(filters, doctype)
     frappe.form_dict.update(doctype=doctype, filters=filters)
+    if frappe.db.db_type == "postgres" and frappe.form_dict.get("group_by"):
+        return _export_grouped_query()
     return export_query()
+
+
+def _export_grouped_query():
+    from frappe.core.doctype.access_log.access_log import make_access_log
+    from frappe.desk.reportview import (
+        append_totals_row,
+        get_field_info,
+        get_form_params,
+        handle_duration_fieldtype_values,
+    )
+    from frappe.desk.utils import get_csv_bytes, pop_csv_params, provide_binary_file
+    from frappe.permissions import can_export
+    from frappe.utils.xlsxutils import get_default_xlsx_styles, handle_html, make_xlsx
+
+    args = get_form_params()
+    csv_params = pop_csv_params(args)
+    doctype = args.doctype
+    owner_only = not can_export(doctype)
+    if owner_only:
+        can_export(doctype, is_owner=True, raise_exception=True)
+
+    # Report export appends owner for its permission check. Grouped rows need
+    # an aggregate instead, without splitting one group into multiple owners.
+    fields = [*args.fields, {"MIN": "owner", "as": "_group_owner"}]
+    if owner_only:
+        fields.append({"MAX": "owner", "as": "_group_last_owner"})
+    rows = _grouped_query(
+        doctype,
+        fields=fields,
+        filters=args.filters,
+        or_filters=args.or_filters,
+        group_by=args.group_by,
+        order_by=args.order_by,
+    ).run()
+    if owner_only:
+        if any(row[-2:] != (frappe.session.user, frappe.session.user) for row in rows):
+            frappe.throw(
+                _("You are not allowed to export {} doctype").format(doctype),
+                frappe.PermissionError,
+            )
+        rows = [row[:-1] for row in rows]
+
+    make_access_log(
+        doctype=doctype,
+        file_type=args.file_format_type,
+        report_name=args.report_name,
+        filters=args.filters,
+    )
+    if args.add_totals_row == "1":
+        rows = append_totals_row(rows)
+    output_fields = [*args.fields, "owner"]
+    field_info = get_field_info(output_fields, doctype)
+    labels = [_("Sr"), *(field["label"] for field in field_info)]
+    if args.translate_values == "1" and frappe.local.lang != "en":
+        rows = [
+            [
+                _(value) if field["translatable"] else value
+                for field, value in zip(field_info, row, strict=True)
+            ]
+            for row in rows
+        ]
+    data = [labels, *[[index, *row] for index, row in enumerate(rows, start=1)]]
+    data = handle_duration_fieldtype_values(doctype, data, output_fields)
+    title = _(args.title or doctype)
+    if args.file_format_type == "CSV":
+        data = [
+            [handle_html(value) if isinstance(value, str) else value for value in row]
+            for row in data
+        ]
+        return provide_binary_file(title, "csv", get_csv_bytes(data, csv_params))
+
+    styles = get_default_xlsx_styles(
+        columns=[{"fieldname": "sr", "fieldtype": "Int"}, *field_info],
+        data=data[1:],
+        has_total_row=args.add_totals_row == "1",
+    )
+    return provide_binary_file(
+        title, "xlsx", make_xlsx(data, doctype, styles=styles).getvalue()
+    )
 
 
 def handle_at_me_support(filters):

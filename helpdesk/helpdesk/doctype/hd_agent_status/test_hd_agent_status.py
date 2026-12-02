@@ -62,8 +62,12 @@ class TestHDAgentStatus(FrappeTestCase):
     # agent_status is unique; the same status cannot be created twice
     def test_duplicate_status_not_allowed(self):
         make_agent_status("On Lunch", category="Away")
-        with self.assertRaises(frappe.DuplicateEntryError):
-            make_agent_status("On Lunch", category="Away")
+        frappe.db.savepoint("duplicate_agent_status")
+        try:
+            with self.assertRaises(frappe.DuplicateEntryError):
+                make_agent_status("On Lunch", category="Away")
+        finally:
+            frappe.db.rollback(save_point="duplicate_agent_status")
 
     # category must be one of Active / Away / Unavailable
     def test_invalid_category_rejected(self):

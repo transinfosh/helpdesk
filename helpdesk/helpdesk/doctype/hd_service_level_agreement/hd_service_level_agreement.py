@@ -164,13 +164,13 @@ class HDServiceLevelAgreement(Document):
         default_sla_exists = frappe.db.exists(
             self.doctype,
             {
-                "default_sla": True,
+                "default_sla": 1,
                 "name": ["!=", self.name],
             },
         )
 
         if default_sla_exists and self.default_sla:
-            frappe.db.set_value(self.doctype, default_sla_exists, "default_sla", False)
+            frappe.db.set_value(self.doctype, default_sla_exists, "default_sla", 0)
             frappe.msgprint(
                 _(
                     "Setting <strong>{0}</strong> as the default SLA removes <strong>{1}</strong> as the default SLA. You’ll need to add a condition in <strong>{1}</strong> for the SLA to work."

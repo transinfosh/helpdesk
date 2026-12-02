@@ -6,6 +6,7 @@ from frappe.query_builder.functions import Avg, Function
 from frappe.utils import add_days, nowdate
 
 from helpdesk.api.agent_home.utils import calculate_percentage_change
+from helpdesk.utils import ticket_assigned_to
 
 Scope = str  # Literal["agent", "customer", "contact"]
 
@@ -23,9 +24,7 @@ def _apply_scope(query, Ticket, scope: Scope, identifier: str | None):
     """
     if scope == "agent":
         query = query.where(
-            Function(
-                "JSON_SEARCH", Ticket._assign, "one", identifier or frappe.session.user
-            ).isnotnull()
+            ticket_assigned_to(Ticket, identifier or frappe.session.user)
         )
     elif scope == "customer":
         query = query.where(Ticket.customer == identifier)
@@ -57,9 +56,7 @@ def get_avg_time(
         identifier = frappe.session.user
 
     Ticket = DocType("HD Ticket")
-    to_date_plus_one = Function(
-        "DATE_ADD", to_date, frappe.qb.terms.PseudoColumn("INTERVAL 1 DAY")
-    )
+    to_date_plus_one = add_days(to_date, 1)
 
     query = frappe.qb.from_(Ticket)
 

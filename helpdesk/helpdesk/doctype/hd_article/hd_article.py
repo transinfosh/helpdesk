@@ -52,11 +52,11 @@ class HDArticle(Document):
                 throw_pin_limit()
         if cint(self.pinned_order) < 1:
             # pinned from the article itself: it goes last
-            last = frappe.get_all(
+            last = frappe.qb.get_query(
                 "HD Article",
                 filters={"pinned": 1, "name": ["!=", self.name]},
-                fields=[{"MAX": "pinned_order", "as": "last"}],
-            )[0].last
+                fields=[{"MAX": "pinned_order"}],
+            ).run(pluck=True)[0]
             self.pinned_order = cint(last) + 1
 
     def validate_article_category(self):

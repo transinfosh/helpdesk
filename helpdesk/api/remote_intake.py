@@ -1,0 +1,380 @@
+"""Remote feedback endpoints for dedicated customer-site credentials."""
+
+import hashlib
+import re
+from email.utils import getaddresses
+from html import escape
+from io import BytesIO
+from urllib.parse import urlsplit
+from uuid import UUID
+
+import frappe
+from bs4 import BeautifulSoup
+from frappe import _
+from frappe.utils import cint, validate_email_address
+from PIL import Image
+
+ORIGIN = "remote-desk-widget"
+FILE_LIMIT = 3
+FILE_BYTES = 4 * 1024 * 1024
+TOTAL_FILE_BYTES = 9 * 1024 * 1024
+IMAGE_PIXELS = 25_000_000
+TICKET_FIELDS = ("name", "status", "subject", "creation")
+DIAGNOSTIC_FIELDS = ("url", "route", "doctype", "docname", "viewport", "user_agent")
+
+
+@frappe.whitelist(methods=["GET"])
+def get_intake_metadata(customer_name: str = "") -> dict:
+    _, customer = _integration(customer_name)
+    return {
+        "customer_name": customer,
+        "ticket_types": frappe.get_list(
+            "HD Ticket Type",
+            filters={"disabled": 0},
+            pluck="name",
+            order_by="name asc",
+            limit=0,
+        ),
+    }
+
+
+@frappe.whitelist(methods=["POST"])
+def submit_ticket(
+    subject: str,
+    description: str,
+    customer_name: str,
+    reporter: dict,
+    submission_id: str,
+    ticket_type: str = "",
+    attachments: list[str] | None = None,
+    project: str = "",
+    source_site: str = "",
+    origin: dict | None = None,
+    diagnostics: dict | None = None,
+) -> dict:
+    owner, customer = _integration(customer_name)
+    frappe.has_permission("HD Ticket", "create", throw=True)
+    subject = subject.strip()
+    if not subject or len(subject) > 140:
+        frappe.throw(_("Enter a feedback subject of 140 characters or fewer."))
+    if origin is not None and origin != {"utm_source": ORIGIN}:
+        frappe.throw(_("Invalid feedback origin."))
+    email = _reporter_email(owner, reporter.get("email"), reporter.get("username"))
+    try:
+        key = _digest(owner, customer, email, str(UUID(submission_id)))
+    except ValueError:
+        frappe.throw(_("Invalid feedback submission ID."))
+
+    # A repeat waits for the first request to commit before looking up its ticket.
+    frappe.db.get_value("User", owner, for_update=True)
+    scope = _scope(owner, customer, email)
+    scope["remote_submission_key"] = key
+    if previous := frappe.get_list(
+        "HD Ticket", filters=scope, fields=TICKET_FIELDS, limit=1
+    ):
+        return previous[0]
+
+    if ticket_type and not frappe.get_list(
+        "HD Ticket Type", filters={"name": ticket_type, "disabled": 0}, limit=1
+    ):
+        frappe.throw(_("Select an active ticket type."))
+    files = _get_uploads(attachments or [], owner)
+    contact = _resolve_contact(email, _text(reporter.get("full_name"), 90))
+    ticket = frappe.get_doc(
+        {
+            "doctype": "HD Ticket",
+            "subject": subject,
+            "description": _description(
+                description, project, source_site, diagnostics or {}
+            ),
+            "ticket_type": ticket_type,
+            "raised_by": email,
+            "contact": contact,
+            "customer": customer,
+            "via_customer_portal": 1,
+        }
+    )
+    ticket.flags.ticket_origin = {"utm_source": ORIGIN}
+    ticket.flags.remote_submission_key = key
+    ticket.flags.remote_uploads = files
+    ticket.insert()
+    return {field: ticket.get(field) for field in TICKET_FIELDS}
+
+
+@frappe.whitelist(methods=["GET"])
+def list_my_tickets(
+    customer_name: str,
+    reporter_email: str = "",
+    limit: int = 20,
+    reporter_username: str = "",
+) -> list[dict]:
+    owner, customer = _integration(customer_name)
+    email = _reporter_email(owner, reporter_email, reporter_username)
+    return frappe.get_list(
+        "HD Ticket",
+        filters=_scope(owner, customer, email),
+        fields=TICKET_FIELDS,
+        order_by="creation desc, name desc",
+        limit=min(max(cint(limit), 1), 50),
+    )
+
+
+@frappe.whitelist(methods=["GET"])
+def get_ticket_detail(
+    ticket_name: str,
+    customer_name: str,
+    reporter_email: str = "",
+    reporter_username: str = "",
+) -> dict:
+    owner, customer = _integration(customer_name)
+    email = _reporter_email(owner, reporter_email, reporter_username)
+    filters = {**_scope(owner, customer, email), "name": ticket_name}
+    rows = frappe.get_list(
+        "HD Ticket", filters=filters, fields=(*TICKET_FIELDS, "description"), limit=1
+    )
+    if not rows:
+        frappe.throw(_("Feedback ticket is unavailable."), frappe.PermissionError)
+    ticket = rows[0]
+    frappe.has_permission("HD Ticket", "read", doc=ticket.name, throw=True)
+    ticket.description = _plain_text(ticket.description)
+    ticket.communications = _customer_communications(ticket.name, email)
+    return ticket
+
+
+def _integration(requested_customer: str) -> tuple[str, str]:
+    user = frappe.session.user
+    request = frappe.request
+    header = request.headers.get("Authorization", "") if request else ""
+    bindings = frappe.conf.get("helpdesk_remote_intake_customers") or {}
+    customer = bindings.get(user)
+    if (
+        not customer
+        or (requested_customer and requested_customer != customer)
+        or not re.fullmatch(r"(?i:token) [^\s:]+:[^\s:]+", header)
+        or request.cookies.get("sid") not in (None, "", "Guest")
+        or request.headers.get("Frappe-Authorization-Source")
+        or "Agent" not in (roles := frappe.get_roles(user))
+        or {"Administrator", "System Manager", "Agent Manager"}.intersection(roles)
+        or not frappe.db.get_value("HD Agent", user, "is_active")
+    ):
+        frappe.throw(
+            _("You are not permitted to access remote feedback."),
+            frappe.PermissionError,
+        )
+    frappe.has_permission("HD Customer", "read", doc=customer, throw=True)
+    return user, customer
+
+
+def _scope(owner: str, customer: str, email: str) -> dict:
+    return {
+        "owner": owner,
+        "customer": customer,
+        "raised_by": email,
+        "utm_source": ORIGIN,
+        "remote_submission_key": ("is", "set"),
+    }
+
+
+def _reporter_email(owner: str, raw_email: str | None, raw_username: str | None) -> str:
+    email = _text(raw_email, 140).lower()
+    if (
+        email
+        and not email.endswith(".feedback")
+        and validate_email_address(email) == email
+    ):
+        return email
+    username = _text(raw_username, 140)
+    if not username:
+        frappe.throw(_("Reporter email or username is required."))
+    return f"{_digest(owner, username)[:32]}@{_digest(owner)[:24]}.feedback"
+
+
+def _resolve_contact(email: str, name: str) -> str:
+    account = frappe.db.get_value(
+        "User", email, ["name", "enabled", "user_type"], as_dict=True
+    )
+    if account and (not account.enabled or account.user_type != "Website User"):
+        frappe.throw(
+            _("The reporter email is already used by an incompatible Helpdesk account.")
+        )
+    existing = frappe.db.get_value(
+        "Contact",
+        {"email_id": email},
+        ["name", "user"],
+        as_dict=True,
+        order_by="creation asc, name asc",
+    )
+    if existing:
+        contact = frappe.get_doc("Contact", existing.name, check_permission="read")
+        if existing.user and (not account or existing.user != account.name):
+            frappe.throw(
+                _("The reporter email is already linked to another Helpdesk account.")
+            )
+        if account and not existing.user:
+            contact.user = account.name
+            contact.save()
+        return contact.name
+
+    contact = frappe.new_doc("Contact")
+    contact.first_name = name or email.split("@", 1)[0]
+    contact.append("email_ids", {"email_id": email, "is_primary": 1})
+    contact.insert()
+    return contact.name
+
+
+def _get_uploads(names: list[str], owner: str) -> list:
+    if (
+        len(names) > FILE_LIMIT
+        or any(
+            not isinstance(name, str) or not name or len(name) > 140 for name in names
+        )
+        or len(set(names)) != len(names)
+    ):
+        frappe.throw(_("Invalid feedback attachments."))
+    uploads = []
+    total = 0
+    for name in sorted(names):
+        upload = frappe.get_doc("File", name, for_update=True, check_permission="write")
+        if (
+            upload.owner != owner
+            or upload.attached_to_doctype
+            or upload.attached_to_name
+            or not upload.is_private
+            or upload.is_folder
+            or not (upload.file_url or "").startswith("/private/files/")
+            or not 0 < upload.file_size <= FILE_BYTES
+        ):
+            frappe.throw(_("Invalid feedback attachments."))
+        upload.validate_file_path()
+        upload.validate_file_url()
+        with open(upload.get_full_path(), "rb") as image_file:
+            data = image_file.read(FILE_BYTES + 1)
+        total += len(data)
+        if total > TOTAL_FILE_BYTES:
+            frappe.throw(_("Feedback screenshots must be 9 MB or smaller in total."))
+        _validate_image(data)
+        uploads.append(upload)
+    return uploads
+
+
+def _validate_image(data: bytes) -> None:
+    if not data or len(data) > FILE_BYTES:
+        frappe.throw(_("Each feedback screenshot must be 4 MB or smaller."))
+    try:
+        with Image.open(BytesIO(data), formats=("PNG", "JPEG", "WEBP")) as image:
+            if image.width * image.height > IMAGE_PIXELS:
+                frappe.throw(_("The screenshot dimensions are too large."))
+            image.load()
+    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+        frappe.throw(_("Upload a valid PNG, JPEG, or WebP screenshot."))
+
+
+def _description(
+    description: str, project: str, source_site: str, diagnostics: dict
+) -> str:
+    if len(description) > 12000:
+        frappe.throw(_("Feedback description must be 12,000 characters or shorter."))
+    parts = []
+    if description.strip():
+        parts.append("<p>" + escape(description.strip()).replace("\n", "<br>") + "</p>")
+    for label, value in ((_("Project"), project), (_("Source site"), source_site)):
+        if value := _text(value, 140):
+            parts.append(f"<p><strong>{escape(label)}</strong> {escape(value)}</p>")
+    details = {
+        field: "".join(
+            char for char in _text(diagnostics.get(field), 320) if char.isprintable()
+        )
+        for field in DIAGNOSTIC_FIELDS
+    }
+    details["url"] = _diagnostic_url(details["url"])
+    details["route"] = re.split(r"[?#]", details["route"], maxsplit=1)[0]
+    lines = [value for value in details.values() if value]
+    errors = diagnostics.get("errors")
+    if isinstance(errors, list):
+        lines.extend(
+            error
+            for error in errors[:5]
+            if isinstance(error, str)
+            and re.fullmatch(
+                r"(?:Script error|Promise rejection)(?: [0-9]{1,7})?", error
+            )
+        )
+    if lines:
+        parts.append(f"<p><strong>{escape(_('Diagnostics'))}</strong></p>")
+        parts.append("<pre>" + escape("\n".join(lines)) + "</pre>")
+    return "".join(parts)
+
+
+def _diagnostic_url(value: str) -> str:
+    try:
+        url = urlsplit(value)
+    except ValueError:
+        return ""
+    if url.scheme in ("http", "https") and url.hostname:
+        return f"{url.scheme}://{url.netloc.rsplit('@', 1)[-1]}{url.path}"
+    return ""
+
+
+def _customer_communications(ticket: str, email: str) -> list[dict]:
+    rows = frappe.get_all(
+        "Communication",
+        filters={
+            "reference_doctype": "HD Ticket",
+            "reference_name": ticket,
+            "communication_type": "Communication",
+            "sent_or_received": ("in", ("Sent", "Received")),
+        },
+        fields=(
+            "creation",
+            "content",
+            "sent_or_received",
+            "sender",
+            "sender_full_name",
+            "recipients",
+            "cc",
+            "bcc",
+            "communication_medium",
+        ),
+        order_by="creation desc, name desc",
+        limit=100,
+    )
+    return [
+        {
+            "creation": row.creation,
+            "content": _plain_text(row.content),
+            "direction": row.sent_or_received,
+            "author": (row.sender_full_name or "")
+            if "@" not in (row.sender_full_name or "")
+            else "",
+        }
+        for row in reversed(rows)
+        if _visible_communication(row, email)
+    ]
+
+
+def _visible_communication(row: dict, email: str) -> bool:
+    if row.sent_or_received == "Received":
+        return email in _addresses(row.sender)
+    recipients = _addresses(row.recipients, row.cc, row.bcc)
+    return email in recipients or (
+        not any((row.recipients, row.cc, row.bcc)) and not row.communication_medium
+    )
+
+
+def _addresses(*headers: str | None) -> set[str]:
+    return {
+        address.lower()
+        for _, address in getaddresses([value for value in headers if value])
+    }
+
+
+def _plain_text(value: str | None) -> str:
+    return BeautifulSoup(value or "", "html.parser").get_text("\n", strip=True)
+
+
+def _text(value: str | None, maximum: int) -> str:
+    return value.strip()[:maximum] if isinstance(value, str) else ""
+
+
+def _digest(*values: str) -> str:
+    return hashlib.sha256("\0".join(values).encode()).hexdigest()

@@ -1285,3 +1285,35 @@ def dismiss_banner_as(user: str, banner: str) -> MagicMock:
     finally:
         frappe.set_user(previous_user)
     return publish_realtime
+
+
+def make_remote_intake_agent() -> str:
+    """Provision a dedicated agent with the document permissions intake requires."""
+    from frappe.permissions import add_permission
+
+    role = "Remote Intake Test"
+    if not frappe.db.exists("Role", role):
+        frappe.get_doc({"doctype": "Role", "role_name": role}).insert()
+        add_permission("Contact", role, ptype="create")
+        add_permission("Communication", role, ptype="create")
+    user = create_agent(unique_email("feedback-agent")).reload()
+    user.add_roles(role)
+    return user.name
+
+
+def make_feedback_screenshot() -> str:
+    """Create a real private PNG using the current user as the uploader."""
+    from io import BytesIO
+
+    from PIL import Image
+
+    image = BytesIO()
+    Image.new("RGB", (2, 2)).save(image, format="PNG")
+    return frappe.get_doc(
+        {
+            "doctype": "File",
+            "file_name": f"{unique_name('feedback')}.png",
+            "is_private": 1,
+            "content": image.getvalue(),
+        }
+    ).insert().name

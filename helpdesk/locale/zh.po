@@ -6767,3 +6767,75 @@ msgstr ""
 msgid "{} people reacted to your comment"
 msgstr ""
 
+
+#: helpdesk/api/remote_intake.py:56
+msgid "Enter a feedback subject of 140 characters or fewer."
+msgstr "请输入不超过 140 个字符的反馈主题。"
+
+#: helpdesk/api/remote_intake.py:58
+msgid "Invalid feedback origin."
+msgstr "反馈来源无效。"
+
+#: helpdesk/api/remote_intake.py:63
+msgid "Invalid feedback submission ID."
+msgstr "反馈提交编号无效。"
+
+#: helpdesk/api/remote_intake.py:75
+msgid "Select an active ticket type."
+msgstr "请选择已启用的工单类型。"
+
+#: helpdesk/api/remote_intake.py:121
+msgid "Feedback ticket is unavailable."
+msgstr "此反馈工单不可用。"
+
+#: helpdesk/api/remote_intake.py:144
+msgid "You are not permitted to access remote feedback."
+msgstr "您无权访问远程反馈。"
+
+#: helpdesk/api/remote_intake.py:165
+msgid "Reporter email or username is required."
+msgstr "请输入反馈人的邮箱地址或用户名。"
+
+#: helpdesk/api/remote_intake.py:172
+msgid "The reporter email is already used by an incompatible Helpdesk account."
+msgstr "反馈人邮箱已被不兼容的服务台账户使用。"
+
+#: helpdesk/api/remote_intake.py:177
+msgid "The reporter email is already linked to another Helpdesk account."
+msgstr "反馈人邮箱已关联到另一个服务台账户。"
+
+#: helpdesk/api/remote_intake.py:196
+msgid "Invalid feedback attachments."
+msgstr "反馈附件无效。"
+
+#: helpdesk/api/remote_intake.py:217
+msgid "Feedback screenshots must be 9 MB or smaller in total."
+msgstr "反馈截图的总大小不得超过 9 MB。"
+
+#: helpdesk/api/remote_intake.py:225
+msgid "Each feedback screenshot must be 4 MB or smaller."
+msgstr "每张反馈截图不得超过 4 MB。"
+
+#: helpdesk/api/remote_intake.py:229
+msgid "The screenshot dimensions are too large."
+msgstr "截图的像素尺寸过大。"
+
+#: helpdesk/api/remote_intake.py:232
+msgid "Upload a valid PNG, JPEG, or WebP screenshot."
+msgstr "请上传有效的 PNG、JPEG 或 WebP 截图。"
+
+#: helpdesk/api/remote_intake.py:237
+msgid "Feedback description must be 12,000 characters or shorter."
+msgstr "反馈说明不得超过 12,000 个字符。"
+
+#: helpdesk/api/remote_intake.py:241
+msgid "Source site"
+msgstr "来源站点"
+
+#: helpdesk/api/remote_intake.py:259
+msgid "Diagnostics"
+msgstr "诊断信息"
+
+#: DocType: HD Ticket
+msgid "Remote Submission Key"
+msgstr "远程提交标识"

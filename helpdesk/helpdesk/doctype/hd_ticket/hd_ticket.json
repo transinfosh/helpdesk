@@ -64,6 +64,7 @@
   "column_break_origin",
   "source_search",
   "utm_source",
+  "remote_submission_key",
   "split_and_merge_section",
   "is_merged",
   "merged_with",
@@ -486,6 +487,16 @@
    "no_copy": 1,
    "permlevel": 8,
    "read_only": 1
+  },
+  {
+   "fieldname": "remote_submission_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Remote Submission Key",
+   "no_copy": 1,
+   "permlevel": 8,
+   "read_only": 1,
+   "unique": 1
   },
   {
    "fieldname": "split_and_merge_section",

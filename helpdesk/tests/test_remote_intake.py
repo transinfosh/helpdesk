@@ -1,0 +1,240 @@
+from unittest.mock import patch
+from uuid import UUID, uuid4
+
+import frappe
+from frappe.tests import IntegrationTestCase
+from werkzeug.wrappers import Request
+
+from helpdesk.api import remote_intake
+from helpdesk.test_utils import (
+    create_customer,
+    make_feedback_screenshot,
+    make_remote_intake_agent,
+    unique_email,
+    unique_name,
+)
+
+
+class TestRemoteIntake(IntegrationTestCase):
+    def setUp(self):
+        self.addCleanup(frappe.set_user, "Administrator")
+        frappe.set_user("Administrator")
+        self.agent = make_remote_intake_agent()
+        self.customer = create_customer(unique_name("Remote Customer")).name
+        self.reporter = unique_email("reporter")
+        request = patch.object(
+            frappe.local,
+            "request",
+            Request.from_values(headers={"Authorization": "token key:secret"}),
+            create=True,
+        )
+        request.start()
+        self.addCleanup(request.stop)
+
+    def test_unbound_agent_cannot_use_remote_intake(self):
+        frappe.set_user(self.agent)
+        with self.assertRaises(frappe.PermissionError):
+            remote_intake.get_intake_metadata()
+
+    def test_bound_agent_cannot_use_another_customer_or_a_session_cookie(self):
+        frappe.set_user(self.agent)
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            self.assertEqual(
+                remote_intake.get_intake_metadata()["customer_name"], self.customer
+            )
+            with self.assertRaises(frappe.PermissionError):
+                remote_intake.get_intake_metadata("Another customer")
+            with (
+                patch.object(
+                    frappe.local,
+                    "request",
+                    Request.from_values(
+                        headers={
+                            "Authorization": "token key:secret",
+                            "Cookie": "sid=desk",
+                        }
+                    ),
+                ),
+                self.assertRaises(frappe.PermissionError),
+            ):
+                remote_intake.get_intake_metadata()
+
+    def test_attachment_only_submission_is_retryable_and_scoped(self):
+        other_agent = make_remote_intake_agent()
+        with patch.dict(
+            frappe.conf,
+            helpdesk_remote_intake_customers={
+                self.agent: self.customer,
+                other_agent: self.customer,
+            },
+        ):
+            frappe.set_user(self.agent)
+            file = make_feedback_screenshot()
+            submission = {
+                "subject": "Screenshot only",
+                "description": "",
+                "customer_name": self.customer,
+                "reporter": {"email": self.reporter, "full_name": "Remote Reporter"},
+                "submission_id": str(uuid4()),
+                "attachments": [file],
+            }
+            first = remote_intake.submit_ticket(**submission)
+            retry = remote_intake.submit_ticket(**submission)
+            self.assertEqual(retry["name"], first["name"])
+            self.assertEqual(
+                frappe.db.get_value(
+                    "File", file, ["attached_to_doctype", "attached_to_name"]
+                ),
+                ("HD Ticket", str(first["name"])),
+            )
+            frappe.set_user(other_agent)
+            self.assertEqual(
+                remote_intake.list_my_tickets(self.customer, self.reporter), []
+            )
+            with self.assertRaises(frappe.PermissionError):
+                remote_intake.get_ticket_detail(
+                    str(first["name"]), self.customer, self.reporter
+                )
+
+            frappe.set_user(self.agent)
+            self.assertEqual(
+                [
+                    ticket.name
+                    for ticket in remote_intake.list_my_tickets(
+                        self.customer, self.reporter
+                    )
+                ],
+                [first["name"]],
+            )
+            with self.assertRaises(frappe.PermissionError):
+                remote_intake.get_ticket_detail(
+                    str(first["name"]), self.customer, "someone@example.net"
+                )
+
+    def test_detail_includes_reporter_and_customer_replies_only(self):
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            frappe.set_user(self.agent)
+            ticket = remote_intake.submit_ticket(
+                "Readback",
+                "Opening <content>",
+                self.customer,
+                {"email": self.reporter, "full_name": "Remote Reporter"},
+                str(uuid4()),
+            )
+            name = str(ticket["name"])
+            frappe.set_user("Administrator")
+            document = frappe.get_doc("HD Ticket", name)
+            document.add_comment("Comment", "Private agent note")
+            for content, recipients, communication_type in (
+                ("Public reply", self.reporter, "Communication"),
+                ("Private copy", "colleague@example.org", "Communication"),
+                ("Automated alert", self.reporter, "Automated Message"),
+            ):
+                frappe.get_doc(
+                    {
+                        "doctype": "Communication",
+                        "communication_type": communication_type,
+                        "sent_or_received": "Sent",
+                        "sender": "agent@example.com",
+                        "recipients": recipients,
+                        "reference_doctype": "HD Ticket",
+                        "reference_name": name,
+                        "subject": "Reply",
+                        "content": content,
+                    }
+                ).insert()
+            frappe.set_user(self.agent)
+            detail = remote_intake.get_ticket_detail(name, self.customer, self.reporter)
+            self.assertEqual(detail["description"], "Opening <content>")
+            self.assertEqual(
+                [row["content"] for row in detail["communications"]],
+                ["Opening <content>", "Public reply"],
+            )
+            self.assertEqual(
+                set(detail["communications"][-1]),
+                {"creation", "content", "direction", "author"},
+            )
+
+    def test_missing_email_uses_the_same_identity_for_submit_and_read(self):
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            frappe.set_user(self.agent)
+            ticket = remote_intake.submit_ticket(
+                "Synthetic reporter",
+                "",
+                self.customer,
+                {"email": "", "username": "employee-a", "full_name": "Employee A"},
+                str(UUID(int=2)),
+            )
+            self.assertEqual(
+                remote_intake.get_ticket_detail(
+                    str(ticket["name"]), self.customer, reporter_username="employee-a"
+                )["name"],
+                ticket["name"],
+            )
+            self.assertEqual(
+                remote_intake.list_my_tickets(
+                    self.customer, reporter_username="employee-b"
+                ),
+                [],
+            )
+
+    def test_list_query_count_is_constant_as_the_page_grows(self):
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            frappe.set_user(self.agent)
+            for index in range(5):
+                remote_intake.submit_ticket(
+                    f"Feedback {index}",
+                    "",
+                    self.customer,
+                    {"email": self.reporter, "full_name": "Remote Reporter"},
+                    str(uuid4()),
+                )
+
+            counts = []
+            for limit in (1, 5):
+                with patch.object(frappe.local.db, "sql", wraps=frappe.db.sql) as sql:
+                    rows = remote_intake.list_my_tickets(
+                        self.customer, self.reporter, limit=limit
+                    )
+                self.assertEqual(len(rows), limit)
+                counts.append(sql.call_count)
+            self.assertEqual(counts[0], counts[1])
+            print(f"Remote intake list SQL (1 vs 5 rows, active Agent): {counts}")
+
+    def test_links_existing_website_user_without_opening_a_portal_account(self):
+        reporter = frappe.get_doc(
+            {
+                "doctype": "User",
+                "email": self.reporter,
+                "first_name": "Website Reporter",
+                "send_welcome_email": 0,
+            }
+        ).insert()
+        other_email = unique_email("feedback-contact-only")
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            frappe.set_user(self.agent)
+            for email in (reporter.name, other_email):
+                remote_intake.submit_ticket(
+                    "Contact attribution",
+                    "",
+                    self.customer,
+                    {"email": email, "full_name": "Remote Reporter"},
+                    str(uuid4()),
+                )
+        frappe.set_user("Administrator")
+        self.assertEqual(
+            frappe.db.get_value("Contact", {"email_id": reporter.name}, "user"),
+            reporter.name,
+        )
+        self.assertTrue(frappe.db.exists("Contact", {"email_id": other_email}))
+        self.assertFalse(frappe.db.exists("User", other_email))

@@ -127,6 +127,7 @@ class HDTicket(Document, CustomerEditController):
         self.set_contact()
         self.set_customer()
         self.set_ticket_origin()
+        self.set_remote_submission_key()
 
     def validate(self):
         self.validate_feedback()
@@ -212,7 +213,9 @@ class HDTicket(Document, CustomerEditController):
         publish_event("helpdesk:new-ticket")
         self.tag_first_ticket()
 
-        if self.get("description"):
+        if self.flags.remote_submission_key:
+            self.save_remote_opening()
+        elif self.get("description"):
             self.create_communication_via_contact(self.description, new_ticket=True)
             self.handle_inline_media_new_ticket()
 
@@ -225,6 +228,35 @@ class HDTicket(Document, CustomerEditController):
             and send_ack_email
         ):
             self.send_acknowledgement_email()
+
+    def set_remote_submission_key(self):
+        if self.is_new():
+            self.remote_submission_key = self.flags.remote_submission_key
+        else:
+            self.remote_submission_key = self.get_doc_before_save().remote_submission_key
+
+    def save_remote_opening(self):
+        if self.description:
+            frappe.get_doc(
+                {
+                    "doctype": "Communication",
+                    "communication_type": "Communication",
+                    "communication_medium": "Email",
+                    "sent_or_received": "Received",
+                    "email_status": "Open",
+                    "subject": f"Re: {self.subject}",
+                    "sender": self.raised_by,
+                    "content": self.description,
+                    "status": "Linked",
+                    "reference_doctype": "HD Ticket",
+                    "reference_name": self.name,
+                }
+            ).insert()
+
+        for upload in self.flags.remote_uploads:
+            upload.attached_to_doctype = "HD Ticket"
+            upload.attached_to_name = self.name
+            upload.save()
 
     def capture_ticket_created_telemetry_events(self):
         if self.subject == "Welcome to Helpdesk":
@@ -1477,6 +1509,10 @@ def publish_assignment_update(todo, method=None):
     )
     if ticket:
         ping_customers(ticket)
+
+
+def on_doctype_update():
+    frappe.db.add_index("HD Ticket", ["owner", "customer", "raised_by", "creation"])
 
 
 def get_site_file_url(src: str | None) -> str | None:

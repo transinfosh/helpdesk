@@ -1289,13 +1289,14 @@ def dismiss_banner_as(user: str, banner: str) -> MagicMock:
 
 def make_remote_intake_agent() -> str:
     """Provision a dedicated agent with the document permissions intake requires."""
-    from frappe.permissions import add_permission
+    from frappe.permissions import add_permission, update_permission_property
 
     role = "Remote Intake Test"
     if not frappe.db.exists("Role", role):
         frappe.get_doc({"doctype": "Role", "role_name": role}).insert()
         add_permission("Contact", role, ptype="create")
         add_permission("Communication", role, ptype="create")
+    update_permission_property("Contact", role, 0, "write", 1)
     user = create_agent(unique_email("feedback-agent")).reload()
     user.add_roles(role)
     return user.name

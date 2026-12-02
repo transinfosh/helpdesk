@@ -233,7 +233,12 @@ class HDTicket(Document, CustomerEditController):
         if self.is_new():
             self.remote_submission_key = self.flags.remote_submission_key
         else:
-            self.remote_submission_key = self.get_doc_before_save().remote_submission_key
+            before = self.get_doc_before_save()
+            self.remote_submission_key = (
+                before.remote_submission_key
+                if before is not None
+                else frappe.db.get_value("HD Ticket", self.name, "remote_submission_key")
+            )
 
     def save_remote_opening(self):
         if self.description:
@@ -253,7 +258,7 @@ class HDTicket(Document, CustomerEditController):
                 }
             ).insert()
 
-        for upload in self.flags.remote_uploads:
+        for upload in self.flags.remote_uploads or ():
             upload.attached_to_doctype = "HD Ticket"
             upload.attached_to_name = self.name
             upload.save()

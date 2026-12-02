@@ -8,6 +8,7 @@ from werkzeug.wrappers import Request
 from helpdesk.api import remote_intake
 from helpdesk.test_utils import (
     create_customer,
+    make_contact,
     make_feedback_screenshot,
     make_remote_intake_agent,
     unique_email,
@@ -238,3 +239,110 @@ class TestRemoteIntake(IntegrationTestCase):
         )
         self.assertTrue(frappe.db.exists("Contact", {"email_id": other_email}))
         self.assertFalse(frappe.db.exists("User", other_email))
+
+    def test_links_existing_unlinked_contact_to_website_user(self):
+        reporter = make_contact("unlinked-reporter")
+        frappe.db.set_value("Contact", reporter["contact"], "user", None)
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            frappe.set_user(self.agent)
+            ticket = remote_intake.submit_ticket(
+                "Existing contact",
+                "",
+                self.customer,
+                {"email": reporter["user"]},
+                str(uuid4()),
+            )
+        self.assertEqual(
+            frappe.db.get_value("HD Ticket", ticket["name"], "contact"),
+            reporter["contact"],
+        )
+        self.assertEqual(
+            frappe.db.get_value("Contact", reporter["contact"], "user"),
+            reporter["user"],
+        )
+
+    def test_recreates_deleted_contact_for_website_user(self):
+        reporter = make_contact("deleted-contact-reporter")
+        frappe.delete_doc("Contact", reporter["contact"])
+        self.assertFalse(frappe.db.exists("Contact", {"email_id": reporter["user"]}))
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            frappe.set_user(self.agent)
+            ticket = remote_intake.submit_ticket(
+                "Recreated contact",
+                "",
+                self.customer,
+                {"email": reporter["user"]},
+                str(uuid4()),
+            )
+        contact = frappe.db.get_value("HD Ticket", ticket["name"], "contact")
+        self.assertEqual(
+            frappe.db.get_value("Contact", contact, "user"), reporter["user"]
+        )
+
+    def test_standalone_validation_preserves_the_stored_submission_key(self):
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            frappe.set_user(self.agent)
+            ticket = remote_intake.submit_ticket(
+                "Standalone validation",
+                "",
+                self.customer,
+                {"email": self.reporter},
+                str(uuid4()),
+            )
+        doc = frappe.get_doc("HD Ticket", ticket["name"])
+        key = doc.remote_submission_key
+        self.assertTrue(key)
+        self.assertIsNone(doc.get_doc_before_save())
+        doc.remote_submission_key = "changed"
+        doc.run_method("before_validate")
+        doc.validate()
+        self.assertEqual(doc.remote_submission_key, key)
+
+    def test_bound_inactive_agent_cannot_use_remote_intake(self):
+        agent = frappe.db.get_value("HD Agent", {"user": self.agent}, "name")
+        frappe.db.set_value("HD Agent", agent, "is_active", 0)
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            frappe.set_user(self.agent)
+            with self.assertRaises(frappe.PermissionError):
+                remote_intake.get_intake_metadata()
+
+    def test_metadata_includes_enabled_ticket_types_only(self):
+        active = frappe.get_doc(
+            {"doctype": "HD Ticket Type", "name": unique_name("Enabled type")}
+        ).insert()
+        disabled = frappe.get_doc(
+            {
+                "doctype": "HD Ticket Type",
+                "name": unique_name("Disabled type"),
+                "disabled": 1,
+            }
+        ).insert()
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            frappe.set_user(self.agent)
+            choices = remote_intake.get_intake_metadata()["ticket_types"]
+        self.assertIn(active.name, choices)
+        self.assertNotIn(disabled.name, choices)
+
+    def test_ticket_endpoints_require_customer_name(self):
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            frappe.set_user(self.agent)
+            with self.assertRaises(frappe.PermissionError):
+                remote_intake.submit_ticket(
+                    "No customer", "", "", {"email": self.reporter}, str(uuid4())
+                )
+            with self.assertRaises(frappe.PermissionError):
+                remote_intake.list_my_tickets("", self.reporter)
+            with self.assertRaises(frappe.PermissionError):
+                remote_intake.get_ticket_detail("1", "", self.reporter)

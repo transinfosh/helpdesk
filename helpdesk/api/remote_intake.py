@@ -25,7 +25,7 @@ DIAGNOSTIC_FIELDS = ("url", "route", "doctype", "docname", "viewport", "user_age
 
 @frappe.whitelist(methods=["GET"])
 def get_intake_metadata(customer_name: str = "") -> dict:
-    _, customer = _integration(customer_name)
+    _, customer = _integration(customer_name, require_customer=False)
     return {
         "customer_name": customer,
         "ticket_types": frappe.get_list(
@@ -141,7 +141,9 @@ def get_ticket_detail(
     return ticket
 
 
-def _integration(requested_customer: str) -> tuple[str, str]:
+def _integration(
+    requested_customer: str, *, require_customer: bool = True
+) -> tuple[str, str]:
     user = frappe.session.user
     request = frappe.request
     header = request.headers.get("Authorization", "") if request else ""
@@ -149,6 +151,7 @@ def _integration(requested_customer: str) -> tuple[str, str]:
     customer = bindings.get(user)
     if (
         not customer
+        or (require_customer and not requested_customer)
         or (requested_customer and requested_customer != customer)
         or not re.fullmatch(r"(?i:token) [^\s:]+:[^\s:]+", header)
         or request.cookies.get("sid") not in (None, "", "Guest")
@@ -217,6 +220,8 @@ def _resolve_contact(email: str, name: str) -> str:
 
     contact = frappe.new_doc("Contact")
     contact.first_name = name or email.split("@", 1)[0]
+    if account:
+        contact.user = account.name
     contact.append("email_ids", {"email_id": email, "is_primary": 1})
     contact.insert()
     return contact.name
@@ -242,7 +247,7 @@ def _get_uploads(names: list[str], owner: str) -> list:
             or not upload.is_private
             or upload.is_folder
             or not (upload.file_url or "").startswith("/private/files/")
-            or not 0 < upload.file_size <= FILE_BYTES
+            or not 0 < cint(upload.file_size) <= FILE_BYTES
         ):
             frappe.throw(_("Invalid feedback attachments."))
         upload.validate_file_path()

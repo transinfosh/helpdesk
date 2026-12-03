@@ -7,6 +7,7 @@
       </span>
       <Combobox
         v-model="state.selectedParentField"
+        :placeholder="__('Select option')"
         :options="parentFields"
         :disabled="!isNew"
         :open-on-focus="true"
@@ -20,6 +21,7 @@
       </span>
       <Combobox
         v-model="state.selectedChildField"
+        :placeholder="__('Select option')"
         :options="state.childFields"
         :disabled="!state.selectedParentField || !isNew"
         :open-on-focus="true"

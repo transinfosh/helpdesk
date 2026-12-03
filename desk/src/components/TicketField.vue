@@ -29,6 +29,7 @@ import { APIOptions, Field, FieldValue } from "@/types";
 import { parseApiOptions } from "@/utils";
 import { Link } from "@framework/ui";
 import {
+  Button,
   call,
   Combobox,
   createResource,
@@ -84,6 +85,27 @@ const apiOptions = createResource({
   },
 });
 
+const isPriorityLink = computed(() =>
+  props.field.fieldtype === "Link" && props.field.options === "HD Ticket Priority"
+);
+const priorityLinks = createResource({
+  url: "frappe.desk.search.search_link",
+  method: "POST",
+});
+watch(
+  [isPriorityLink, () => props.field.filters],
+  ([isPriority, filters]) => {
+    if (!isPriority || props.field.url_method) return;
+    priorityLinks.fetch({
+      doctype: "HD Ticket Priority",
+      txt: "",
+      filters,
+      page_length: 0,
+    });
+  },
+  { immediate: true, deep: true }
+);
+
 const textFields = ["Long Text", "Small Text", "Text", "Text Editor", "Data"];
 const numberFields = ["Int", "Float", "Currency", "Percent"];
 
@@ -108,7 +130,7 @@ const selectOptions = computed<Option[]>(() =>
   (props.field.fieldtype === "Select"
     ? props.field.options.split("\n")
     : []
-  ).map((option) => ({ label: option, value: option }))
+  ).map((option) => ({ label: __(option), value: option }))
 );
 
 const isSearchableSelect = computed(
@@ -148,7 +170,10 @@ function withSavedValue(options: Option[]): Option[] {
   if (!value || options.some((option) => option.value === value)) {
     return options;
   }
-  return [{ label: String(value), value: value as string }, ...options];
+  const label = isPriorityLink.value || props.field.fieldtype === "Select"
+    ? __(String(value))
+    : String(value);
+  return [{ label, value: value as string }, ...options];
 }
 
 // trigger: "button" keeps the search inside the popover, so the row still
@@ -170,7 +195,37 @@ function combobox(options: Option[]) {
 
 const component = computed(() => {
   if (props.field.url_method) {
-    return combobox(apiOptions.data || []);
+    const options = apiOptions.data || [];
+    return combobox(isPriorityLink.value
+      ? options.map((option) => ({ ...option, label: __(option.label) }))
+      : options);
+  } else if (isPriorityLink.value) {
+    const options = (priorityLinks.data || []).map((option) => ({
+      ...option,
+      label: __(option.label || option.value),
+    }));
+    return h(Combobox, {
+      ...ghostControl,
+      options: withSavedValue(options),
+      loading: priorityLinks.loading,
+    }, {
+      "item-prefix": ({ item }) =>
+        h(TicketPriority, { priority: item.value, iconOnly: true }),
+      suffix: ({ clear, close, disabled }) =>
+        !disabled && props.value
+          ? h(Button, {
+              variant: "ghost",
+              icon: "lucide-x",
+              "aria-label": __("Clear"),
+              onPointerdown: (event: PointerEvent) => event.preventDefault(),
+              onClick: (event: MouseEvent) => {
+                event.stopPropagation();
+                clear();
+                close();
+              },
+            })
+          : null,
+    });
   } else if (props.field.fieldtype === "Link" && props.field.options) {
     const linkProps = {
       doctype: props.field.options,
@@ -180,23 +235,6 @@ const component = computed(() => {
       class: "!w-full !bg-surface-base !border-transparent !text-base",
       onRedirect: handleRedirect,
     };
-    // item-prefix drives both the options and the control, so one slot puts
-    // the level icon everywhere
-    if (props.field.options === "HD Ticket Priority") {
-      return h(Link, linkProps, {
-        "item-prefix": ({ item }: { item: { value: string } }) =>
-          h(TicketPriority, { priority: item.value, iconOnly: true }),
-        // typing can drop the committed value from the options, so the
-        // control falls back here; keep its icon until it changes
-        prefix: () =>
-          props.value
-            ? h(TicketPriority, {
-                priority: String(props.value),
-                iconOnly: true,
-              })
-            : null,
-      });
-    }
     return h(Link, linkProps);
   } else if (props.field.fieldtype === "Select") {
     return isSearchableSelect.value

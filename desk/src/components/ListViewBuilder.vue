@@ -222,12 +222,7 @@
     v-if="!groupBy && list.data?.data.length > 0"
   >
     <ListFooter
-      :options="{
-        rowCount: list?.data?.row_count,
-        totalCount: list?.data?.total_count,
-      }"
       :pageLengthCount="defaultParams.page_length_count"
-      @loadMore="handlePageLength(defaultParams.page_length_count, true)"
       v-model="defaultParams.page_length_count"
       @update:modelValue="
         (count) => {
@@ -243,6 +238,18 @@
           :options="[20, 50, 100].map((o) => ({ label: String(o), value: o }))"
           @update:model-value="(count) => handlePageLength(count)"
         />
+      </template>
+      <template #right>
+        <div class="flex items-center gap-3">
+          <Button
+            v-if="list.data.row_count < list.data.total_count"
+            :label="__('Load More')"
+            @click="handlePageLength(defaultParams.page_length_count, true)"
+          />
+          <span class="text-base text-ink-gray-5">
+            {{ __("{0} of {1}", list.data.row_count ?? 0, list.data.total_count ?? 0) }}
+          </span>
+        </div>
       </template>
     </ListFooter>
   </div>
@@ -685,10 +692,13 @@ function listCell(column: any, row: any, item: any, idx: number) {
   if (columnConfig && columnConfig[column.key]?.custom) {
     return columnConfig[column.key]?.custom({ column, row, item, idx });
   }
+  const displayValue = column.type === "Select" && typeof item === "string"
+    ? __(item)
+    : item;
   if (idx === 0) {
     return h("span", {
       class: "truncate text-base text-ink-gray-6",
-      textContent: item,
+      textContent: displayValue,
     });
   }
   if (column.type === "Datetime") {
@@ -712,7 +722,7 @@ function listCell(column: any, row: any, item: any, idx: number) {
   }
   return h("span", {
     class: "truncate flex-1",
-    textContent: item,
+    textContent: displayValue,
   });
 }
 

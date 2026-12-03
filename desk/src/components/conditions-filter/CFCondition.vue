@@ -26,7 +26,7 @@
             @click="toggleConjunction"
             icon-right="lucide-refresh-cw"
             :disabled="props.itemIndex > 2"
-            :label="conjunction"
+            :label="conjunction === 'or' ? __('or') : __('and')"
           />
         </div>
       </div>

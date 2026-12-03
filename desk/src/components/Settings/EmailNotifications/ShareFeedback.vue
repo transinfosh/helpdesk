@@ -16,6 +16,7 @@
     <template #formFields>
       <FormControl
         type="combobox"
+        :placeholder="__('Select option')"
         size="sm"
         :label="__('On ticket status')"
         :options="statusOptions"

@@ -7,8 +7,8 @@
     <span class="flex h-3.5 w-3.5 shrink-0 items-center justify-center">
       <PriorityIcon :level="level" />
     </span>
-    <span v-if="!iconOnly" :title="priority" class="truncate">{{
-      priority
+    <span v-if="!iconOnly" :title="__(priority)" class="truncate">{{
+      __(priority)
     }}</span>
   </span>
 </template>

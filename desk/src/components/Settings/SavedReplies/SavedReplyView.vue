@@ -56,6 +56,7 @@
           <div class="space-y-1.5">
             <Select
               :label="__('Visibility')"
+              :placeholder="__('Select option')"
               v-model="savedReplyData.scope"
               :options="scopeDropdownOptions"
               required

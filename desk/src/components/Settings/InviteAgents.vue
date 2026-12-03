@@ -19,7 +19,13 @@
             {{ __("Role") }}
             <span class="text-ink-red-6 select-none" aria-hidden="true">*</span>
           </label>
-          <Select :options="roleOptions" v-model="role" required class="w-full">
+          <Select
+            :options="roleOptions"
+            :placeholder="__('Select option')"
+            v-model="role"
+            required
+            class="w-full"
+          >
             <template #suffix>
               <LucideChevronDown
                 class="size-4 shrink-0 text-ink-gray-4 ms-auto"
@@ -142,47 +148,46 @@ type RoleOption = {
 const roleToLabel = (role: AgentRole) => {
   switch (role) {
     case "Agent":
-      return "Agent";
+      return __("Agent");
     case "Agent Manager":
-      return "Manager";
+      return __("Manager");
     case "System Manager":
-      return "Admin";
+      return __("Admin");
     default:
       const x: never = role;
       throw new Error(`Invalid role: ${x}`);
   }
 };
 
-const roleOptions: [RoleOption, ...RoleOption[]] = [
-  {
-    label: roleToLabel("Agent"),
-    value: "Agent",
-    description: __(
-      "Can work on tickets, create custom views and manage private views."
-    ),
-  },
-];
-const managerRoleOption: RoleOption = {
-  label: roleToLabel("Agent Manager"),
-  value: "Agent Manager",
-  description: __(
-    "Can invite new agents, manage tickets, create custom views and manage public views."
-  ),
-};
-if (isAdmin) {
-  roleOptions.push(managerRoleOption, {
-    label: roleToLabel("System Manager"),
-    value: "System Manager",
-    description: __("Can manage all aspects of Helpdesk."),
-  });
-} else if (isManager) {
-  roleOptions.push(managerRoleOption);
-}
-const role = ref(roleOptions[0].value);
+const roleOptions = computed<RoleOption[]>(() => {
+  const options: RoleOption[] = [
+    {
+      label: roleToLabel("Agent"),
+      value: "Agent",
+      description: __("Can work on tickets, create custom views and manage private views."),
+    },
+  ];
+  if (isAdmin || isManager) {
+    options.push({
+      label: roleToLabel("Agent Manager"),
+      value: "Agent Manager",
+      description: __("Can invite new agents, manage tickets, create custom views and manage public views."),
+    });
+  }
+  if (isAdmin) {
+    options.push({
+      label: roleToLabel("System Manager"),
+      value: "System Manager",
+      description: __("Can manage all aspects of Helpdesk."),
+    });
+  }
+  return options;
+});
+const role = ref<AgentRole>("Agent");
 
 const roleDescription = computed(
   () =>
-    roleOptions.find((roleOption) => roleOption.value === role.value)!
+    roleOptions.value.find((roleOption) => roleOption.value === role.value)!
       .description
 );
 
@@ -202,7 +207,7 @@ const onSubmit = async () => {
 
 const resetInputValues = () => {
   emails.value = "";
-  role.value = roleOptions[0].value;
+  role.value = "Agent";
 };
 
 const inviteByEmailResource = createResource({

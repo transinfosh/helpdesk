@@ -67,6 +67,7 @@
               v-if="twilio.originalDoc?.account_sid && twilioApps.length > 0"
               trigger="button"
               :label="__('TwiML App Name')"
+              :placeholder="__('Select option')"
               :model-value="twilio.doc.app_name"
               :options="twilioApps"
               @update:model-value="twilio.doc.app_name = $event"

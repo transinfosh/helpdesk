@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Helpdesk VERSION\n"
 "Report-Msgid-Bugs-To: hello@frappe.io\n"
-"POT-Creation-Date: 2026-12-03 23:30+0806\n"
-"PO-Revision-Date: 2026-12-03 23:30+0806\n"
+"POT-Creation-Date: 2026-12-04 00:10+0806\n"
+"PO-Revision-Date: 2026-12-04 00:10+0806\n"
 "Last-Translator: hello@frappe.io\n"
 "Language-Team: hello@frappe.io\n"
 "MIME-Version: 1.0\n"
@@ -120,10 +120,11 @@ msgstr ""
 msgid "1 article is linked to a ticket. Archive it to keep the link, or delete it and remove it from the ticket."
 msgstr ""
 
-#: shared/src/utils.ts:257
+#: desk/src/components/Settings/Sla/utils.ts:10 shared/src/utils.ts:257
 msgid "1 day"
 msgstr ""
 
+#: desk/src/components/Settings/Sla/utils.ts:11
 #: desk/src/stores/statusExpiry.ts:25
 msgid "1 hour"
 msgstr ""
@@ -144,6 +145,10 @@ msgstr ""
 msgid "1 min read"
 msgstr ""
 
+#: desk/src/components/Settings/Sla/utils.ts:12
+msgid "1 minute"
+msgstr ""
+
 #: shared/src/utils.ts:87
 msgid "1 minute ago"
 msgstr ""
@@ -162,6 +167,10 @@ msgstr ""
 
 #: helpdesk/notifications.py:49
 msgid "1 person reacted to your comment"
+msgstr ""
+
+#: desk/src/components/Settings/Sla/utils.ts:14
+msgid "1 second"
 msgstr ""
 
 #: studio/helpdesk/components/settings/PortalOrganizationList.vue:84
@@ -454,7 +463,7 @@ msgstr ""
 #: desk/src/components/Settings/Holiday/HolidayView.vue:164
 #: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:5
 #: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:55
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:130
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:131
 msgid "Add Holiday"
 msgstr ""
 
@@ -609,7 +618,7 @@ msgstr ""
 msgid "Add workday"
 msgstr ""
 
-#: desk/src/components/TicketField.vue:121
+#: desk/src/components/TicketField.vue:143
 #, python-brace-format
 msgid "Add {0}"
 msgstr ""
@@ -621,6 +630,10 @@ msgstr ""
 #. Label of the about (Code) field in DocType 'HD Ticket Template'
 #: helpdesk/helpdesk/doctype/hd_ticket_template/hd_ticket_template.json:27
 msgid "Additional Information"
+msgstr ""
+
+#: desk/src/components/Settings/InviteAgents.vue:155
+msgid "Admin"
 msgstr ""
 
 #. Name of a role
@@ -636,6 +649,7 @@ msgstr ""
 
 #. Name of a role
 #. Label of a Link in the Helpdesk Workspace
+#: desk/src/components/Settings/InviteAgents.vue:151
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:76
 #: desk/src/components/layouts/Sidebar.vue:380
 #: desk/src/pages/dashboard/Dashboard.vue:73
@@ -1061,11 +1075,11 @@ msgstr ""
 #: desk/src/components/Settings/FieldDependency/FieldDependency.vue:72
 #: desk/src/components/Settings/Holiday/HolidayView.vue:193
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:264
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:301
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:302
 #: desk/src/components/Settings/Sla/SlaPolicyView.vue:382
 #: desk/src/components/Settings/Teams/NewTeam.vue:109
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:208
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:186
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:187
 msgid "Are you sure you want to go back? Unsaved changes will be lost."
 msgstr ""
 
@@ -1375,7 +1389,7 @@ msgstr ""
 msgid "At least one priority is required."
 msgstr ""
 
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:439
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:440
 msgid "At least one team is required"
 msgstr ""
 
@@ -1758,11 +1772,11 @@ msgstr ""
 msgid "Browse articles"
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:425
+#: desk/src/components/ListViewBuilder.vue:432
 msgid "Bulk Operation Failed"
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:428
+#: desk/src/components/ListViewBuilder.vue:435
 msgid "Bulk Operation Successful"
 msgstr ""
 
@@ -1799,7 +1813,7 @@ msgstr ""
 msgid "By {0} and {1} others"
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:844 shared/src/ExportModal.vue:15
+#: desk/src/components/ListViewBuilder.vue:854 shared/src/ExportModal.vue:15
 msgid "CSV"
 msgstr ""
 
@@ -1854,11 +1868,11 @@ msgstr ""
 msgid "Calls"
 msgstr ""
 
-#: desk/src/components/Settings/InviteAgents.vue:168
+#: desk/src/components/Settings/InviteAgents.vue:174
 msgid "Can invite new agents, manage tickets, create custom views and manage public views."
 msgstr ""
 
-#: desk/src/components/Settings/InviteAgents.vue:176
+#: desk/src/components/Settings/InviteAgents.vue:181
 msgid "Can manage all aspects of Helpdesk."
 msgstr ""
 
@@ -1882,7 +1896,7 @@ msgstr ""
 msgid "Can view tickets raised by all contacts of the customer."
 msgstr ""
 
-#: desk/src/components/Settings/InviteAgents.vue:160
+#: desk/src/components/Settings/InviteAgents.vue:167
 msgid "Can work on tickets, create custom views and manage private views."
 msgstr ""
 
@@ -1895,7 +1909,7 @@ msgid "Can't reset my password"
 msgstr ""
 
 #: desk/src/components/EmailEditor.vue:444
-#: desk/src/components/ListViewBuilder.vue:954
+#: desk/src/components/ListViewBuilder.vue:964
 #: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:49
 #: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:83
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:141
@@ -1907,7 +1921,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: desk/src/components/Settings/InviteAgents.vue:63
+#: desk/src/components/Settings/InviteAgents.vue:69
 msgid "Cancel Invitation"
 msgstr ""
 
@@ -2118,7 +2132,7 @@ msgstr ""
 msgid "Check this:"
 msgstr ""
 
-#: desk/src/components/Settings/FieldDependency/FieldDependencyFieldsSelection.vue:18
+#: desk/src/components/Settings/FieldDependency/FieldDependencyFieldsSelection.vue:19
 msgid "Child field"
 msgstr ""
 
@@ -2187,7 +2201,7 @@ msgstr ""
 msgid "Choose who can connect mailboxes"
 msgstr ""
 
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:69
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:70
 msgid "Choose who can view and use this response."
 msgstr ""
 
@@ -2199,6 +2213,7 @@ msgstr ""
 msgid "Choose your email provider"
 msgstr ""
 
+#: desk/src/components/TicketField.vue:219
 #: desk/src/components/command-palette/CommandPalette.vue:260
 #: desk/src/components/frappe-ui/Link.vue:44
 msgid "Clear"
@@ -2485,7 +2500,7 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:938
+#: desk/src/components/ListViewBuilder.vue:948
 msgid "Confirm Changes"
 msgstr ""
 
@@ -3288,7 +3303,7 @@ msgid "Date"
 msgstr ""
 
 #: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:74
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:183
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:184
 #: desk/src/components/Settings/Sla/SlaWorkDaysList.vue:94
 msgid "Day"
 msgstr ""
@@ -3403,9 +3418,9 @@ msgstr ""
 #: desk/src/components/DeleteWithTicketsDialog.vue:20
 #: desk/src/components/DeleteWithTicketsDialog.vue:65
 #: desk/src/components/DiscardButton.vue:38
-#: desk/src/components/ListViewBuilder.vue:388
-#: desk/src/components/ListViewBuilder.vue:392
-#: desk/src/components/ListViewBuilder.vue:398
+#: desk/src/components/ListViewBuilder.vue:395
+#: desk/src/components/ListViewBuilder.vue:399
+#: desk/src/components/ListViewBuilder.vue:405
 #: desk/src/components/Settings/Holiday/HLCalender.vue:132
 #: desk/src/components/Settings/SavedReplies/components/ActionsEditor.vue:57
 #: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:73
@@ -3842,7 +3857,7 @@ msgstr ""
 
 #: desk/src/components/Settings/Holiday/HLCalender.vue:118
 #: desk/src/components/Settings/Holiday/HolidaysTableView.vue:76
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:225
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:226
 #: desk/src/components/Settings/Sla/SlaPriorityListItem.vue:106
 #: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:131
 #: desk/src/components/ticket-agent/BulkEditModal.vue:2
@@ -4182,7 +4197,7 @@ msgstr ""
 msgid "Error while connecting to email account {0}"
 msgstr ""
 
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:302
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:303
 msgid "Error: Unable to find the holiday to update"
 msgstr ""
 
@@ -4206,32 +4221,32 @@ msgstr ""
 msgid "Every category is pinned"
 msgstr ""
 
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:116
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:117
 #: desk/src/components/Settings/Holiday/utils.ts:11
 msgid "Every fifth week"
 msgstr ""
 
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:96
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:97
 #: desk/src/components/Settings/Holiday/utils.ts:7
 msgid "Every first week"
 msgstr ""
 
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:111
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:112
 #: desk/src/components/Settings/Holiday/utils.ts:10
 msgid "Every fourth week"
 msgstr ""
 
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:101
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:102
 #: desk/src/components/Settings/Holiday/utils.ts:8
 msgid "Every second week"
 msgstr ""
 
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:106
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:107
 #: desk/src/components/Settings/Holiday/utils.ts:9
 msgid "Every third week"
 msgstr ""
 
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:86
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:87
 #: desk/src/components/Settings/Holiday/utils.ts:4
 msgid "Every week"
 msgstr ""
@@ -4253,7 +4268,7 @@ msgstr ""
 msgid "Everyone or Agents: who sees this field. It also needs the field's permission level to permit them, or it stays hidden regardless. Editable after creation lets customers change the field after they create the ticket. Agents can always change it. Read more about permission levels <a href=\"https://docs.frappe.io/helpdesk/customization/perm-levels-in-helpdesk\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>."
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:843 shared/src/ExportModal.vue:11
+#: desk/src/components/ListViewBuilder.vue:853 shared/src/ExportModal.vue:11
 #: shared/src/ExportModal.vue:19
 msgid "Excel"
 msgstr ""
@@ -4352,7 +4367,7 @@ msgstr ""
 
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:194
 #: desk/src/components/Settings/Telephony/Telephony.vue:187
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:174
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:175
 msgid "Failed to load telephony agent"
 msgstr ""
 
@@ -4363,7 +4378,7 @@ msgstr ""
 
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:244
 #: desk/src/components/Settings/Telephony/Telephony.vue:215
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:217
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:218
 msgid "Failed to save Twilio settings"
 msgstr ""
 
@@ -4693,7 +4708,7 @@ msgstr ""
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:210
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:211
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:35
 #: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:110
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
@@ -4800,7 +4815,7 @@ msgstr ""
 #: desk/src/components/SavedRepliesSelectorModal.vue:188
 #: desk/src/components/Settings/SavedReplies/SavedRepliesList.vue:309
 #: desk/src/components/Settings/SavedReplies/SavedRepliesList.vue:349
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:222
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:223
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:38
 msgid "Global"
 msgstr ""
@@ -5110,7 +5125,7 @@ msgstr ""
 msgid "Headings Weight"
 msgstr ""
 
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:110
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:111
 msgid "Hello {{ contact }}, \\n\\nWe are sorry for the inconvenience, we will get back to you soon. \\n\\nRegards, \\n{{ full_name }}"
 msgstr ""
 
@@ -5241,7 +5256,7 @@ msgstr ""
 msgid "Holiday list updated successfully."
 msgstr ""
 
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:314
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:315
 msgid "Holiday with the same day and repetition already exists"
 msgstr ""
 
@@ -5609,7 +5624,7 @@ msgstr ""
 msgid "Invitation cancelled"
 msgstr ""
 
-#: desk/src/components/Settings/InviteAgents.vue:248
+#: desk/src/components/Settings/InviteAgents.vue:253
 #: desk/src/components/customer/RevokeInviteButton.vue:40
 msgid "Invitation cancelled successfully"
 msgstr ""
@@ -6089,8 +6104,8 @@ msgstr ""
 
 #. Option for the 'Apply To' (Select) field in DocType 'HD Form Script'
 #. Label of the list_tab (Tab Break) field in DocType 'HD View'
-#: desk/src/components/ListViewBuilder.vue:1024
-#: desk/src/components/ListViewBuilder.vue:1115
+#: desk/src/components/ListViewBuilder.vue:1034
+#: desk/src/components/ListViewBuilder.vue:1125
 #: desk/src/components/Settings/Holiday/HolidayView.vue:150
 #: desk/src/components/ViewBreadcrumbs.vue:16
 #: desk/src/components/command-palette/ticketListCommands.ts:102
@@ -6122,6 +6137,7 @@ msgid "Load Default Columns"
 msgstr ""
 
 #: desk/src/components/ListViewBuilder.vue:140
+#: desk/src/components/ListViewBuilder.vue:246
 #: desk/src/components/SavedRepliesSelectorModal.vue:113
 #: desk/src/components/Settings/Agents.vue:165
 #: desk/src/components/Settings/Teams/TeamsList.vue:88
@@ -6322,6 +6338,7 @@ msgstr ""
 msgid "Manage your profile information."
 msgstr ""
 
+#: desk/src/components/Settings/InviteAgents.vue:153
 #: desk/src/components/customer/ContactCard.vue:25
 #: studio/helpdesk/stores/settings/roles.ts:17
 msgid "Manager"
@@ -6484,7 +6501,7 @@ msgstr ""
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:194
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:195
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:19
 #: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:106
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
@@ -6850,7 +6867,7 @@ msgstr ""
 msgid "Next ticket"
 msgstr ""
 
-#: desk/src/components/TicketField.vue:208 desk/src/components/UniInput.vue:112
+#: desk/src/components/TicketField.vue:246 desk/src/components/UniInput.vue:112
 #: desk/src/pages/project/Projects.vue:49
 msgid "No"
 msgstr ""
@@ -6864,7 +6881,7 @@ msgid "No Call Logs Found"
 msgstr ""
 
 #: desk/src/components/EmptyState.vue:13 desk/src/components/EmptyState.vue:63
-#: desk/src/components/ListViewBuilder.vue:500
+#: desk/src/components/ListViewBuilder.vue:507
 msgid "No Data Found"
 msgstr ""
 
@@ -7369,7 +7386,7 @@ msgstr ""
 msgid "On this page"
 msgstr ""
 
-#: desk/src/components/Settings/EmailNotifications/ShareFeedback.vue:20
+#: desk/src/components/Settings/EmailNotifications/ShareFeedback.vue:21
 msgid "On ticket status"
 msgstr ""
 
@@ -7684,7 +7701,7 @@ msgstr ""
 msgid "Pending"
 msgstr ""
 
-#: desk/src/components/Settings/InviteAgents.vue:42
+#: desk/src/components/Settings/InviteAgents.vue:48
 #: desk/src/components/customer/InviteContactDialog.vue:38
 msgid "Pending Invites"
 msgstr ""
@@ -7729,7 +7746,7 @@ msgstr ""
 #: desk/src/components/SavedRepliesSelectorModal.vue:186
 #: desk/src/components/Settings/SavedReplies/SavedRepliesList.vue:307
 #: desk/src/components/Settings/SavedReplies/SavedRepliesList.vue:341
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:212
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:213
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:38
 msgid "Personal"
 msgstr ""
@@ -7893,7 +7910,7 @@ msgstr ""
 msgid "Please enter an email address"
 msgstr ""
 
-#: desk/src/components/Settings/InviteAgents.vue:191
+#: desk/src/components/Settings/InviteAgents.vue:196
 msgid "Please enter at least one valid email to send an invite."
 msgstr ""
 
@@ -7908,7 +7925,7 @@ msgid "Please fill all required fields for Exotel"
 msgstr ""
 
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:229
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:206
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:207
 msgid "Please fill all required fields for Twilio"
 msgstr ""
 
@@ -7924,7 +7941,7 @@ msgstr ""
 msgid "Please select a child field first"
 msgstr ""
 
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:284
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:285
 msgid "Please select a day of the week"
 msgstr ""
 
@@ -7940,7 +7957,7 @@ msgstr ""
 msgid "Please select a priority"
 msgstr ""
 
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:291
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:292
 msgid "Please select at least one repetition option"
 msgstr ""
 
@@ -8396,7 +8413,7 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:76
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:77
 msgid "Refresh Apps"
 msgstr ""
 
@@ -8547,8 +8564,8 @@ msgstr ""
 msgid "Reopened tickets"
 msgstr ""
 
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:82
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:187
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:83
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:188
 msgid "Repetition"
 msgstr ""
 
@@ -8794,7 +8811,7 @@ msgid "Responded on"
 msgstr ""
 
 #. Label of the response_tab (Tab Break) field in DocType 'HD Ticket'
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:89
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:90
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:417
 msgid "Response"
 msgstr ""
@@ -8821,7 +8838,7 @@ msgstr ""
 msgid "Response due in {0}"
 msgstr ""
 
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:428
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:429
 msgid "Response is required"
 msgstr ""
 
@@ -8869,7 +8886,7 @@ msgstr ""
 msgid "Restrict tickets to be viewed and managed by team members only."
 msgstr ""
 
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:83
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:84
 msgid "Restrict visibility to these teams"
 msgstr ""
 
@@ -9070,7 +9087,7 @@ msgstr ""
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:214
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:215
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:39
 #: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:111
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
@@ -9079,7 +9096,7 @@ msgid "Saturday"
 msgstr ""
 
 #. Button label of the email-feedback Web Form
-#: desk/src/components/ListViewBuilder.vue:944
+#: desk/src/components/ListViewBuilder.vue:954
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:20
 #: desk/src/components/Settings/EmailNotifications/Notification.vue:23
 #: desk/src/components/Settings/FieldDependency/FieldDependency.vue:23
@@ -9143,11 +9160,11 @@ msgstr ""
 msgid "Saved reply duplicated successfully."
 msgstr ""
 
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:346
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:347
 msgid "Saved reply saved successfully."
 msgstr ""
 
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:410
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:411
 msgid "Saved reply updated successfully."
 msgstr ""
 
@@ -9439,6 +9456,18 @@ msgstr ""
 msgid "Select language"
 msgstr ""
 
+#: desk/src/components/Settings/EmailNotifications/ShareFeedback.vue:19
+#: desk/src/components/Settings/FieldDependency/FieldDependencyFieldsSelection.vue:10
+#: desk/src/components/Settings/FieldDependency/FieldDependencyFieldsSelection.vue:24
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:77
+#: desk/src/components/Settings/InviteAgents.vue:24
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:59
+#: desk/src/components/Settings/Sla/SlaStatusList.vue:6
+#: desk/src/components/Settings/Sla/SlaStatusList.vue:14
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:70
+msgid "Select option"
+msgstr ""
+
 #: desk/src/components/SearchMultiSelect.vue:40
 msgid "Select options..."
 msgstr ""
@@ -9461,7 +9490,7 @@ msgstr ""
 msgid "Select tags"
 msgstr ""
 
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:78
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:79
 msgid "Select teams"
 msgstr ""
 
@@ -9506,7 +9535,7 @@ msgstr ""
 msgid "Send (⌘ + ⏎)"
 msgstr ""
 
-#: desk/src/components/Settings/InviteAgents.vue:37
+#: desk/src/components/Settings/InviteAgents.vue:43
 msgid "Send Invites"
 msgstr ""
 
@@ -9771,7 +9800,7 @@ msgstr ""
 #: desk/src/components/Settings/EmailNotifications/Acknowledgement.vue:47
 #: desk/src/components/Settings/EmailNotifications/ReplyToAgents.vue:47
 #: desk/src/components/Settings/EmailNotifications/ReplyViaAgent.vue:47
-#: desk/src/components/Settings/EmailNotifications/ShareFeedback.vue:78
+#: desk/src/components/Settings/EmailNotifications/ShareFeedback.vue:79
 msgid "Settings updated successfully."
 msgstr ""
 
@@ -9955,7 +9984,7 @@ msgstr ""
 msgid "Some error occurred while renaming holiday list"
 msgstr ""
 
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:389
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:390
 msgid "Some error occurred while renaming saved reply"
 msgstr ""
 
@@ -10235,7 +10264,7 @@ msgstr ""
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:218
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:219
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:43
 #: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:112
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
@@ -10427,7 +10456,7 @@ msgstr ""
 #. Label of the agent_group (Link) field in DocType 'HD Ticket'
 #. Label of a Link in the Helpdesk Workspace
 #: desk/src/components/Settings/SavedReplies/SavedRepliesList.vue:345
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:217
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:218
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:59
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:60
 #: desk/src/components/layouts/Sidebar.vue:381
@@ -10497,7 +10526,7 @@ msgid "Team will only see their own tickets."
 msgstr ""
 
 #. Label of the teams (Table MultiSelect) field in DocType 'HD Saved Reply'
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:74
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:75
 #: desk/src/components/Settings/Teams/TeamsList.vue:3
 #: desk/src/components/Settings/settingsModal.ts:121
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:45
@@ -10511,7 +10540,7 @@ msgstr ""
 
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:274
 #: desk/src/components/Settings/Telephony/Telephony.vue:245
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:235
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:236
 msgid "Telephony settings updated successfully."
 msgstr ""
 
@@ -10841,7 +10870,7 @@ msgstr ""
 msgid "This view is public, and will be removed for all users."
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:939
+#: desk/src/components/ListViewBuilder.vue:949
 msgid "This view is public. Changes made will be visible to everyone."
 msgstr ""
 
@@ -10860,7 +10889,7 @@ msgstr ""
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:206
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:207
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:31
 #: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:109
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
@@ -11075,7 +11104,7 @@ msgstr ""
 msgid "Ticket raised outside working hours"
 msgstr ""
 
-#: desk/src/components/Settings/Sla/SlaStatusList.vue:12
+#: desk/src/components/Settings/Sla/SlaStatusList.vue:13
 msgid "Ticket reopen status"
 msgstr ""
 
@@ -11245,7 +11274,7 @@ msgid "Title Slug"
 msgstr ""
 
 #: desk/src/components/Settings/NewTeamModal.vue:48
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:418
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:419
 #: desk/src/stores/knowledgeBase.ts:19 desk/src/stores/knowledgeBase.ts:52
 #: desk/src/stores/knowledgeBase.ts:59
 msgid "Title is required"
@@ -11385,7 +11414,7 @@ msgstr ""
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:198
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:199
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:23
 #: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:107
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
@@ -11409,7 +11438,7 @@ msgstr ""
 msgid "TwiML App Name"
 msgstr ""
 
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:88
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:89
 msgid "TwiML App SID"
 msgstr ""
 
@@ -11418,7 +11447,7 @@ msgstr ""
 msgid "Twilio"
 msgstr ""
 
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:97
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:98
 msgid "Twilio number"
 msgstr ""
 
@@ -11552,12 +11581,12 @@ msgstr ""
 #: desk/src/components/Settings/FieldDependency/FieldDependency.vue:70
 #: desk/src/components/Settings/Holiday/HolidayView.vue:191
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:263
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:300
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:301
 #: desk/src/components/Settings/SettingsModal.vue:77
 #: desk/src/components/Settings/Sla/SlaPolicyView.vue:381
 #: desk/src/components/Settings/Teams/NewTeam.vue:108
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:207
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:185
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:186
 #: shared/src/settings/PinnedListDialog.vue:352
 #: studio/helpdesk/stores/settings/index.ts:62
 msgid "Unsaved changes"
@@ -11588,7 +11617,7 @@ msgstr ""
 msgid "Update"
 msgstr ""
 
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:130
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:131
 msgid "Update Holiday"
 msgstr ""
 
@@ -11746,7 +11775,7 @@ msgstr ""
 msgid "Value"
 msgstr ""
 
-#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:451
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:452
 msgid "Values can't be empty"
 msgstr ""
 
@@ -11873,7 +11902,7 @@ msgstr ""
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
-#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:202
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:203
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:27
 #: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:108
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
@@ -12053,7 +12082,7 @@ msgstr ""
 msgid "Yellow"
 msgstr ""
 
-#: desk/src/components/TicketField.vue:207 desk/src/components/UniInput.vue:111
+#: desk/src/components/TicketField.vue:245 desk/src/components/UniInput.vue:111
 #: desk/src/components/view-controls/Filter.vue:423
 #: desk/src/pages/project/Projects.vue:49
 msgid "Yes"
@@ -12319,6 +12348,10 @@ msgstr ""
 msgid "added tags {0}"
 msgstr ""
 
+#: desk/src/components/conditions-filter/CFCondition.vue:29
+msgid "and"
+msgstr ""
+
 #: desk/src/components/ticket-agent/AssignTo.vue:39
 msgid "assignees"
 msgstr ""
@@ -12492,6 +12525,10 @@ msgstr ""
 
 #: shared/src/filter/filter.ts:327
 msgid "not in"
+msgstr ""
+
+#: desk/src/components/conditions-filter/CFCondition.vue:29
+msgid "or"
 msgstr ""
 
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:312
@@ -12693,6 +12730,7 @@ msgstr ""
 msgid "{0} connected"
 msgstr ""
 
+#: desk/src/components/Settings/Sla/utils.ts:10
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:526
 #: shared/src/utils.ts:257
 #, python-brace-format
@@ -12717,6 +12755,11 @@ msgstr ""
 #: helpdesk/api/knowledge_base.py:840
 #, python-brace-format
 msgid "{0} has subcategories, and {1} is a subcategory. Move its subcategories first, or merge into a top-level category."
+msgstr ""
+
+#: desk/src/components/Settings/Sla/utils.ts:11
+#, python-brace-format
+msgid "{0} hours"
 msgstr ""
 
 #: shared/src/utils.ts:91
@@ -12799,12 +12842,12 @@ msgstr ""
 msgid "{0} is typing"
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:462
+#: desk/src/components/ListViewBuilder.vue:469
 #, python-brace-format
 msgid "{0} item(s) deleted successfully"
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:476
+#: desk/src/components/ListViewBuilder.vue:483
 #, python-brace-format
 msgid "{0} item(s) queued for deletion"
 msgstr ""
@@ -12840,6 +12883,11 @@ msgstr ""
 msgid "{0} min read"
 msgstr ""
 
+#: desk/src/components/Settings/Sla/utils.ts:12
+#, python-brace-format
+msgid "{0} minutes"
+msgstr ""
+
 #: shared/src/utils.ts:89
 #, python-brace-format
 msgid "{0} minutes ago"
@@ -12863,6 +12911,11 @@ msgstr ""
 #: desk/src/pages/setup/SetupPreviewDesk.vue:326
 #, python-brace-format
 msgid "{0} of {0}"
+msgstr ""
+
+#: desk/src/components/ListViewBuilder.vue:250
+#, python-brace-format
+msgid "{0} of {1}"
 msgstr ""
 
 #: helpdesk/overrides/user_invitation.py:38
@@ -12923,6 +12976,11 @@ msgstr ""
 #: desk/src/pages/home/components/RecentFeedback.vue:46
 #, python-brace-format
 msgid "{0} reviews"
+msgstr ""
+
+#: desk/src/components/Settings/Sla/utils.ts:14
+#, python-brace-format
+msgid "{0} seconds"
 msgstr ""
 
 #: studio/helpdesk/components/settings/PortalOrganizationList.vue:85

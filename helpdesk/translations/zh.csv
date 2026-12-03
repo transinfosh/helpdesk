@@ -2,3 +2,12 @@ changed {0},更改了{0}
 cleared {0},清空了{0}
 set {0} to,将{0}设为
 updated {0},更新了{0}
+Add Group By,添加分组
+Aggregate,聚合
+Add Aggregate,添加聚合
+Show totals,显示合计
+Connect mailboxes to send and receive email.,连接邮箱以收发邮件。
+Default incoming,默认收件邮箱
+Default outgoing,默认发件邮箱
+Mailboxes,邮箱
+Receive,接收

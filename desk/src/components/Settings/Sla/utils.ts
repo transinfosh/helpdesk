@@ -1,26 +1,16 @@
+import { __ } from "@/translation";
+
 export function formatTimeHMS(seconds) {
   const days = Math.floor(seconds / (3600 * 24));
   const hours = Math.floor((seconds % (3600 * 24)) / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
   const remainingSeconds = Math.floor(seconds % 60);
 
-  let formattedTime = "";
-
-  if (days > 0) {
-    formattedTime += ` ${days} ${days === 1 ? "day" : "days"}`;
-  }
-
-  if (hours > 0) {
-    formattedTime += ` ${hours} ${hours === 1 ? "hour" : "hours"}`;
-  }
-
-  if (minutes > 0) {
-    formattedTime += ` ${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
-  }
-
-  if (remainingSeconds > 0) {
-    formattedTime += ` ${remainingSeconds} ${remainingSeconds === 1 ? "second" : "seconds"}`;
-  }
-
-  return formattedTime.trim();
+  return [
+    days > 0 && (days === 1 ? __("1 day") : __("{0} days", days)),
+    hours > 0 && (hours === 1 ? __("1 hour") : __("{0} hours", hours)),
+    minutes > 0 && (minutes === 1 ? __("1 minute") : __("{0} minutes", minutes)),
+    remainingSeconds > 0 &&
+      (remainingSeconds === 1 ? __("1 second") : __("{0} seconds", remainingSeconds)),
+  ].filter(Boolean).join(" ");
 }

@@ -9,7 +9,7 @@
           :placeholder="__('Select Priority')"
           :label="__('Priority')"
           v-model="priorityData.priority"
-          :options="priorityOptions"
+          :options="priorityOptions.map((option) => ({ ...option, label: __(option.label) }))"
           required
         />
         <div>
@@ -116,7 +116,7 @@ const props = defineProps({
   },
 });
 
-const priorityOptions = inject("priorityOptions");
+const priorityOptions = inject<{ label: string; value: string }[]>("priorityOptions", []);
 
 const priorityData = ref({
   priority: props.row.priority,

@@ -6,6 +6,7 @@ from uuid import UUID, uuid4
 from zipfile import ZipFile
 
 import frappe
+from bs4 import BeautifulSoup
 from docx import Document as WordDocument
 from frappe.tests import IntegrationTestCase
 from openpyxl import Workbook
@@ -297,6 +298,34 @@ class TestRemoteIntake(IntegrationTestCase):
                     str(first["name"]), self.customer, "someone@example.net"
                 )
 
+    def test_ticket_stores_restricted_markdown_and_returns_plain_text(self):
+        description = (
+            "# Export issue\n\n**Expected** and *actual*\n\n- First\n- Second\n\n"
+            "> Reported result\n\n```\n<sample>\n```\n\n[Guide](https://example.org/guide)\n\n"
+            '<a href="javascript:void(0)" onclick="unused">Invalid link</a>\n\n'
+            '<img src="/hidden" onerror="unused"><script>discard_me</script>'
+        )
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ), self.set_user(self.agent):
+            ticket = remote_intake.submit_ticket(
+                "Markdown report", description, self.customer, {"email": self.reporter},
+                str(uuid4()), project="<em>Project</em>",
+            )
+            detail = remote_intake.get_ticket_detail(str(ticket["name"]), self.customer, self.reporter)
+        stored = BeautifulSoup(frappe.db.get_value("HD Ticket", ticket["name"], "description"), "html.parser")
+        self.assertEqual(stored.h1.get_text(), "Export issue")
+        self.assertEqual(stored.strong.get_text(), "Expected")
+        self.assertEqual(stored.em.get_text(), "actual")
+        self.assertEqual(len(stored.select("ul li")), 2)
+        self.assertEqual(stored.blockquote.get_text(strip=True), "Reported result")
+        self.assertEqual(stored.select_one("pre code").get_text().strip(), "<sample>")
+        self.assertEqual([a["href"] for a in stored.select("a[href]")], ["https://example.org/guide"])
+        self.assertFalse(stored.select("img, script, [onclick], [onerror]"))
+        self.assertNotIn("discard_me", stored.get_text())
+        self.assertIn("<em>Project</em>", detail["description"])
+        self.assertNotIn("<h1>", detail["description"])
+
     def test_console_diagnostics_are_redacted_and_html_escaped(self):
         with patch.dict(
             frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
@@ -334,7 +363,7 @@ class TestRemoteIntake(IntegrationTestCase):
             frappe.set_user(self.agent)
             ticket = remote_intake.submit_ticket(
                 "Readback",
-                "Opening <content>",
+                "Opening &lt;content&gt;",
                 self.customer,
                 {"email": self.reporter, "full_name": "Remote Reporter"},
                 str(uuid4()),

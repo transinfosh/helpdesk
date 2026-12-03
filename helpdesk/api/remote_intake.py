@@ -9,9 +9,10 @@ from urllib.parse import urlsplit
 from uuid import UUID
 
 import frappe
+import nh3
 from bs4 import BeautifulSoup
 from frappe import _
-from frappe.utils import cint, validate_email_address
+from frappe.utils import cint, md_to_html, validate_email_address
 
 from helpdesk.api.feedback_attachment import (
     FILE_BYTES,
@@ -22,6 +23,12 @@ from helpdesk.api.feedback_attachment import (
 
 ORIGIN = "remote-desk-widget"
 TICKET_FIELDS = ("name", "status", "subject", "creation")
+# Keep these elements in sync with the Desk feedback preview.
+MARKDOWN_TAGS = {
+    "p", "br", "hr", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li",
+    "blockquote", "pre", "code", "em", "strong", "del", "b", "i", "a",
+    "table", "thead", "tbody", "tr", "th", "td",
+}
 DIAGNOSTIC_FIELDS = ("url", "route", "doctype", "docname", "viewport", "user_agent")
 CONSOLE_DIAGNOSTIC_LIMITS = {"console_errors": 5, "console_warnings": 3}
 CONSOLE_ENTRY_LIMIT = 160
@@ -296,7 +303,18 @@ def _description(
         frappe.throw(_("Feedback description must be 12,000 characters or shorter."))
     parts = []
     if description.strip():
-        parts.append("<p>" + escape(description.strip()).replace("\n", "<br>") + "</p>")
+        parts.append(
+            nh3.clean(
+                md_to_html(description),
+                tags=MARKDOWN_TAGS,
+                attributes={"a": {"href"}},
+                clean_content_tags={"script", "style"},
+                url_schemes={"http", "https", "mailto"},
+                url_relative="deny",
+                set_tag_attribute_values={"a": {"target": "_blank"}},
+                link_rel="noopener noreferrer",
+            )
+        )
     for label, value in ((_("Project"), project), (_("Source site"), source_site)):
         if value := _text(value, 140):
             parts.append(f"<p><strong>{escape(label)}</strong> {escape(value)}</p>")

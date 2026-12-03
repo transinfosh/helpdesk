@@ -1,4 +1,5 @@
 from copy import copy
+from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
@@ -12,6 +13,7 @@ from frappe.tests import IntegrationTestCase
 from frappe.tests.utils import change_settings
 from openpyxl import Workbook
 from pypdf import PdfWriter
+from redis.exceptions import ConnectionError as RedisConnectionError
 from werkzeug.wrappers import Request
 
 from helpdesk.api import feedback_attachment as policy
@@ -609,6 +611,181 @@ class TestRemoteIntake(IntegrationTestCase):
         with self.assertRaises(frappe.ValidationError):
             self.submit_as_reporter(email)
         self.assertFalse(frappe.db.exists("HD Ticket", {"raised_by": email}))
+
+    def test_ticket_portal_link_falls_back_without_creating_a_user(self):
+        name = self.submit_as_reporter(self.reporter)
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            link = remote_intake.create_ticket_portal_link(
+                name, self.customer, self.reporter
+            )
+        self.assertEqual(link, {"path": f"/help/my-tickets/{name}", "sso": False})
+        self.assertFalse(frappe.db.exists("User", self.reporter))
+
+    def test_ticket_portal_link_requires_customer_enrollment_and_ticket_scope(self):
+        reporter = make_contact()
+        ticket = self.submit_as_reporter(reporter["user"])
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            self.assertFalse(
+                remote_intake.create_ticket_portal_link(
+                    ticket, self.customer, reporter["user"]
+                )["sso"]
+            )
+            with self.assertRaises(frappe.PermissionError):
+                remote_intake.create_ticket_portal_link(
+                    ticket, self.customer, self.reporter
+                )
+            with self.assertRaises(frappe.PermissionError):
+                remote_intake.create_ticket_portal_link(
+                    ticket, "Other Customer", reporter["user"]
+                )
+
+    def test_ticket_portal_link_only_grants_ordinary_website_accounts(self):
+        reporter, ticket = self.make_portal_reporter()
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            frappe.set_user("Administrator")
+            frappe.get_doc("User", reporter).add_roles("Agent")
+            frappe.set_user(self.agent)
+            self.assertEqual(
+                remote_intake.create_ticket_portal_link(
+                    ticket, self.customer, reporter
+                ),
+                {"path": f"/helpdesk/tickets/{ticket}", "sso": False},
+            )
+            frappe.db.set_value("User", reporter, "enabled", 0)
+            with self.assertRaises(frappe.ValidationError):
+                remote_intake.create_ticket_portal_link(ticket, self.customer, reporter)
+            frappe.db.set_value("User", reporter, "enabled", 1)
+            frappe.db.set_value("User", "Administrator", "email", reporter)
+            with self.assertRaises(frappe.ValidationError):
+                remote_intake.create_ticket_portal_link(ticket, self.customer, reporter)
+
+    def test_ticket_portal_link_reuses_matching_session_and_rejects_replay(self):
+        reporter, ticket = self.make_portal_reporter()
+        token = self.issue_portal_token(reporter, ticket)
+        frappe.set_user(reporter)
+        sid = frappe.session.sid
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            first = self.redeem_portal_token(token, reporter)
+            self.assertEqual(first.status_code, 303)
+            self.assertEqual(first.location, f"/help/my-tickets/{ticket}")
+            self.assertEqual(frappe.session.sid, sid)
+            second = self.redeem_portal_token(token, reporter)
+            self.assertEqual(second.status_code, 403)
+        for response in (first, second):
+            self.assertEqual(response.headers["Cache-Control"], "no-store")
+            self.assertEqual(response.headers["Pragma"], "no-cache")
+            self.assertEqual(response.headers["Referrer-Policy"], "no-referrer")
+
+    def test_ticket_portal_link_preserves_different_session_and_cannot_be_used_over_get(
+        self,
+    ):
+        reporter, ticket = self.make_portal_reporter()
+        token = self.issue_portal_token(reporter, ticket)
+        rejected = self.redeem_portal_token(token, "Guest", method="GET")
+        self.assertEqual(rejected.status_code, 405)
+        self.assertEqual(rejected.headers["Allow"], "POST")
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            self.assertEqual(
+                self.redeem_portal_token(token, self.agent).status_code, 409
+            )
+        self.assertEqual(frappe.session.user, self.agent)
+        self.assertEqual(self.redeem_portal_token(token, reporter).status_code, 403)
+
+    def test_ticket_portal_link_checks_fresh_membership_account_and_ticket(self):
+        reporter, ticket = self.make_portal_reporter()
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            token = self.issue_portal_token(reporter, ticket)
+            member = frappe.db.get_value(
+                "HD Customer Member", {"parent": self.customer}
+            )
+            frappe.db.set_value("HD Customer Member", member, "is_manager", 1)
+            self.assertEqual(self.redeem_portal_token(token, reporter).status_code, 403)
+            frappe.db.set_value("HD Customer Member", member, "is_manager", 0)
+
+            token = self.issue_portal_token(reporter, ticket)
+            frappe.set_user("Administrator")
+            frappe.get_doc("User", reporter).add_roles("Agent")
+            self.assertEqual(self.redeem_portal_token(token, reporter).status_code, 403)
+            frappe.set_user("Administrator")
+            frappe.get_doc("User", reporter).remove_roles("Agent")
+
+            token = self.issue_portal_token(reporter, ticket)
+            frappe.db.set_value("HD Ticket", ticket, "owner", "Administrator")
+            self.assertEqual(self.redeem_portal_token(token, reporter).status_code, 403)
+
+    def test_ticket_portal_link_handles_expiry_redis_errors_and_rate_limit(self):
+        reporter, ticket = self.make_portal_reporter()
+        token = self.issue_portal_token(reporter, ticket)
+        digest = sha256(token.encode()).hexdigest()
+        key = frappe.cache.make_key(f"helpdesk:ticket-portal:{digest}")
+        self.assertIn(frappe.cache.ttl(key), range(1, 61))
+        frappe.cache.pexpire(key, 0)
+        self.assertEqual(self.redeem_portal_token(token, reporter).status_code, 403)
+
+        token = self.issue_portal_token(reporter, ticket)
+        with patch.object(frappe.cache, "getdel", side_effect=RedisConnectionError):
+            self.assertEqual(self.redeem_portal_token(token, reporter).status_code, 403)
+
+        ip = str(uuid4())
+        for _ in range(20):
+            self.redeem_portal_token("", "Guest", ip=ip)
+        response = self.redeem_portal_token(token, "Guest", ip=ip)
+        self.assertEqual(response.status_code, 429)
+        self.assertEqual(response.headers["Referrer-Policy"], "no-referrer")
+        self.assertNotIn(token, response.get_data(as_text=True))
+
+    def make_portal_reporter(self):
+        reporter = make_contact()
+        customer = frappe.get_doc("HD Customer", self.customer)
+        customer.add_contact(reporter["contact"])
+        customer.save()
+        return reporter["user"], self.submit_as_reporter(reporter["user"])
+
+    def issue_portal_token(self, reporter, ticket):
+        frappe.set_user(self.agent)
+        with patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            link = remote_intake.create_ticket_portal_link(
+                ticket, self.customer, reporter
+            )
+        self.assertTrue(link["sso"])
+        path, token = link["path"].split("#")
+        self.assertEqual(
+            path, "/api/method/helpdesk.api.remote_intake.ticket_portal_login"
+        )
+        self.assertRegex(token, r"^[A-Za-z0-9_-]{43}$")
+        return token
+
+    def redeem_portal_token(self, token, user, method="POST", ip=None):
+        frappe.set_user(user)
+        previous_request = frappe.local.request
+        previous_headers = frappe.local.response_headers
+        frappe.local.request = Request.from_values(
+            method=method,
+            data={"token": token},
+            headers={"Sec-Fetch-Site": "same-origin"},
+        )
+        frappe.local.response_headers = {}
+        frappe.local.form_dict.token = token
+        try:
+            with patch.object(frappe.local, "request_ip", ip or str(uuid4())):
+                return remote_intake.redeem_ticket_portal_link()
+        finally:
+            frappe.local.request = previous_request
+            frappe.local.response_headers = previous_headers
 
     def test_links_existing_website_user_without_opening_a_portal_account(self):
         reporter = frappe.get_doc(

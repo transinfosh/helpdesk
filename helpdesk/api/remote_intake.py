@@ -1,7 +1,9 @@
 """Remote feedback endpoints for dedicated customer-site credentials."""
 
 import hashlib
+import json
 import re
+import secrets
 from email.utils import getaddresses
 from html import escape
 from pathlib import Path
@@ -11,8 +13,13 @@ from uuid import UUID
 import frappe
 import nh3
 from bs4 import BeautifulSoup
-from frappe import _
+from frappe import STANDARD_USERS, _
+from frappe.rate_limiter import rate_limit
+from frappe.twofactor import should_run_2fa
 from frappe.utils import cint, md_to_html, validate_email_address
+from redis.exceptions import RedisError
+from werkzeug.utils import redirect
+from werkzeug.wrappers import Response
 
 from helpdesk.api.feedback_attachment import (
     FILE_BYTES,
@@ -21,9 +28,33 @@ from helpdesk.api.feedback_attachment import (
     TOTAL_FILE_BYTES,
     validate_attachment,
 )
+from helpdesk.utils import CUSTOMER_PORTAL_ROOT
 
 ORIGIN = "remote-desk-widget"
-TICKET_FIELDS = ("name", "status", "subject", "ticket_type", "project", "creation", "modified")
+PORTAL_LANDING = "/api/method/helpdesk.api.remote_intake.ticket_portal_login"
+PORTAL_CONSUME = "/api/method/helpdesk.api.remote_intake.redeem_ticket_portal_link"
+PORTAL_TOKEN_PATTERN = r"[A-Za-z0-9_-]{43}"
+PORTAL_HEADERS = {
+    "Cache-Control": "no-store",
+    "Pragma": "no-cache",
+    "Referrer-Policy": "no-referrer",
+}
+INTERNAL_ROLES = {
+    "Agent",
+    "Agent Manager",
+    "Administrator",
+    "Desk User",
+    "System Manager",
+}
+TICKET_FIELDS = (
+    "name",
+    "status",
+    "subject",
+    "ticket_type",
+    "project",
+    "creation",
+    "modified",
+)
 # Keep these elements in sync with the Desk feedback preview.
 MARKDOWN_TAGS = {
     "p", "br", "hr", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li",
@@ -187,6 +218,255 @@ def get_ticket_detail(
     return ticket
 
 
+@frappe.whitelist(methods=["POST"])
+def create_ticket_portal_link(
+    ticket_name: str,
+    customer_name: str,
+    reporter_email: str = "",
+    reporter_username: str = "",
+) -> dict:
+    owner, customer = _integration(customer_name)
+    reporter = _reporter_email(owner, reporter_email, reporter_username)
+    scope = {**_scope(owner, customer, reporter), "name": ticket_name}
+    if not re.fullmatch(r"[0-9]+", ticket_name) or not frappe.get_list(
+        "HD Ticket", filters=scope, pluck="name", limit=1
+    ):
+        frappe.throw(_("Feedback ticket is unavailable."), frappe.PermissionError)
+    frappe.has_permission("HD Ticket", "read", doc=ticket_name, throw=True)
+
+    account = _reporter_account(reporter)
+    path = _customer_ticket_path(ticket_name)
+    if not account:
+        return {"path": path, "sso": False}
+    roles = _stored_roles(account.name)
+    if _internal_account(account, roles):
+        return {"path": f"/helpdesk/tickets/{ticket_name}", "sso": False}
+    if not _portal_access(account, roles, customer, reporter, ticket_name):
+        return {"path": path, "sso": False}
+
+    token = secrets.token_urlsafe(32)
+    payload = json.dumps(
+        {
+            "issuer": owner,
+            "customer": customer,
+            "reporter": reporter,
+            "user": account.name,
+            "ticket": ticket_name,
+        }
+    )
+    frappe.local.response_headers.update(PORTAL_HEADERS)
+    try:
+        stored = frappe.cache.set(_portal_cache_key(token), payload, ex=60, nx=True)
+    except RedisError:
+        stored = False
+    if not stored:
+        return {"path": path, "sso": False}
+    return {"path": f"{PORTAL_LANDING}#{token}", "sso": True}
+
+
+@frappe.whitelist(allow_guest=True, methods=["GET"])
+def ticket_portal_login() -> Response:
+    from frappe.sessions import get_csrf_token
+
+    frappe.local.response_headers.update(PORTAL_HEADERS)
+    nonce = secrets.token_urlsafe(24)
+    html = frappe.render_template(
+        "templates/ticket_portal_login.html",
+        {
+            "title": _("Open Helpdesk ticket"),
+            "message": _("Opening your Helpdesk ticket…"),
+            "invalid": _(
+                "This Helpdesk link is unavailable. Open a new link from My Feedback."
+            ),
+            "csrf_token": get_csrf_token() if frappe.session.user != "Guest" else "",
+            "action": PORTAL_CONSUME,
+            "nonce": nonce,
+            "token_pattern": PORTAL_TOKEN_PATTERN,
+        },
+    )
+    return Response(
+        html,
+        mimetype="text/html",
+        headers={
+            **PORTAL_HEADERS,
+            "Content-Security-Policy": (
+                f"default-src 'none'; script-src 'nonce-{nonce}'; "
+                "form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+            ),
+        },
+    )
+
+
+@frappe.whitelist(
+    allow_guest=True, methods=["POST", "GET", "HEAD", "PUT", "PATCH", "DELETE"]
+)
+def redeem_ticket_portal_link() -> Response:
+    # The standard Frappe CSRF check runs before dispatch. The token itself is
+    # accepted from the same-origin form only and removed from request diagnostics.
+    request = frappe.request
+    frappe.form_dict.pop("token", None)
+    frappe.flags.disable_traceback = True
+    frappe.local.response_headers.update(PORTAL_HEADERS)
+    if request.method != "POST":
+        response = _portal_error(405)
+        response.headers["Allow"] = "POST"
+        return response
+
+    try:
+        return _redeem_portal_post()
+    except frappe.RateLimitExceededError:
+        return _portal_error(
+            429,
+            _("Too many attempts. Wait a moment and open a new link from My Feedback."),
+        )
+    except (
+        RedisError,
+        ValueError,
+        frappe.AuthenticationError,
+        frappe.ValidationError,
+        frappe.DoesNotExistError,
+        frappe.PermissionError,
+    ):
+        return _portal_error()
+
+
+@rate_limit(limit=20, seconds=60)
+def _redeem_portal_post() -> Response:
+    request = frappe.request
+    if (
+        request.headers.get("Sec-Fetch-Site") != "same-origin"
+        or request.query_string
+        or request.mimetype != "application/x-www-form-urlencoded"
+        or request.authorization
+        or request.headers.get("Frappe-Authorization-Source")
+        or request.form.keys() - {"token", "csrf_token"}
+        or len(request.form.getlist("token")) != 1
+    ):
+        return _portal_error()
+    token = request.form.get("token", "")
+    if not re.fullmatch(PORTAL_TOKEN_PATTERN, token):
+        return _portal_error()
+    raw = frappe.cache.getdel(_portal_cache_key(token))
+    del token
+    if raw is None:
+        return _portal_error()
+
+    grant = frappe._dict(json.loads(raw))
+    if (
+        not _bound_integration_agent(grant.issuer, grant.customer)
+        or not frappe.has_permission(
+            "HD Customer", "read", doc=grant.customer, user=grant.issuer
+        )
+        or not frappe.db.exists(
+            "HD Ticket",
+            {
+                **_scope(grant.issuer, grant.customer, grant.reporter),
+                "name": grant.ticket,
+            },
+        )
+        or not frappe.has_permission(
+            "HD Ticket", "read", doc=grant.ticket, user=grant.issuer
+        )
+    ):
+        return _portal_error()
+
+    account = _reporter_account(grant.reporter, for_update=True)
+    if not account or account.name != grant.user:
+        return _portal_error()
+    roles = _stored_roles(account.name)
+    if _internal_account(account, roles) or not _portal_access(
+        account, roles, grant.customer, grant.reporter, grant.ticket
+    ):
+        return _portal_error()
+
+    if frappe.session.user not in {"Guest", grant.user}:
+        return _portal_error(
+            409,
+            _(
+                "Helpdesk is signed in to another account. Switch accounts or use a separate browser profile, then open a new link from My Feedback."
+            ),
+        )
+    if frappe.session.user == "Guest":
+        frappe.local.login_manager.login_as(grant.user)
+    response = redirect(_customer_ticket_path(grant.ticket), code=303)
+    response.headers.update(PORTAL_HEADERS)
+    return response
+
+
+def _portal_error(status: int = 403, message: str | None = None) -> Response:
+    title = _("Helpdesk link unavailable")
+    message = message or _(
+        "This Helpdesk link is unavailable. Open a new link from My Feedback."
+    )
+    return Response(
+        f'<!doctype html><html lang="{escape(frappe.local.lang)}"><meta charset="utf-8">'
+        f"<title>{escape(title)}</title><h1>{escape(title)}</h1><p>{escape(message)}</p>",
+        status=status,
+        mimetype="text/html",
+        headers=PORTAL_HEADERS,
+    )
+
+
+def _customer_ticket_path(ticket: str) -> str:
+    return f"{CUSTOMER_PORTAL_ROOT}/my-tickets/{ticket}"
+
+
+def _portal_cache_key(token: str) -> bytes:
+    return frappe.cache.make_key(
+        f"helpdesk:ticket-portal:{hashlib.sha256(token.encode()).hexdigest()}"
+    )
+
+
+def _internal_account(account, roles: list[str]) -> bool:
+    return (
+        account.name == "Administrator"
+        or account.user_type == "System User"
+        or bool(
+            INTERNAL_ROLES.intersection(roles)
+            or (
+                roles
+                and frappe.db.exists("Role", {"name": ("in", roles), "desk_access": 1})
+            )
+            or frappe.db.exists("HD Agent", {"user": account.name, "is_active": 1})
+        )
+    )
+
+
+def _portal_access(
+    account, roles: list[str], customer: str, reporter: str, ticket: str
+) -> bool:
+    if (
+        account.name in STANDARD_USERS
+        or account.user_type != "Website User"
+        or account.name != reporter
+        or reporter.endswith(".feedback")
+        or "HD Customer" not in roles
+        or "HD Customer Manager" in roles
+        or should_run_2fa(account.name)
+    ):
+        return False
+    contact = frappe.qb.DocType("Contact")
+    member = frappe.qb.DocType("HD Customer Member")
+    enrolled = (
+        frappe.qb.from_(member)
+        .join(contact)
+        .on(contact.name == member.contact_name)
+        .select(member.name)
+        .where(
+            (member.parent == customer)
+            & (member.parenttype == "HD Customer")
+            & (member.is_manager == 0)
+            & (contact.user == account.name)
+        )
+        .limit(1)
+        .run()
+    )
+    return bool(
+        enrolled
+        and frappe.has_permission("HD Ticket", "read", doc=ticket, user=account.name)
+    )
+
+
 def _hydrate_ticket_summaries(rows: list[dict]) -> list[dict]:
     if not rows:
         return rows
@@ -230,8 +510,7 @@ def _integration(
     user = frappe.session.user
     request = frappe.request
     header = request.headers.get("Authorization", "") if request else ""
-    bindings = frappe.conf.get("helpdesk_remote_intake_customers") or {}
-    customer = bindings.get(user)
+    customer = (frappe.conf.get("helpdesk_remote_intake_customers") or {}).get(user)
     if (
         not customer
         or (require_customer and not requested_customer)
@@ -239,9 +518,7 @@ def _integration(
         or not re.fullmatch(r"(?i:token) [^\s:]+:[^\s:]+", header)
         or request.cookies.get("sid") not in (None, "", "Guest")
         or request.headers.get("Frappe-Authorization-Source")
-        or "Agent" not in (roles := frappe.get_roles(user))
-        or {"Administrator", "System Manager", "Agent Manager"}.intersection(roles)
-        or not frappe.db.get_value("HD Agent", user, "is_active")
+        or not _active_integration_agent(user, frappe.get_roles(user))
     ):
         frappe.throw(
             _("You are not permitted to access remote feedback."),
@@ -249,6 +526,30 @@ def _integration(
         )
     frappe.has_permission("HD Customer", "read", doc=customer, throw=True)
     return user, customer
+
+
+def _active_integration_agent(user: str, roles: list[str]) -> bool:
+    return (
+        "Agent" in roles
+        and not {"Administrator", "System Manager", "Agent Manager"}.intersection(roles)
+        and frappe.db.get_value("HD Agent", user, "is_active")
+    )
+
+
+def _bound_integration_agent(user: str, customer: str) -> bool:
+    return (
+        (frappe.conf.get("helpdesk_remote_intake_customers") or {}).get(user)
+        == customer
+        and user not in STANDARD_USERS
+        and frappe.db.get_value("User", user, "enabled")
+        and _active_integration_agent(user, _stored_roles(user))
+    )
+
+
+def _stored_roles(user: str) -> list[str]:
+    return frappe.db.get_all(
+        "Has Role", filters={"parenttype": "User", "parent": user}, pluck="role"
+    )
 
 
 def _scope(owner: str, customer: str, email: str) -> dict:
@@ -275,20 +576,28 @@ def _reporter_email(owner: str, raw_email: str | None, raw_username: str | None)
     return f"{_digest(owner, username)[:32]}@{_digest(owner)[:24]}.feedback"
 
 
-def _resolve_contact(email: str, name: str) -> str | None:
+def _reporter_account(email: str, *, for_update=False):
     accounts = frappe.db.get_values(
         "User",
         {"email": email},
         ["name", "enabled", "user_type"],
         as_dict=True,
         limit=2,
+        for_update=for_update,
     )
     if len(accounts) > 1:
         frappe.throw(_("The reporter email matches multiple Helpdesk accounts."))
     account = accounts[0] if accounts else None
-    if account and (
-        not account.enabled or account.user_type not in ("Website User", "System User")
-    ):
+    if account and not account.enabled:
+        frappe.throw(
+            _("The reporter email is already used by an incompatible Helpdesk account.")
+        )
+    return account
+
+
+def _resolve_contact(email: str, name: str) -> str | None:
+    account = _reporter_account(email)
+    if account and account.user_type not in ("Website User", "System User"):
         frappe.throw(
             _("The reporter email is already used by an incompatible Helpdesk account.")
         )

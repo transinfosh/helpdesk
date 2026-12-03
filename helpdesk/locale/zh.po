@@ -6927,3 +6927,21 @@ msgstr "是"
 #: desk/src/pages/project/Projects.vue:49
 msgid "No"
 msgstr "否"
+
+msgid "Open Helpdesk ticket"
+msgstr "打开 Helpdesk 工单"
+
+msgid "Opening your Helpdesk ticket…"
+msgstr "正在打开 Helpdesk 工单…"
+
+msgid "This Helpdesk link is unavailable. Open a new link from My Feedback."
+msgstr "此 Helpdesk 链接已失效。请从「我的反馈」重新打开工单。"
+
+msgid "Too many attempts. Wait a moment and open a new link from My Feedback."
+msgstr "尝试次数过多。请稍候，再从「我的反馈」重新打开工单。"
+
+msgid "Helpdesk is signed in to another account. Switch accounts or use a separate browser profile, then open a new link from My Feedback."
+msgstr "Helpdesk 当前登录的是另一个账号。请切换账号，或使用独立的浏览器个人资料，然后从「我的反馈」重新打开工单。"
+
+msgid "Helpdesk link unavailable"
+msgstr "Helpdesk 链接不可用"

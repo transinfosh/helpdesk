@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ frappe.lang | e }}">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ title | e }}</title>
+</head>
+<body>
+	<h1>{{ title | e }}</h1>
+	<p id="status" role="status">{{ message | e }}</p>
+	<noscript>{{ invalid | e }}</noscript>
+	<form id="redeem" action="{{ action | e }}" method="post" hidden>
+		<input type="hidden" name="token">
+		{% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token | e }}">{% endif %}
+	</form>
+	<script nonce="{{ nonce | e }}">
+		const token = location.hash.slice(1);
+		history.replaceState(null, "", location.pathname);
+		const form = document.getElementById("redeem");
+		if (/^{{ token_pattern }}$/.test(token)) {
+			form.elements.token.value = token;
+			form.submit();
+		} else {
+			document.getElementById("status").textContent = {{ invalid | tojson }};
+		}
+	</script>
+</body>
+</html>

@@ -2,6 +2,7 @@ import json
 from datetime import date, timedelta
 
 import frappe
+from frappe import _
 from dateutil.relativedelta import relativedelta
 from frappe.query_builder import DocType
 from frappe.query_builder.functions import Avg, Count, DateFormat, Function
@@ -707,15 +708,6 @@ def _activity_events(
     ]
 
 
-# significance order decides which change to show, not the DocType field order
-FEED_FIELD_LABELS = {
-    "status": "status",
-    "priority": "priority",
-    "agent_group": "team",
-    "ticket_type": "type",
-}
-
-
 def _updated_label(data: str | None) -> str | None:
     """Most significant tracked field change in a Version row as display text
     ('Set status to Resolved')."""
@@ -724,10 +716,16 @@ def _updated_label(data: str | None) -> str | None:
     except (ValueError, TypeError):
         return None
     changed = {field: new for field, _old, new in changes}
-    for field, label in FEED_FIELD_LABELS.items():
+    # Order by significance to the agent.
+    labels = {
+        "status": _("status"),
+        "priority": _("priority"),
+        "agent_group": _("team"),
+        "ticket_type": _("type"),
+    }
+    for field, label in labels.items():
         if field not in changed:
             continue
         new = changed[field]
-        text = f"set {label} to {new}" if new else f"cleared {label}"
-        return text[:1].upper() + text[1:]
+        return _("Set {0} to {1}").format(label, new) if new else _("Cleared {0}").format(label)
     return None

@@ -6,7 +6,7 @@
     :title="__('Make call')"
     :actions="[
       {
-        label: `Call using ${callMedium}`,
+        label: __('Call using {0}', callMedium),
         variant: 'solid',
         onClick: makeCallUsing,
       },
@@ -25,7 +25,7 @@
           <FormControl
             type="checkbox"
             v-model="isDefaultMedium"
-            :label="`Make ${callMedium} as default calling medium`"
+            :label="__('Use {0} as the default calling medium', callMedium)"
           />
 
           <div v-if="isDefaultMedium" class="text-sm text-ink-gray-4">
@@ -39,6 +39,7 @@
   </Dialog>
 </template>
 <script setup lang="ts">
+import { __ } from "@/translation";
 import { FormControl, call, toast } from "frappe-ui";
 import { nextTick, ref, watch } from "vue";
 import TwilioCallUI from "./TwilioCallUI.vue";
@@ -115,7 +116,7 @@ async function setCallingMedium() {
   telephonyStore.setDefaultCallingMedium(callMedium.value);
   telephonyStore.fetchCallIntegrationStatus();
   toast.success(
-    `Default calling medium set successfully to ${callMedium.value}`
+    __("Default calling medium set successfully to {0}", callMedium.value)
   );
 }
 

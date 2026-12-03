@@ -46,6 +46,7 @@
 </template>
 
 <script setup lang="ts">
+import { __ } from "@/translation";
 import LucideArrowLeft from "~icons/lucide/arrow-left";
 import { recordTicketVisit } from "@/components/command-palette/recentTickets";
 import TicketIcon from "@/components/icons/TicketIcon.vue";
@@ -231,7 +232,7 @@ onBeforeUnmount(() => {
 
 function onTicketUpdate(data: TicketUpdateData) {
   if (data.ticket_id === ticket.value?.name) {
-    toast.info(`User ${data.user} updated ${data.field} to ${data.value}`);
+    toast.info(__("User {0} updated {1} to {2}", data.user, __(data.field), data.value));
   }
 }
 

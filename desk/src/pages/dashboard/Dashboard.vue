@@ -590,7 +590,7 @@ function formatter(range: string) {
     return preset.value;
   }
   let [from, to] = range.split(",");
-  return `${formatRange(from)} to ${formatRange(to)}`;
+  return __("{0} to {1}", formatRange(from), formatRange(to));
 }
 
 function formatRange(date: string) {

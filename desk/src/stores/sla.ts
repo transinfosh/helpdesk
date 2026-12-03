@@ -127,18 +127,18 @@ export function validateSlaData(
             const priorityNum = index + 1;
             if (!priority.priority?.trim()) {
               prioritiesError.push(
-                `Priority ${priorityNum}: Priority name is required.`
+                __("Priority {0}: Priority name is required.", priorityNum)
               );
             }
             if (!priority.response_time || priority.response_time == 0) {
               prioritiesError.push(
-                `Priority ${priorityNum}: Response time is required.`
+                __("Priority {0}: Response time is required.", priorityNum)
               );
             }
             if (Boolean(slaData.value.apply_sla_for_resolution)) {
               if (!priority.resolution_time || priority.resolution_time == 0) {
                 prioritiesError.push(
-                  `Priority ${priorityNum}: Resolution time is required.`
+                  __("Priority {0}: Resolution time is required.", priorityNum)
                 );
               }
             }
@@ -147,7 +147,7 @@ export function validateSlaData(
               Boolean(slaData.value.apply_sla_for_resolution)
             ) {
               prioritiesError.push(
-                `Priority ${priorityNum}: Response time cannot be greater than resolution time.`
+                __("Priority {0}: Response time cannot be greater than resolution time.", priorityNum)
               );
             }
           });
@@ -247,9 +247,10 @@ export function validateSlaData(
           }
 
           if (duplicateWorkdays.length > 0) {
-            slaDataErrors.value.support_and_resolution = `Duplicate workday found: ${duplicateWorkdays.join(
-              ", "
-            )}. Each workday should be unique.`;
+            slaDataErrors.value.support_and_resolution = __(
+              "Duplicate workday found: {0}. Each workday should be unique.",
+              duplicateWorkdays.map((day) => __(day)).join(", ")
+            );
             return slaDataErrors.value;
           } else {
             slaDataErrors.value.support_and_resolution = "";
@@ -262,19 +263,20 @@ export function validateSlaData(
 
             if (toMinutes(startTimeStr) >= toMinutes(endTimeStr)) {
               invalidTimeRanges.push(
-                `${day.workday} (${startTimeStr} - ${endTimeStr})`
+                `${__(day.workday)} (${startTimeStr} - ${endTimeStr})`
               );
             }
           }
 
           const invalidBreaks = slaData.value.support_and_resolution
             .filter((day) => getBreakError(day))
-            .map((day) => `${day.workday}: ${getBreakError(day)}`);
+            .map((day) => `${__(day.workday)}: ${getBreakError(day)}`);
 
           if (invalidTimeRanges.length > 0) {
-            slaDataErrors.value.support_and_resolution = `End time must be after start time for: ${invalidTimeRanges.join(
-              ", "
-            )}`;
+            slaDataErrors.value.support_and_resolution = __(
+              "End time must be after start time for: {0}",
+              invalidTimeRanges.join(", ")
+            );
           } else if (invalidBreaks.length > 0) {
             slaDataErrors.value.support_and_resolution =
               invalidBreaks.join(" ");

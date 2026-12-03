@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Helpdesk VERSION\n"
 "Report-Msgid-Bugs-To: hello@frappe.io\n"
-"POT-Creation-Date: 2026-12-03 22:45+0806\n"
-"PO-Revision-Date: 2026-12-03 22:45+0806\n"
+"POT-Creation-Date: 2026-12-03 23:07+0806\n"
+"PO-Revision-Date: 2026-12-03 23:07+0806\n"
 "Last-Translator: hello@frappe.io\n"
 "Language-Team: hello@frappe.io\n"
 "MIME-Version: 1.0\n"
@@ -594,6 +594,11 @@ msgstr ""
 
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:5
 msgid "Add workday"
+msgstr ""
+
+#: desk/src/components/TicketField.vue:121
+#, python-brace-format
+msgid "Add {0}"
 msgstr ""
 
 #: desk/src/components/Settings/Agents.vue:4
@@ -1689,11 +1694,11 @@ msgstr ""
 msgid "Break end"
 msgstr ""
 
-#: desk/src/stores/sla.ts:317
+#: desk/src/stores/sla.ts:319
 msgid "Break end must be after break start."
 msgstr ""
 
-#: desk/src/stores/sla.ts:319
+#: desk/src/stores/sla.ts:321
 msgid "Break must be within working hours."
 msgstr ""
 
@@ -1781,6 +1786,16 @@ msgstr ""
 
 #: desk/src/pages/call-logs/CallLogModal.vue:69
 msgid "Call duration in seconds"
+msgstr ""
+
+#: desk/src/components/telephony/CallUI.vue:9
+#, python-brace-format
+msgid "Call using {0}"
+msgstr ""
+
+#: desk/src/components/ticket/TicketAgentContact.vue:11
+#, python-brace-format
+msgid "Call {0}"
 msgstr ""
 
 #: desk/src/pages/call-logs/CallLogModal.vue:93
@@ -2206,6 +2221,11 @@ msgstr ""
 msgid "Clear status after"
 msgstr ""
 
+#: helpdesk/api/agent_home/agent_home.py:730
+#, python-brace-format
+msgid "Cleared {0}"
+msgstr ""
+
 #: desk/src/pages/setup/SetupProviderPicker.vue:359
 msgid "Click Configure new app and search for this client ID."
 msgstr ""
@@ -2515,6 +2535,11 @@ msgstr ""
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:312
 #, python-brace-format
 msgid "Contact {0} has no email address"
+msgstr ""
+
+#: desk/src/pages/contact/Contact.vue:346
+#, python-brace-format
+msgid "Contact: {0}"
 msgstr ""
 
 #. Label of the contacts (Table) field in DocType 'HD Customer'
@@ -2843,7 +2868,7 @@ msgstr ""
 #: desk/src/components/customer/CustomerProjectsTab.vue:7
 #: desk/src/components/customer/NewCustomerDialog.vue:99
 #: desk/src/components/layouts/Sidebar.vue:312
-#: desk/src/components/tag/Tags.vue:187 desk/src/components/tag/Tags.vue:202
+#: desk/src/components/tag/Tags.vue:202
 #: desk/src/pages/call-logs/CallLogModal.vue:230
 #: desk/src/pages/contact/Contacts.vue:11
 #: desk/src/pages/customer/Customers.vue:11
@@ -2917,6 +2942,11 @@ msgstr ""
 #: desk/src/components/command-palette/commands.ts:199
 #, python-brace-format
 msgid "Create ticket \"{0}\""
+msgstr ""
+
+#: desk/src/components/tag/Tags.vue:187
+#, python-brace-format
+msgid "Create {0}"
 msgstr ""
 
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:226
@@ -3058,6 +3088,11 @@ msgstr ""
 #: desk/src/components/customer/EditCustomerDialog.vue:136
 #: desk/src/components/customer/EditCustomerDialog.vue:150
 msgid "Customer updated"
+msgstr ""
+
+#: desk/src/pages/customer/Customer.vue:282
+#, python-brace-format
+msgid "Customer: {0}"
 msgstr ""
 
 #. Option for the 'Visibility' (Select) field in DocType 'HD Article'
@@ -3245,6 +3280,11 @@ msgstr ""
 msgid "Default calling medium for logged in user"
 msgstr ""
 
+#: desk/src/components/telephony/CallUI.vue:119
+#, python-brace-format
+msgid "Default calling medium set successfully to {0}"
+msgstr ""
+
 #: desk/src/components/Settings/Telephony/Telephony.vue:42
 msgid "Default medium"
 msgstr ""
@@ -3275,8 +3315,16 @@ msgstr ""
 msgid "Define who receives the tickets and how they’re distributed among agents."
 msgstr ""
 
-#: desk/src/components/ticket-agent/TicketSLA.vue:122
+#: desk/src/components/ticket-agent/TicketSLA.vue:113
+msgid "Delay"
+msgstr ""
+
+#: desk/src/components/ticket-agent/TicketSLA.vue:119
 msgid "Delay (total)"
+msgstr ""
+
+#: desk/src/components/ticket-agent/TicketSLA.vue:113
+msgid "Delay (working hours)"
 msgstr ""
 
 #: desk/src/components/DeleteWithTicketsDialog.vue:20
@@ -3356,6 +3404,11 @@ msgstr ""
 #: helpdesk/api/knowledge_base.py:894
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:126
 msgid "Delete the parent category instead"
+msgstr ""
+
+#: desk/src/components/ticket-agent/TicketHeader.vue:196
+#, python-brace-format
+msgid "Delete ticket #{0}"
 msgstr ""
 
 #: desk/src/composables/useView.ts:295 studio/helpdesk/stores/views.ts:217
@@ -3590,7 +3643,7 @@ msgstr ""
 msgid "Drop or paste your logo here"
 msgstr ""
 
-#: desk/src/components/ticket-agent/TicketSLA.vue:96
+#: desk/src/components/ticket-agent/TicketSLA.vue:93
 msgid "Due by"
 msgstr ""
 
@@ -3600,6 +3653,14 @@ msgstr ""
 
 #: desk/src/pages/setup/SetupPreviewDesk.vue:505
 msgid "Due in 23h 58m"
+msgstr ""
+
+#: desk/src/components/ticket/TicketAgentDetails.vue:66
+#: desk/src/components/ticket/TicketAgentDetails.vue:117
+#: desk/src/composables/useSLA.ts:94 desk/src/composables/useSLA.ts:159
+#: helpdesk/api/ticket_analytics.py:482
+#, python-brace-format
+msgid "Due in {0}"
 msgstr ""
 
 #: studio/helpdesk/composables/useTicketDetails.ts:157
@@ -3642,6 +3703,11 @@ msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:87
 msgid "Duplicate contacts are not allowed"
+msgstr ""
+
+#: desk/src/stores/sla.ts:252
+#, python-brace-format
+msgid "Duplicate workday found: {0}. Each workday should be unique."
 msgstr ""
 
 #: desk/src/pages/call-logs/CallLogModal.vue:64
@@ -3950,6 +4016,11 @@ msgstr ""
 msgid "End time must be after start time"
 msgstr ""
 
+#: desk/src/stores/sla.ts:278
+#, python-brace-format
+msgid "End time must be after start time for: {0}"
+msgstr ""
+
 #: desk/src/components/Settings/General/components/TicketSettings.vue:218
 msgid "Enter Notification Message"
 msgstr ""
@@ -3993,6 +4064,11 @@ msgstr ""
 
 #: desk/src/components/customer/NewCustomerDialog.vue:178
 msgid "Enter the primary contact's first name"
+msgstr ""
+
+#: desk/src/pages/ticket/MobileTicketAgent.vue:434
+#, python-brace-format
+msgid "Enter {0}"
 msgstr ""
 
 #. Label of the entry_point (Select) field in DocType 'HD Ticket'
@@ -4172,6 +4248,12 @@ msgstr ""
 
 #: desk/src/components/customer/TicketStats.vue:39
 msgid "Failed SLAs"
+msgstr ""
+
+#: desk/src/composables/useSLA.ts:77 desk/src/composables/useSLA.ts:142
+#: helpdesk/api/ticket_analytics.py:440
+#, python-brace-format
+msgid "Failed by {0}"
 msgstr ""
 
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:772
@@ -4445,7 +4527,7 @@ msgid "First Responded On"
 msgstr ""
 
 #: desk/src/components/customer/TicketsTab.vue:223
-#: desk/src/components/ticket-agent/TicketSLA.vue:72
+#: desk/src/components/ticket-agent/TicketSLA.vue:71
 #: desk/src/components/ticket/TicketAgentDetails.vue:148
 #: desk/src/pages/setup/SetupPreviewDesk.vue:197
 #: desk/src/pages/setup/SetupPreviewDesk.vue:491
@@ -4562,16 +4644,21 @@ msgid "From is required"
 msgstr ""
 
 #. Option for the 'SLA Status' (Select) field in DocType 'HD Ticket'
-#: desk/src/components/ticket-agent/TicketSLA.vue:74
-#: desk/src/components/ticket-agent/TicketSLA.vue:80
+#: desk/src/components/ticket-agent/TicketSLA.vue:85
 #: desk/src/pages/setup/SetupPreviewDesk.vue:497
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
 #: shared/src/ticketCells.ts:70
 msgid "Fulfilled"
 msgstr ""
 
-#: desk/src/components/ticket-agent/TicketSLA.vue:130
+#: desk/src/components/ticket-agent/TicketSLA.vue:127
 msgid "Fulfilled in"
+msgstr ""
+
+#: desk/src/components/ticket-agent/TicketSLA.vue:86
+#: helpdesk/api/ticket_analytics.py:442
+#, python-brace-format
+msgid "Fulfilled in {0}"
 msgstr ""
 
 #: desk/src/components/Settings/SavedReplies/savedReplies.ts:72
@@ -5039,6 +5126,11 @@ msgstr ""
 #. List'
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:31
 msgid "Holiday List Name"
+msgstr ""
+
+#: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:120
+#, python-brace-format
+msgid "Holiday date must be between {0} and {1}"
 msgstr ""
 
 #: desk/src/components/Settings/Holiday/HolidayView.vue:356
@@ -6023,6 +6115,7 @@ msgstr ""
 msgid "Lower rank is applied first. 0 means unranked, and is applied last."
 msgstr ""
 
+#: desk/src/components/ticket/TicketAgentDetails.vue:164
 #: desk/src/pages/ticket/MobileTicketAgent.vue:156
 msgid "Mail"
 msgstr ""
@@ -7121,6 +7214,10 @@ msgstr ""
 msgid "Old Parent"
 msgstr ""
 
+#: desk/src/composables/useSLA.ts:123
+msgid "On Hold"
+msgstr ""
+
 #. Label of the on_hold_since (Datetime) field in DocType 'HD Ticket'
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:234
 msgid "On Hold Since"
@@ -7130,7 +7227,7 @@ msgstr ""
 msgid "On hold"
 msgstr ""
 
-#: desk/src/components/ticket-agent/TicketSLA.vue:100
+#: desk/src/components/ticket-agent/TicketSLA.vue:97
 msgid "On hold since"
 msgstr ""
 
@@ -7360,6 +7457,8 @@ msgstr ""
 msgid "Outside working hours notice"
 msgstr ""
 
+#: desk/src/composables/useSLA.ts:102 desk/src/composables/useSLA.ts:165
+#: helpdesk/api/ticket_analytics.py:474
 #: studio/helpdesk/composables/useTicketDetails.ts:155
 #, python-brace-format
 msgid "Overdue by {0}"
@@ -7734,6 +7833,7 @@ msgid "Popular"
 msgstr ""
 
 #. Label of the portal_tab (Tab Break) field in DocType 'HD Settings'
+#: desk/src/components/ticket/TicketAgentDetails.vue:164
 #: desk/src/pages/ticket/MobileTicketAgent.vue:155
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:118
 msgid "Portal"
@@ -7849,6 +7949,26 @@ msgstr ""
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.py:75
 #, python-brace-format
 msgid "Priority {0} has been repeated."
+msgstr ""
+
+#: desk/src/stores/sla.ts:130
+#, python-brace-format
+msgid "Priority {0}: Priority name is required."
+msgstr ""
+
+#: desk/src/stores/sla.ts:141
+#, python-brace-format
+msgid "Priority {0}: Resolution time is required."
+msgstr ""
+
+#: desk/src/stores/sla.ts:150
+#, python-brace-format
+msgid "Priority {0}: Response time cannot be greater than resolution time."
+msgstr ""
+
+#: desk/src/stores/sla.ts:135
+#, python-brace-format
+msgid "Priority {0}: Response time is required."
 msgstr ""
 
 #. Option for the 'Visibility' (Select) field in DocType 'HD Article'
@@ -8410,7 +8530,7 @@ msgstr ""
 
 #. Label of the resolution_tab (Tab Break) field in DocType 'HD Ticket'
 #: desk/src/components/customer/TicketsTab.vue:229
-#: desk/src/components/ticket-agent/TicketSLA.vue:78
+#: desk/src/components/ticket-agent/TicketSLA.vue:76
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:608
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:645
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:727
@@ -8477,19 +8597,29 @@ msgstr ""
 msgid "Resolved"
 msgstr ""
 
+#: helpdesk/api/ticket_analytics.py:408
+#, python-brace-format
+msgid "Resolved in {0}"
+msgstr ""
+
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:724
 msgid "Resolved late"
 msgstr ""
 
-#: desk/src/components/ticket-agent/TicketSLA.vue:81
+#: desk/src/components/ticket-agent/TicketSLA.vue:78
 msgid "Resolved on"
+msgstr ""
+
+#: helpdesk/api/ticket_analytics.py:384
+#, python-brace-format
+msgid "Responded in {0}"
 msgstr ""
 
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:303
 msgid "Responded late"
 msgstr ""
 
-#: desk/src/components/ticket-agent/TicketSLA.vue:75
+#: desk/src/components/ticket-agent/TicketSLA.vue:73
 msgid "Responded on"
 msgstr ""
 
@@ -8620,6 +8750,11 @@ msgstr ""
 
 #: desk/src/components/customer/ContactCard.vue:240
 msgid "Role updated successfully"
+msgstr ""
+
+#: desk/src/components/Settings/Agents.vue:224
+#, python-brace-format
+msgid "Role updated to {0} successfully."
 msgstr ""
 
 #: desk/src/pages/setup/SetupTeamStep.vue:67
@@ -8970,6 +9105,17 @@ msgstr ""
 msgid "Search to find {0} more"
 msgstr ""
 
+#: desk/src/components/Settings/FieldDependency/FieldDependencyValueSelection.vue:186
+#: desk/src/components/Settings/FieldDependency/FieldDependencyValueSelection.vue:189
+msgid "Search values"
+msgstr ""
+
+#: desk/src/components/Settings/FieldDependency/FieldDependencyValueSelection.vue:186
+#: desk/src/components/Settings/FieldDependency/FieldDependencyValueSelection.vue:190
+#, python-brace-format
+msgid "Search {0} values"
+msgstr ""
+
 #: shared/src/filter/FilterValueEditor.vue:38
 msgid "Search..."
 msgstr ""
@@ -9311,7 +9457,7 @@ msgstr ""
 msgid "Set both Break Start and Break End in row <u>{0}</u>, or neither."
 msgstr ""
 
-#: desk/src/stores/sla.ts:309
+#: desk/src/stores/sla.ts:311
 msgid "Set both break start and break end, or neither."
 msgstr ""
 
@@ -9398,6 +9544,12 @@ msgstr ""
 msgid "Set your team’s working days, hours, and holidays using a template or custom schedule."
 msgstr ""
 
+#: helpdesk/api/agent_home/agent_home.py:730
+#, python-brace-format
+msgid "Set {0} to {1}"
+msgstr ""
+
+#: desk/src/components/ticket-agent/TicketDetailsTab.vue:329
 #: desk/src/pages/setup/SetupPreviewDesk.vue:569
 #, python-brace-format
 msgid "Set {0}..."
@@ -10529,6 +10681,8 @@ msgid "Ticket"
 msgstr ""
 
 #: desk/src/components/command-palette/ticketCommands.ts:143
+#: desk/src/components/ticket-agent/TicketContact.vue:25
+#: desk/src/components/ticket-agent/TicketContact.vue:102
 #: studio/helpdesk/studio_page/ticket/ticket.ts:220
 #, python-brace-format
 msgid "Ticket #{0} copied"
@@ -10650,6 +10804,7 @@ msgid "Ticket Type"
 msgstr ""
 
 #: desk/src/components/command-palette/ticketCommands.ts:153
+#: desk/src/components/ticket-agent/TicketContact.vue:96
 msgid "Ticket URL copied"
 msgstr ""
 
@@ -11303,6 +11458,11 @@ msgstr ""
 msgid "Use this password to log in to"
 msgstr ""
 
+#: desk/src/components/telephony/CallUI.vue:28
+#, python-brace-format
+msgid "Use {0} as the default calling medium"
+msgstr ""
+
 #. Label of the user (Link) field in DocType 'HD Agent'
 #. Label of the user (Link) field in DocType 'HD Article Feedback'
 #. Label of the user (Data) field in DocType 'HD Comment Reaction'
@@ -11331,6 +11491,11 @@ msgstr ""
 
 #: desk/src/components/contact/FeedbackList.vue:6
 msgid "User Reviews"
+msgstr ""
+
+#: desk/src/pages/ticket/TicketAgent.vue:235
+#, python-brace-format
+msgid "User {0} updated {1} to {2}"
 msgstr ""
 
 #: desk/src/components/Settings/SavedReplies/savedReplies.ts:76
@@ -11915,6 +12080,16 @@ msgstr ""
 msgid "active tickets"
 msgstr ""
 
+#: desk/src/components/ticket-agent/timeline/TicketTimeline.vue:336
+#, python-brace-format
+msgid "added tag {0}"
+msgstr ""
+
+#: desk/src/components/ticket-agent/timeline/TicketTimeline.vue:335
+#, python-brace-format
+msgid "added tags {0}"
+msgstr ""
+
 #: desk/src/components/ticket-agent/AssignTo.vue:39
 msgid "assignees"
 msgstr ""
@@ -12034,7 +12209,6 @@ msgstr ""
 msgid "https://example.com/contact"
 msgstr ""
 
-#: desk/src/components/ticket-agent/TicketSLA.vue:89
 #: desk/src/pages/knowledge-base/NewArticle.vue:15
 #: shared/src/filter/filter.ts:326 shared/src/filter/filter.ts:330
 msgid "in"
@@ -12096,6 +12270,10 @@ msgstr ""
 msgid "poor"
 msgstr ""
 
+#: helpdesk/api/agent_home/agent_home.py:722
+msgid "priority"
+msgstr ""
+
 #: desk/src/pages/knowledge-base/Article.vue:207
 msgid "published by"
 msgstr ""
@@ -12103,6 +12281,16 @@ msgstr ""
 #. Option for the 'Color' (Select) field in DocType 'HD Agent Status'
 #: helpdesk/helpdesk/doctype/hd_agent_status/hd_agent_status.json:47
 msgid "purple"
+msgstr ""
+
+#: desk/src/components/ticket-agent/timeline/TicketTimeline.vue:339
+#, python-brace-format
+msgid "removed tag {0}"
+msgstr ""
+
+#: desk/src/components/ticket-agent/timeline/TicketTimeline.vue:338
+#, python-brace-format
+msgid "removed tags {0}"
 msgstr ""
 
 #: desk/src/components/customer/TicketStats.vue:32
@@ -12118,6 +12306,10 @@ msgstr ""
 msgid "stars"
 msgstr ""
 
+#: helpdesk/api/agent_home/agent_home.py:721
+msgid "status"
+msgstr ""
+
 #: desk/src/components/ticket/TicketMergeModal.vue:33
 msgid "status_category in ['Open', 'Paused']"
 msgstr ""
@@ -12125,6 +12317,10 @@ msgstr ""
 #. Label of the synonym (Data) field in DocType 'HD Synonym'
 #: helpdesk/helpdesk/doctype/hd_synonym/hd_synonym.json:18
 msgid "synonym"
+msgstr ""
+
+#: helpdesk/api/agent_home/agent_home.py:723
+msgid "team"
 msgstr ""
 
 #: helpdesk/overrides/email_account.py:176
@@ -12137,6 +12333,10 @@ msgstr ""
 
 #: desk/src/components/erpnext-integration/ERPNextIntegrationSettings.vue:68
 msgid "to enable this integration."
+msgstr ""
+
+#: helpdesk/api/agent_home/agent_home.py:724
+msgid "type"
 msgstr ""
 
 #: desk/src/composables/useView.ts:360
@@ -12209,9 +12409,24 @@ msgstr ""
 msgid "{0} and 1 other"
 msgstr ""
 
+#: desk/src/components/ticket-agent/timeline/TicketTimeline.vue:341
+#, python-brace-format
+msgid "{0} and {1}"
+msgstr ""
+
+#: desk/src/components/TypingIndicator.vue:46
+#, python-brace-format
+msgid "{0} and {1} are typing"
+msgstr ""
+
 #: shared/src/filter/filter.ts:365
 #, python-brace-format
 msgid "{0} and {1} others"
+msgstr ""
+
+#: desk/src/components/TypingIndicator.vue:48
+#, python-brace-format
+msgid "{0} and {1} others are typing"
 msgstr ""
 
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:645
@@ -12346,6 +12561,11 @@ msgstr ""
 msgid "{0} is the default agent status. Set a different default in HD Settings first."
 msgstr ""
 
+#: desk/src/components/TypingIndicator.vue:41
+#, python-brace-format
+msgid "{0} is typing"
+msgstr ""
+
 #: desk/src/components/ListViewBuilder.vue:462
 #, python-brace-format
 msgid "{0} item(s) deleted successfully"
@@ -12359,6 +12579,11 @@ msgstr ""
 #: studio/helpdesk/composables/useTicketDetails.ts:175
 #, python-brace-format
 msgid "{0} late"
+msgstr ""
+
+#: desk/src/components/ticket/TicketAgentDetails.vue:104
+#, python-brace-format
+msgid "{0} left (On Hold)"
 msgstr ""
 
 #: desk/src/pages/setup/SetupWorkspaceStep.vue:60
@@ -12422,6 +12647,16 @@ msgstr ""
 msgid "{0} open tickets will lose this SLA the next time they are updated, unless another policy matches them."
 msgstr ""
 
+#: desk/src/components/ticket-agent/TicketFeedback.vue:5
+#, python-brace-format
+msgid "{0} out of 5"
+msgstr ""
+
+#: helpdesk/api/ticket_analytics.py:503
+#, python-brace-format
+msgid "{0} paused"
+msgstr ""
+
 #: helpdesk/notifications.py:51
 #, python-brace-format
 msgid "{0} people reacted to your comment"
@@ -12465,6 +12700,16 @@ msgstr ""
 #: desk/src/components/ticket-agent/analytics/ConversationSummary.vue:84
 #, python-brace-format
 msgid "{0} times"
+msgstr ""
+
+#: helpdesk/api/ticket_analytics.py:417
+#, python-brace-format
+msgid "{0} to spare"
+msgstr ""
+
+#: desk/src/pages/dashboard/Dashboard.vue:593
+#, python-brace-format
+msgid "{0} to {1}"
 msgstr ""
 
 #: studio/helpdesk/composables/useTicketDetails.ts:185
@@ -12532,6 +12777,11 @@ msgstr ""
 msgid "{0} years ago"
 msgstr ""
 
+#: shared/src/utils.ts:258
+#, python-brace-format
+msgid "{0} {1}h"
+msgstr ""
+
 #: desk/src/components/ticket-agent/AssignTo.vue:469
 #, python-brace-format
 msgid "{0} · Last active {1}"
@@ -12550,4 +12800,57 @@ msgstr ""
 #: shared/src/settings/knowledgeBaseDraft.ts:206
 #, python-brace-format
 msgid "{0}: use a web address, an email link or a path starting with /"
+msgstr ""
+
+#: desk/src/components/ticket-agent/analytics/utils.ts:11
+#: helpdesk/api/ticket_analytics.py:529
+#, python-brace-format
+msgid "{0}d"
+msgstr ""
+
+#: desk/src/components/ticket-agent/analytics/utils.ts:11
+#: helpdesk/api/ticket_analytics.py:529 shared/src/utils.ts:170
+#, python-brace-format
+msgid "{0}d {1}h"
+msgstr ""
+
+#: desk/src/components/ticket-agent/analytics/utils.ts:12
+#: helpdesk/api/ticket_analytics.py:531 shared/src/utils.ts:263
+#, python-brace-format
+msgid "{0}h"
+msgstr ""
+
+#: desk/src/components/ticket-agent/analytics/utils.ts:12
+#: helpdesk/api/ticket_analytics.py:531 shared/src/utils.ts:172
+#: shared/src/utils.ts:263
+#, python-brace-format
+msgid "{0}h {1}m"
+msgstr ""
+
+#: desk/src/components/ticket-agent/analytics/utils.ts:13
+#: desk/src/components/ticket-agent/analytics/utils.ts:14
+#: helpdesk/api/ticket_analytics.py:533 shared/src/utils.ts:174
+#: shared/src/utils.ts:265
+#, python-brace-format
+msgid "{0}m"
+msgstr ""
+
+#: shared/src/utils.ts:174
+#, python-brace-format
+msgid "{0}m {1}s"
+msgstr ""
+
+#: shared/src/utils.ts:168
+#, python-brace-format
+msgid "{0}mo {1}d"
+msgstr ""
+
+#: helpdesk/api/ticket_analytics.py:534 shared/src/utils.ts:176
+#, python-brace-format
+msgid "{0}s"
+msgstr ""
+
+#: shared/src/utils.ts:166
+#, python-brace-format
+msgid "{0}y {1}mo"
 msgstr ""

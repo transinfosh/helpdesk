@@ -221,7 +221,7 @@ function updateRole(agent: string, newRole: string) {
     new_role: newRole,
   }).then(() => {
     updateUserRoleCache(agent, newRole);
-    toast.success(__(`Role updated to ${newRole} successfully.`));
+    toast.success(__("Role updated to {0} successfully.", __(newRole)));
   });
 }
 

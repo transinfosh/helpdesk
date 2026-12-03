@@ -184,7 +184,7 @@ const tagOptions = computed(() => {
   const text = queryText.value.trim();
   if (showCreateOption.value) {
     options.push({
-      label: `${__("Create")} ${queryText.value}`,
+      label: __("Create {0}", queryText.value),
       value: CREATE_VALUE,
       slots: {
         item: () =>

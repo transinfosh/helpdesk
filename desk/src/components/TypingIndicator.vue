@@ -16,6 +16,7 @@
 <script setup lang="ts">
 import { useTyping } from "@/composables/realtime";
 import { useUserStore } from "@/stores/user";
+import { __ } from "@/translation";
 import { computed, h, onBeforeUnmount } from "vue";
 import UserAvatar from "./UserAvatar.vue";
 
@@ -32,39 +33,19 @@ const typingMessage = computed(() => {
   const count = typingUsers.length;
   if (count === 0) return null;
   const { getUser } = useUserStore();
-  let firstUser = getUser(typingUsers[0])?.full_name || typingUsers[0];
-  console.log(firstUser);
-  console.log(typingUsers);
+  const firstUser = getUser(typingUsers[0])?.full_name || typingUsers[0];
 
   if (count === 1) {
     return h("div", { class: "flex items-center gap-1" }, [
       h(UserAvatar, { name: typingUsers[0], size: "sm" }),
-      h("span", { class: "text-ink-gray-6 font-medium" }, firstUser),
-      h("span", { class: "text-ink-gray-5" }, " is typing"),
-    ]);
-  } else if (count === 2) {
-    return h("div", { class: "flex items-center gap-1" }, [
-      h("span", { class: "text-ink-gray-6 font-medium" }, firstUser),
-      h("span", { class: "text-ink-gray-5" }, " and "),
-      h(
-        "span",
-        { class: "text-ink-gray-6 font-medium" },
-        getUser(typingUsers[1])?.full_name
-      ),
-      h("span", { class: "text-ink-gray-5" }, " are typing"),
-    ]);
-  } else {
-    return h("div", { class: "flex items-center gap-1" }, [
-      h("span", { class: "text-ink-gray-6 font-medium" }, firstUser),
-      h("span", { class: "text-ink-gray-5" }, " and "),
-      h(
-        "span",
-        { class: "text-ink-gray-6 font-medium" },
-        `${count - 1} others`
-      ),
-      h("span", { class: "text-ink-gray-5" }, " are typing"),
+      h("span", { class: "text-ink-gray-5" }, __("{0} is typing", firstUser)),
     ]);
   }
+  if (count === 2) {
+    const secondUser = getUser(typingUsers[1])?.full_name || typingUsers[1];
+    return h("span", __("{0} and {1} are typing", firstUser, secondUser));
+  }
+  return h("span", __("{0} and {1} others are typing", firstUser, count - 1));
 });
 
 onBeforeUnmount(() => {

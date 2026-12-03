@@ -59,7 +59,6 @@ import LucideInfo from "~icons/lucide/info";
 interface SLACard {
   title: string;
   metric: SLAMetric;
-  fulfilledLabel: string;
   actualLabel: string;
 }
 
@@ -71,22 +70,20 @@ const cards = computed<SLACard[]>(() =>
     {
       title: __("First Response"),
       metric: firstResponse.value,
-      fulfilledLabel: __("Fulfilled"),
       actualLabel: __("Responded on"),
     },
     {
       title: __("Resolution"),
       metric: resolution.value,
-      fulfilledLabel: __("Fulfilled"),
       actualLabel: __("Resolved on"),
     },
   ].filter((card): card is SLACard => Boolean(card.metric))
 );
 
 function cardValue(card: SLACard): string {
-  if (card.metric.state !== "fulfilled") return __(card.metric.value);
-  if (!card.metric.fulfilledIn) return card.fulfilledLabel;
-  return `${card.fulfilledLabel} ${__("in")} ${card.metric.fulfilledIn}`;
+  if (card.metric.state !== "fulfilled") return card.metric.value;
+  if (!card.metric.fulfilledIn) return __("Fulfilled");
+  return __("Fulfilled in {0}", card.metric.fulfilledIn);
 }
 
 function cardDetails(card: SLACard) {
@@ -113,7 +110,7 @@ function cardDetails(card: SLACard) {
   }
   if (metric.delay) {
     rows.push({
-      label: metric.delayInWorkingHours ? "Delay (working hours)" : "Delay",
+      label: metric.delayInWorkingHours ? __("Delay (working hours)") : __("Delay"),
       value: metric.delay,
       danger: true,
     });

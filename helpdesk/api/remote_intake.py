@@ -23,7 +23,7 @@ from helpdesk.api.feedback_attachment import (
 )
 
 ORIGIN = "remote-desk-widget"
-TICKET_FIELDS = ("name", "status", "subject", "creation")
+TICKET_FIELDS = ("name", "status", "subject", "ticket_type", "project", "creation", "modified")
 # Keep these elements in sync with the Desk feedback preview.
 MARKDOWN_TAGS = {
     "p", "br", "hr", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li",
@@ -155,13 +155,14 @@ def list_my_tickets(
 ) -> list[dict]:
     owner, customer = _integration(customer_name)
     email = _reporter_email(owner, reporter_email, reporter_username)
-    return frappe.get_list(
+    rows = frappe.get_list(
         "HD Ticket",
         filters=_scope(owner, customer, email),
         fields=TICKET_FIELDS,
         order_by="creation desc, name desc",
         limit=min(max(cint(limit), 1), 50),
     )
+    return _hydrate_ticket_summaries(rows)
 
 
 @frappe.whitelist(methods=["GET"])
@@ -175,20 +176,52 @@ def get_ticket_detail(
     email = _reporter_email(owner, reporter_email, reporter_username)
     filters = {**_scope(owner, customer, email), "name": ticket_name}
     rows = frappe.get_list(
-        "HD Ticket", filters=filters, fields=(*TICKET_FIELDS, "description", "project"), limit=1
+        "HD Ticket", filters=filters, fields=(*TICKET_FIELDS, "description"), limit=1
     )
     if not rows:
         frappe.throw(_("Feedback ticket is unavailable."), frappe.PermissionError)
-    ticket = rows[0]
+    ticket = _hydrate_ticket_summaries(rows)[0]
     frappe.has_permission("HD Ticket", "read", doc=ticket.name, throw=True)
-    titles = (
-        frappe.get_list("HD Project", filters={"name": ticket.project}, pluck="title", limit=1)
-        if ticket.project else []
-    )
-    ticket.project_title = titles[0] if titles else ""
     ticket.description = _plain_text(ticket.description)
     ticket.communications = _customer_communications(ticket.name, email)
     return ticket
+
+
+def _hydrate_ticket_summaries(rows: list[dict]) -> list[dict]:
+    if not rows:
+        return rows
+    project_ids = list({row.get("project") for row in rows if row.get("project")})
+    project_titles = (
+        {
+            row.name: row.title
+            for row in frappe.get_list(
+                "HD Project",
+                filters={"name": ["in", project_ids]},
+                fields=["name", "title"],
+                limit=0,
+            )
+        }
+        if project_ids
+        else {}
+    )
+    statuses = list({row.get("status") for row in rows if row.get("status")})
+    status_colors = (
+        {
+            row.name: (row.color or "").strip().lower()
+            for row in frappe.get_list(
+                "HD Ticket Status",
+                filters={"name": ["in", statuses]},
+                fields=["name", "color"],
+                limit=0,
+            )
+        }
+        if statuses
+        else {}
+    )
+    for row in rows:
+        row["project_title"] = project_titles.get(row.get("project"), "")
+        row["status_color"] = status_colors.get(row.get("status"), "")
+    return rows
 
 
 def _integration(

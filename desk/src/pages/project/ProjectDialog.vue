@@ -12,7 +12,7 @@
         required
       />
       <Link
-        v-if="!name"
+        v-if="!name && !defaultCustomer"
         v-model="form.customer"
         :label="__('Customer')"
         doctype="HD Customer"
@@ -61,7 +61,11 @@ import { getErrorMessage } from "@/utils";
 import { Button, Dialog, FormControl, createResource } from "frappe-ui";
 import { computed, reactive } from "vue";
 
-const props = defineProps<{ name: string; editable: boolean }>();
+const props = defineProps<{
+  name: string;
+  editable: boolean;
+  defaultCustomer?: string;
+}>();
 const emit = defineEmits<{ saved: [] }>();
 const open = defineModel<boolean>();
 const title = computed(() => {
@@ -71,7 +75,7 @@ const title = computed(() => {
 const doctype = "HD Project";
 const form = reactive({
   title: "",
-  customer: "",
+  customer: props.defaultCustomer || "",
   enabled: true,
   is_default: false,
 });

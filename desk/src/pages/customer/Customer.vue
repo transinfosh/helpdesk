@@ -72,6 +72,11 @@
                 />
               </div>
               <CustomerContactTab v-if="tab.label === __('Contacts')" />
+              <CustomerProjectsTab
+                v-if="tab.value === 'projects'"
+                :customer-id="props.id"
+                :projects-resource="projectsResource"
+              />
             </div>
           </template>
         </Tabs>
@@ -100,6 +105,7 @@
 
 <script setup lang="ts">
 import CustomerContactTab from "@/components/customer/CustomerContactTab.vue";
+import CustomerProjectsTab from "@/components/customer/CustomerProjectsTab.vue";
 import TicketsTab from "@/components/customer/TicketsTab.vue";
 import TicketStats from "@/components/customer/TicketStats.vue";
 import DeleteWithTicketsDialog from "@/components/DeleteWithTicketsDialog.vue";
@@ -115,12 +121,14 @@ import {
   Badge,
   Breadcrumbs,
   Button,
+  createResource,
   Dropdown,
   Tabs,
   usePageMeta,
 } from "frappe-ui";
 import { computed, h, markRaw, onMounted, provide, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import LucideFolderKanban from "~icons/lucide/folder-kanban";
 import LucideGlobe from "~icons/lucide/globe";
 import LucideMail from "~icons/lucide/mail";
 import LucideMapPin from "~icons/lucide/map-pin";
@@ -138,6 +146,16 @@ const router = useRouter();
 
 const { isMobileView } = useScreenSize();
 const { ticketsListResource, ticketsCountResource } = getTicketListResource();
+const projectsResource = createResource({
+  url: "frappe.client.get_list",
+  params: {
+    doctype: "HD Project",
+    fields: ["name", "title", "customer", "enabled", "is_default", "modified"],
+    filters: { customer: props.id },
+    order_by: "is_default desc, enabled desc, title asc",
+    limit_page_length: 0,
+  },
+});
 
 const tabs = computed(() => [
   {
@@ -153,6 +171,12 @@ const tabs = computed(() => [
       ? 0
       : customer.getContacts.data?.length ?? 0,
     iconLeft: h(LucideSquareUser, { class: "size-4" }),
+  },
+  {
+    label: __("Projects"),
+    value: "projects",
+    count: projectsResource.loading ? 0 : projectsResource.data?.length ?? 0,
+    iconLeft: h(LucideFolderKanban, { class: "size-4" }),
   },
 ]);
 const { doc: customer, handleDelete } = useCustomer(props.id);
@@ -243,6 +267,7 @@ onMounted(() => {
     customer.getPendingInvites.fetch();
   }
   customer.getContacts.fetch();
+  projectsResource.fetch();
   ticketsListResource.update({
     filters: {
       customer: props.id,

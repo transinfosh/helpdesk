@@ -346,7 +346,13 @@ class HelpdeskDashboard:
             [closed_status, open_status],
             y2=sla_fulfilled_status,
             seriesConfig={
-                sla_fulfilled_status: {"type": "line", "showDataPoints": True}
+                closed_status: {"label": _("Closed")},
+                open_status: {"label": _("Open")},
+                sla_fulfilled_status: {
+                    "label": _("SLA Fulfilled"),
+                    "type": "line",
+                    "showDataPoints": True,
+                },
             },
             stacked=True,
             y2Axis={"title": _("% SLA"), "min": 0, "max": 100},
@@ -424,7 +430,13 @@ class HelpdeskDashboard:
             rated_tickets,
             y2=rating,
             seriesConfig={
-                rating: {"type": "line", "showDataPoints": True, "color": "#48BB74"}
+                rated_tickets: {"label": _("Rated Tickets")},
+                rating: {
+                    "label": _("Rating"),
+                    "type": "line",
+                    "showDataPoints": True,
+                    "color": "#48BB74",
+                },
             },
             y2Axis={"title": _("Rating"), "min": 0, "max": 5},
         )
@@ -473,10 +485,6 @@ def get_team_chart_data(
     Get team chart data for the dashboard.
     """
     result = _get_ticket_breakdown("agent_group", "team", filters)
-    for r in result:
-        if not r.team:
-            r.team = _("No Team")
-
     if len(result) < 7:
         return get_pie_chart_config(
             result,
@@ -487,6 +495,9 @@ def get_team_chart_data(
             "count",
         )
     else:
+        for row in result:
+            if not row.team:
+                row.team = _("No Team")
         return get_bar_chart_config(
             result,
             "tickets_by_team",
@@ -570,7 +581,8 @@ def get_ticket_channel_chart_data(
     )
 
     for row in result:
-        row.channel = "Portal" if row.channel == 1 else "Email"
+        if row.channel not in (None, ""):
+            row.channel = _("Portal") if row.channel == 1 else _("Email")
 
     return get_pie_chart_config(
         result,
@@ -604,15 +616,22 @@ def get_pie_chart_config(
     category_column: str,
     value_column: str,
 ) -> dict[str, any]:
+    blank_label = _("(Blank)")
     return {
         "type": "donut",
-        "data": data,
+        "data": [
+            {**row, category_column: blank_label}
+            if row.get(category_column) in (None, "")
+            else row
+            for row in data
+        ],
         # stable identifier for the client, `title` is translated and cannot be matched on
         "key": key,
         "title": title,
         "subtitle": subtitle,
         "category": category_column,
         "value": value_column,
+        "centerLabel": _("Count"),
     }
 
 

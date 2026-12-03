@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Helpdesk VERSION\n"
 "Report-Msgid-Bugs-To: hello@frappe.io\n"
-"POT-Creation-Date: 2026-12-03 23:20+0806\n"
-"PO-Revision-Date: 2026-12-03 23:20+0806\n"
+"POT-Creation-Date: 2026-12-03 23:30+0806\n"
+"PO-Revision-Date: 2026-12-03 23:30+0806\n"
 "Last-Translator: hello@frappe.io\n"
 "Language-Team: hello@frappe.io\n"
 "MIME-Version: 1.0\n"
@@ -26,7 +26,7 @@ msgstr ""
 msgid "#{0} via Email"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:352
+#: helpdesk/api/dashboard.py:358
 msgid "% SLA"
 msgstr ""
 
@@ -41,6 +41,10 @@ msgstr ""
 
 #: desk/src/components/view-controls/Filter.vue:417
 msgid "%John%"
+msgstr ""
+
+#: helpdesk/api/dashboard.py:619
+msgid "(Blank)"
 msgstr ""
 
 #: desk/src/components/command-palette/commands.ts:189
@@ -634,7 +638,7 @@ msgstr ""
 #. Label of a Link in the Helpdesk Workspace
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:76
 #: desk/src/components/layouts/Sidebar.vue:380
-#: desk/src/pages/dashboard/Dashboard.vue:71
+#: desk/src/pages/dashboard/Dashboard.vue:73
 #: helpdesk/helpdesk/doctype/hd_agent/hd_agent.json:98
 #: helpdesk/helpdesk/doctype/hd_agent_status/hd_agent_status.json:98
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:167
@@ -664,7 +668,7 @@ msgstr ""
 msgid "Agent Configuration"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:268
+#: desk/src/pages/dashboard/Dashboard.vue:273
 msgid "Agent Dashboard"
 msgstr ""
 
@@ -1499,7 +1503,7 @@ msgstr ""
 msgid "Average Response Time"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:412
+#: helpdesk/api/dashboard.py:418
 #, python-brace-format
 msgid "Average feedback rating per day is around {0} stars"
 msgstr ""
@@ -2304,6 +2308,7 @@ msgstr ""
 
 #. Option in a Select field in the tickets Web Form
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:726
+#: helpdesk/api/dashboard.py:349
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:59
 #: studio/helpdesk/composables/useTicketDetails.ts:148
 msgid "Closed"
@@ -2909,6 +2914,10 @@ msgstr ""
 msgid "Couldn't load the groups"
 msgstr ""
 
+#: helpdesk/api/dashboard.py:634
+msgid "Count"
+msgstr ""
+
 #. Label of the country (Link) field in DocType 'HD Customer'
 #: desk/src/components/customer/NewCustomerDialog.vue:35
 #: desk/src/composables/customer.ts:186
@@ -3040,8 +3049,8 @@ msgstr ""
 msgid "Custom Outside Working Hours Message"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:574
-#: desk/src/pages/dashboard/Dashboard.vue:580
+#: desk/src/pages/dashboard/Dashboard.vue:579
+#: desk/src/pages/dashboard/Dashboard.vue:585
 #: desk/src/pages/home/components/AvgTimeMetrics.vue:173
 #: desk/src/pages/home/components/AvgTimeMetrics.vue:194
 #: desk/src/pages/home/components/RecentFeedback.vue:372
@@ -3227,7 +3236,7 @@ msgstr ""
 msgid "Cyan"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:320
+#: desk/src/pages/dashboard/Dashboard.vue:325
 msgid "Daily tag volume will appear here once tickets are tagged."
 msgstr ""
 
@@ -3253,7 +3262,7 @@ msgid "Dark Mode"
 msgstr ""
 
 #: desk/src/components/layouts/layoutSettings.ts:25
-#: desk/src/pages/dashboard/Dashboard.vue:634
+#: desk/src/pages/dashboard/Dashboard.vue:639
 #: desk/src/pages/setup/SetupPreviewDesk.vue:628
 msgid "Dashboard"
 msgstr ""
@@ -3270,7 +3279,7 @@ msgstr ""
 #: desk/src/components/Settings/Holiday/HolidaysTableView.vue:101
 #: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:11
 #: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:22
-#: helpdesk/api/dashboard.py:344 helpdesk/api/dashboard.py:422
+#: helpdesk/api/dashboard.py:344 helpdesk/api/dashboard.py:428
 #: helpdesk/api/dashboard_tags.py:77
 #: helpdesk/helpdesk/doctype/hd_holiday/hd_holiday.json:20
 #: helpdesk/helpdesk/report/first_response_time_for_tickets/first_response_time_for_tickets.py:14
@@ -3898,7 +3907,8 @@ msgstr ""
 #: desk/src/components/customer/NewCustomerDialog.vue:80
 #: desk/src/composables/contact.ts:440 desk/src/pages/SearchAgent.vue:184
 #: desk/src/pages/setup/SetupPreview.vue:165
-#: desk/src/pages/setup/SetupTeamStep.vue:32 helpdesk/utils.py:256
+#: desk/src/pages/setup/SetupTeamStep.vue:32 helpdesk/api/dashboard.py:585
+#: helpdesk/utils.py:256
 msgid "Email"
 msgstr ""
 
@@ -4439,7 +4449,7 @@ msgstr ""
 msgid "Feedback Rating"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:288 helpdesk/api/dashboard.py:419
+#: desk/src/pages/dashboard/Dashboard.vue:293 helpdesk/api/dashboard.py:425
 msgid "Feedback Trend"
 msgstr ""
 
@@ -4467,7 +4477,7 @@ msgstr ""
 msgid "Feedback from this contact will appear here once available."
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:290
+#: desk/src/pages/dashboard/Dashboard.vue:295
 msgid "Feedback insights will appear once responses are collected."
 msgstr ""
 
@@ -5886,10 +5896,10 @@ msgid "Last 3 Months"
 msgstr ""
 
 #: desk/src/components/view-controls/Filter.vue:639
-#: desk/src/pages/dashboard/Dashboard.vue:509
-#: desk/src/pages/dashboard/Dashboard.vue:551
-#: desk/src/pages/dashboard/Dashboard.vue:553
-#: desk/src/pages/dashboard/Dashboard.vue:589 shared/src/filter/filter.ts:395
+#: desk/src/pages/dashboard/Dashboard.vue:28
+#: desk/src/pages/dashboard/Dashboard.vue:556
+#: desk/src/pages/dashboard/Dashboard.vue:558
+#: desk/src/pages/dashboard/Dashboard.vue:594 shared/src/filter/filter.ts:395
 msgid "Last 30 Days"
 msgstr ""
 
@@ -5898,20 +5908,20 @@ msgstr ""
 msgid "Last 6 Months"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:558
-#: desk/src/pages/dashboard/Dashboard.vue:560
+#: desk/src/pages/dashboard/Dashboard.vue:563
+#: desk/src/pages/dashboard/Dashboard.vue:565
 msgid "Last 60 Days"
 msgstr ""
 
 #: desk/src/components/view-controls/Filter.vue:637
-#: desk/src/pages/dashboard/Dashboard.vue:544
-#: desk/src/pages/dashboard/Dashboard.vue:546 shared/src/filter/filter.ts:393
+#: desk/src/pages/dashboard/Dashboard.vue:549
+#: desk/src/pages/dashboard/Dashboard.vue:551 shared/src/filter/filter.ts:393
 msgid "Last 7 Days"
 msgstr ""
 
 #: desk/src/components/view-controls/Filter.vue:640
-#: desk/src/pages/dashboard/Dashboard.vue:565
-#: desk/src/pages/dashboard/Dashboard.vue:567 shared/src/filter/filter.ts:396
+#: desk/src/pages/dashboard/Dashboard.vue:570
+#: desk/src/pages/dashboard/Dashboard.vue:572 shared/src/filter/filter.ts:396
 msgid "Last 90 Days"
 msgstr ""
 
@@ -6538,7 +6548,7 @@ msgstr ""
 msgid "Moving them also makes its subcategories top-level categories."
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:269
+#: desk/src/pages/dashboard/Dashboard.vue:274
 msgid "My Dashboard"
 msgstr ""
 
@@ -6546,8 +6556,8 @@ msgstr ""
 msgid "My Open Tickets"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:347
-#: desk/src/pages/dashboard/Dashboard.vue:361
+#: desk/src/pages/dashboard/Dashboard.vue:352
+#: desk/src/pages/dashboard/Dashboard.vue:366
 msgid "My Organization"
 msgstr ""
 
@@ -6556,8 +6566,8 @@ msgstr ""
 msgid "My Recent Activity"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:352
-#: desk/src/pages/dashboard/Dashboard.vue:366
+#: desk/src/pages/dashboard/Dashboard.vue:357
+#: desk/src/pages/dashboard/Dashboard.vue:371
 msgid "My Stats"
 msgstr ""
 
@@ -6871,7 +6881,7 @@ msgstr ""
 msgid "No SLA found"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:478
+#: helpdesk/api/dashboard.py:500
 msgid "No Team"
 msgstr ""
 
@@ -6897,7 +6907,7 @@ msgstr ""
 msgid "No agents found"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:86
+#: desk/src/pages/dashboard/Dashboard.vue:88
 msgid "No agents in this team"
 msgstr ""
 
@@ -6935,11 +6945,11 @@ msgstr ""
 msgid "No categories found"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:309
+#: desk/src/pages/dashboard/Dashboard.vue:314
 msgid "No channel data"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:335
+#: desk/src/pages/dashboard/Dashboard.vue:340
 msgid "No chart data available"
 msgstr ""
 
@@ -6981,11 +6991,15 @@ msgstr ""
 msgid "No customers found for the applied filters. Try adjusting or clearing your filters."
 msgstr ""
 
+#: desk/src/pages/dashboard/Dashboard.vue:114
+msgid "No data"
+msgstr ""
+
 #: desk/src/pages/home/components/RecentFeedback.vue:275
 msgid "No feedback"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:289
+#: desk/src/pages/dashboard/Dashboard.vue:294
 msgid "No feedback data"
 msgstr ""
 
@@ -7074,7 +7088,7 @@ msgstr ""
 msgid "No priorities in the list"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:304
+#: desk/src/pages/dashboard/Dashboard.vue:309
 msgid "No priority data"
 msgstr ""
 
@@ -7099,7 +7113,7 @@ msgstr ""
 msgid "No recently assigned tickets"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:87
+#: desk/src/pages/dashboard/Dashboard.vue:89
 #: shared/src/filter/FilterValueEditor.vue:97
 msgid "No results"
 msgstr ""
@@ -7127,11 +7141,11 @@ msgstr ""
 msgid "No system user is linked with this contact"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:319
+#: desk/src/pages/dashboard/Dashboard.vue:324
 msgid "No tag activity"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:314
+#: desk/src/pages/dashboard/Dashboard.vue:319
 msgid "No tags used yet"
 msgstr ""
 
@@ -7139,7 +7153,7 @@ msgstr ""
 msgid "No tags yet, type to create one"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:294
+#: desk/src/pages/dashboard/Dashboard.vue:299
 msgid "No team data"
 msgstr ""
 
@@ -7147,11 +7161,11 @@ msgstr ""
 msgid "No team found"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:284
+#: desk/src/pages/dashboard/Dashboard.vue:289
 msgid "No ticket activity"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:299
+#: desk/src/pages/dashboard/Dashboard.vue:304
 msgid "No ticket type data"
 msgstr ""
 
@@ -7419,7 +7433,7 @@ msgstr ""
 #. Option for the 'Category' (Select) field in DocType 'HD Ticket Status'
 #. Option in a Select field in the tickets Web Form
 #: desk/src/pages/setup/SetupPreview.vue:423
-#: desk/src/pages/setup/SetupPreviewDesk.vue:344
+#: desk/src/pages/setup/SetupPreviewDesk.vue:344 helpdesk/api/dashboard.py:350
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.json:61
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:59
 #: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue:150
@@ -7552,7 +7566,7 @@ msgstr ""
 msgid "Order By"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:269
+#: desk/src/pages/dashboard/Dashboard.vue:274
 msgid "Organization Dashboard"
 msgstr ""
 
@@ -7691,23 +7705,23 @@ msgstr ""
 msgid "Pending since {0}"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:579
+#: helpdesk/api/dashboard.py:591
 msgid "Percentage of total tickets by channel"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:545
+#: helpdesk/api/dashboard.py:556
 msgid "Percentage of total tickets by priority"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:485
+#: helpdesk/api/dashboard.py:493
 msgid "Percentage of total tickets by team"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:515
+#: helpdesk/api/dashboard.py:526
 msgid "Percentage of total tickets by type"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:39
+#: desk/src/pages/dashboard/Dashboard.vue:41
 msgid "Period"
 msgstr ""
 
@@ -7972,6 +7986,7 @@ msgstr ""
 #. Label of the portal_tab (Tab Break) field in DocType 'HD Settings'
 #: desk/src/components/ticket/TicketAgentDetails.vue:164
 #: desk/src/pages/ticket/MobileTicketAgent.vue:155
+#: helpdesk/api/dashboard.py:585
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:118
 msgid "Portal"
 msgstr ""
@@ -8005,7 +8020,7 @@ msgstr ""
 msgid "Preferences updated successfully."
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:533
+#: desk/src/pages/dashboard/Dashboard.vue:538
 msgid "Presets"
 msgstr ""
 
@@ -8068,7 +8083,7 @@ msgstr ""
 #: desk/src/pages/home/components/PendingTickets.vue:33
 #: desk/src/pages/setup/SetupPreview.vue:436
 #: desk/src/pages/setup/SetupPreviewDesk.vue:198
-#: desk/src/pages/setup/SetupPreviewDesk.vue:550 helpdesk/api/dashboard.py:556
+#: desk/src/pages/setup/SetupPreviewDesk.vue:550 helpdesk/api/dashboard.py:567
 #: helpdesk/helpdesk/doctype/hd_service_level_priority/hd_service_level_priority.json:22
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:312
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:122
@@ -8256,7 +8271,7 @@ msgstr ""
 msgid "Rate Your Support Experience"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:423
+#: helpdesk/api/dashboard.py:429 helpdesk/api/dashboard.py:433
 msgid "Rated Tickets"
 msgstr ""
 
@@ -8264,7 +8279,7 @@ msgstr ""
 #. Label of the rating (Rating) field in DocType 'HD Ticket Feedback Option'
 #: desk/src/components/ticket/TicketFeedback.vue:4
 #: desk/src/pages/home/components/RecentFeedback.vue:314
-#: helpdesk/api/dashboard.py:429
+#: helpdesk/api/dashboard.py:435 helpdesk/api/dashboard.py:441
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:406
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:20
 #: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:31
@@ -8971,6 +8986,10 @@ msgstr ""
 #. 'HD Ticket'
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:227
 msgid "SLA Creation"
+msgstr ""
+
+#: helpdesk/api/dashboard.py:352
+msgid "SLA Fulfilled"
 msgstr ""
 
 #. Label of the sla_mapping_section (Section Break) field in DocType 'HD Ticket
@@ -10360,7 +10379,7 @@ msgstr ""
 msgid "Tag"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:318 helpdesk/api/dashboard_tags.py:74
+#: desk/src/pages/dashboard/Dashboard.vue:323 helpdesk/api/dashboard_tags.py:74
 msgid "Tag Trend"
 msgstr ""
 
@@ -10413,10 +10432,10 @@ msgstr ""
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:60
 #: desk/src/components/layouts/Sidebar.vue:381
 #: desk/src/pages/SearchAgent.vue:50 desk/src/pages/SearchAgent.vue:51
-#: desk/src/pages/dashboard/Dashboard.vue:55
+#: desk/src/pages/dashboard/Dashboard.vue:57
 #: desk/src/pages/home/components/PendingTickets.vue:36
 #: desk/src/pages/setup/SetupPreviewDesk.vue:559
-#: desk/src/pages/ticket/MobileTicketAgent.vue:62 helpdesk/api/dashboard.py:496
+#: desk/src/pages/ticket/MobileTicketAgent.vue:62 helpdesk/api/dashboard.py:507
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:38
 #: helpdesk/helpdesk/doctype/hd_saved_reply_team/hd_saved_reply_team.json:15
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:142
@@ -10600,7 +10619,7 @@ msgstr ""
 msgid "The invitation sent to {0} will no longer be usable."
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:315
+#: desk/src/pages/dashboard/Dashboard.vue:320
 msgid "The most used tags will be ranked here once tickets are tagged."
 msgstr ""
 
@@ -10970,7 +10989,7 @@ msgstr ""
 msgid "Ticket Timeline"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:283 helpdesk/api/dashboard.py:341
+#: desk/src/pages/dashboard/Dashboard.vue:288 helpdesk/api/dashboard.py:341
 msgid "Ticket Trend"
 msgstr ""
 
@@ -11046,7 +11065,7 @@ msgstr ""
 msgid "Ticket not found for the provided key."
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:305
+#: desk/src/pages/dashboard/Dashboard.vue:310
 msgid "Ticket priorities will be reflected here once assigned."
 msgstr ""
 
@@ -11072,7 +11091,7 @@ msgstr ""
 msgid "Ticket to merged with is required"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:285
+#: desk/src/pages/dashboard/Dashboard.vue:290
 msgid "Ticket trends will appear here once tickets are created."
 msgstr ""
 
@@ -11105,10 +11124,10 @@ msgstr ""
 #: desk/src/pages/ticket/TicketBreadcrumbs.vue:7
 #: desk/src/pages/ticket/TicketNew.vue:61 desk/src/pages/ticket/Tickets.vue:6
 #: desk/src/pages/ticket/Tickets.vue:417 helpdesk/api/dashboard.py:176
-#: helpdesk/api/dashboard.py:345 helpdesk/api/dashboard.py:497
-#: helpdesk/api/dashboard.py:527 helpdesk/api/dashboard.py:557
-#: helpdesk/api/dashboard_tags.py:50 helpdesk/api/dashboard_tags.py:78
-#: helpdesk/tests/api/test_dashboard.py:98
+#: helpdesk/api/dashboard.py:345 helpdesk/api/dashboard.py:508
+#: helpdesk/api/dashboard.py:538 helpdesk/api/dashboard.py:568
+#: helpdesk/api/dashboard_tags.py:50 helpdesk/api/dashboard_tags.py:52
+#: helpdesk/api/dashboard_tags.py:78 helpdesk/tests/api/test_dashboard.py:98
 #: helpdesk/tests/api/test_dashboard.py:113
 #: helpdesk/tests/api/test_dashboard.py:124
 #: studio/helpdesk/stores/settings/organization.ts:61
@@ -11123,22 +11142,22 @@ msgstr ""
 msgid "Tickets assigned to you in the last 7 days"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:308 helpdesk/api/dashboard.py:578
+#: desk/src/pages/dashboard/Dashboard.vue:313 helpdesk/api/dashboard.py:590
 msgid "Tickets by Channel"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:303 helpdesk/api/dashboard.py:544
-#: helpdesk/api/dashboard.py:553
+#: desk/src/pages/dashboard/Dashboard.vue:308 helpdesk/api/dashboard.py:555
+#: helpdesk/api/dashboard.py:564
 msgid "Tickets by Priority"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:293 helpdesk/api/dashboard.py:484
-#: helpdesk/api/dashboard.py:493
+#: desk/src/pages/dashboard/Dashboard.vue:298 helpdesk/api/dashboard.py:492
+#: helpdesk/api/dashboard.py:504
 msgid "Tickets by Team"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:298 helpdesk/api/dashboard.py:514
-#: helpdesk/api/dashboard.py:523
+#: desk/src/pages/dashboard/Dashboard.vue:303 helpdesk/api/dashboard.py:525
+#: helpdesk/api/dashboard.py:534
 msgid "Tickets by Type"
 msgstr ""
 
@@ -11162,15 +11181,15 @@ msgstr ""
 msgid "Tickets will arrive shortly. You can proceed with the setup."
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:300
+#: desk/src/pages/dashboard/Dashboard.vue:305
 msgid "Tickets will be categorized by type once created."
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:310
+#: desk/src/pages/dashboard/Dashboard.vue:315
 msgid "Tickets will be grouped by channel once received."
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:295
+#: desk/src/pages/dashboard/Dashboard.vue:300
 msgid "Tickets will be grouped by team once available."
 msgstr ""
 
@@ -11269,8 +11288,8 @@ msgstr ""
 #: desk/src/components/Settings/Holiday/HolidaysCalendarView.vue:45
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:398
 #: desk/src/components/view-controls/Filter.vue:649
-#: desk/src/pages/dashboard/Dashboard.vue:537
-#: desk/src/pages/dashboard/Dashboard.vue:539
+#: desk/src/pages/dashboard/Dashboard.vue:542
+#: desk/src/pages/dashboard/Dashboard.vue:544
 #: desk/src/stores/statusExpiry.ts:28 desk/src/stores/statusExpiry.ts:29
 #: shared/src/filter/filter.ts:390
 #: studio/helpdesk/composables/useChatRows.ts:42
@@ -11304,7 +11323,7 @@ msgstr ""
 msgid "Top Result"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:313 helpdesk/api/dashboard_tags.py:45
+#: desk/src/pages/dashboard/Dashboard.vue:318 helpdesk/api/dashboard_tags.py:45
 msgid "Top Tags"
 msgstr ""
 
@@ -11334,15 +11353,15 @@ msgstr ""
 msgid "Total number of tickets created"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:554
+#: helpdesk/api/dashboard.py:565
 msgid "Total tickets by priority"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:494
+#: helpdesk/api/dashboard.py:505
 msgid "Total tickets by team"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:524
+#: helpdesk/api/dashboard.py:535
 msgid "Total tickets by type"
 msgstr ""
 
@@ -11408,7 +11427,7 @@ msgstr ""
 #. Label of the type (Select) field in DocType 'HD View'
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:67
 #: desk/src/pages/SearchAgent.vue:77 desk/src/pages/SearchAgent.vue:78
-#: desk/src/pages/call-logs/CallLogModal.vue:24 helpdesk/api/dashboard.py:526
+#: desk/src/pages/call-logs/CallLogModal.vue:24 helpdesk/api/dashboard.py:537
 #: helpdesk/helpdesk/doctype/hd_field_layout/hd_field_layout.json:39
 #: helpdesk/helpdesk/doctype/hd_notification/hd_notification.json:42
 #: helpdesk/helpdesk/doctype/hd_view/hd_view.json:68 helpdesk/utils.py:299
@@ -12921,7 +12940,7 @@ msgstr ""
 msgid "{0} to spare"
 msgstr ""
 
-#: desk/src/pages/dashboard/Dashboard.vue:593
+#: desk/src/pages/dashboard/Dashboard.vue:598
 #, python-brace-format
 msgid "{0} to {1}"
 msgstr ""

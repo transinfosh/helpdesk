@@ -24,7 +24,9 @@
             >
               <div class="flex items-center">
                 <LucideCalendar class="size-4 text-ink-gray-5 me-2" />
-                <span class="text-base whitespace-nowrap">{{ preset }}</span>
+                <span class="text-base whitespace-nowrap">
+                  {{ preset ?? __("Last 30 Days") }}
+                </span>
               </div>
               <LucideChevronDown class="size-4 text-ink-gray-5" />
             </div>
@@ -101,7 +103,17 @@
           :key="index"
           :text="tooltip"
         >
-          <NumberCard v-bind="card" />
+          <NumberCard v-bind="card">
+            <template #empty>
+              <div
+                class="text-3xl-semibold tabular-nums text-ink-gray-4"
+                aria-hidden="true"
+              >
+                —
+              </div>
+              <div class="text-sm text-ink-gray-5">{{ __("No data") }}</div>
+            </template>
+          </NumberCard>
         </Tooltip>
       </div>
       <div
@@ -252,16 +264,9 @@ const filters = reactive<Filters>({
 });
 
 interface ChartData {
-  data: ChartValues[];
+  data: Record<string, unknown>[];
   title: string;
   type: "bar" | "donut";
-}
-
-interface ChartValues {
-  date: Date;
-  Open: number;
-  Closed: number;
-  "SLA Fulfilled": number;
 }
 
 const dashboardTitle = computed(() => {
@@ -506,7 +511,7 @@ function getLastXDays(range: number = 30): string {
 
 const showDatePicker = ref(false);
 const datePickerRef = ref(null);
-const preset = ref(__("Last 30 Days"));
+const preset = ref<string>();
 
 // frappe-ui v1 DateRangePicker models a [from, to] tuple; filters.period and
 // the API keep the legacy "from,to" string, so convert at the picker boundary.
@@ -595,7 +600,7 @@ function formatter(range: string) {
 
 function formatRange(date: string) {
   const dateObj = new Date(date);
-  return dateObj.toLocaleDateString("en-US", {
+  return dateObj.toLocaleDateString(document.documentElement.lang || "en-US", {
     month: "short",
     day: "numeric",
     year:

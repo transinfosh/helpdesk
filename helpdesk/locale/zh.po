@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  frappe\n"
 "Report-Msgid-Bugs-To: hello@frappe.io\n"
-"POT-Creation-Date: 2026-12-03 23:20+0806\n"
+"POT-Creation-Date: 2026-12-03 23:30+0806\n"
 "PO-Revision-Date: 2026-06-29 21:58+0000\n"
 "Last-Translator: hello@frappe.io\n"
 "Language: zh_CN\n"
@@ -24,7 +24,7 @@ msgstr "已跳过“{0}”——文件为空。"
 msgid "#{0} via Email"
 msgstr "#{0} 通过邮件"
 
-#: helpdesk/api/dashboard.py:352
+#: helpdesk/api/dashboard.py:358
 msgid "% SLA"
 msgstr "SLA 达标率（%）"
 
@@ -40,6 +40,10 @@ msgstr "在SLA时限内解决的工单创建百分比"
 #: desk/src/components/view-controls/Filter.vue:417
 msgid "%John%"
 msgstr "%张三%"
+
+#: helpdesk/api/dashboard.py:619
+msgid "(Blank)"
+msgstr "未填写"
 
 #: desk/src/components/command-palette/commands.ts:189
 msgid "(advanced search)"
@@ -655,7 +659,7 @@ msgstr "高级"
 #. Label of a Link in the Helpdesk Workspace
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:76
 #: desk/src/components/layouts/Sidebar.vue:380
-#: desk/src/pages/dashboard/Dashboard.vue:71
+#: desk/src/pages/dashboard/Dashboard.vue:73
 #: helpdesk/helpdesk/doctype/hd_agent/hd_agent.json:98
 #: helpdesk/helpdesk/doctype/hd_agent_status/hd_agent_status.json:98
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:167
@@ -685,7 +689,7 @@ msgstr "代理商"
 msgid "Agent Configuration"
 msgstr "客服人员配置"
 
-#: desk/src/pages/dashboard/Dashboard.vue:268
+#: desk/src/pages/dashboard/Dashboard.vue:273
 msgid "Agent Dashboard"
 msgstr "客服仪表盘"
 
@@ -1569,7 +1573,7 @@ msgstr "一般"
 msgid "Average Response Time"
 msgstr "平均响应时间"
 
-#: helpdesk/api/dashboard.py:412
+#: helpdesk/api/dashboard.py:418
 #, python-brace-format
 msgid "Average feedback rating per day is around {0} stars"
 msgstr "每日平均反馈评分约为{0}星"
@@ -2390,6 +2394,7 @@ msgstr "关闭工单"
 
 #. Option in a Select field in the tickets Web Form
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:726
+#: helpdesk/api/dashboard.py:349
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:59
 #: studio/helpdesk/composables/useTicketDetails.ts:148
 msgid "Closed"
@@ -2999,6 +3004,10 @@ msgstr "无法复制，请手动选中文本后复制。"
 msgid "Couldn't load the groups"
 msgstr "无法加载分组"
 
+#: helpdesk/api/dashboard.py:634
+msgid "Count"
+msgstr "工单数"
+
 #. Label of the country (Link) field in DocType 'HD Customer'
 #: desk/src/components/customer/NewCustomerDialog.vue:35
 #: desk/src/composables/customer.ts:186
@@ -3132,8 +3141,8 @@ msgstr "自定义操作"
 msgid "Custom Outside Working Hours Message"
 msgstr "自定义非工作时间提示消息"
 
-#: desk/src/pages/dashboard/Dashboard.vue:574
-#: desk/src/pages/dashboard/Dashboard.vue:580
+#: desk/src/pages/dashboard/Dashboard.vue:579
+#: desk/src/pages/dashboard/Dashboard.vue:585
 #: desk/src/pages/home/components/AvgTimeMetrics.vue:173
 #: desk/src/pages/home/components/AvgTimeMetrics.vue:194
 #: desk/src/pages/home/components/RecentFeedback.vue:372
@@ -3325,7 +3334,7 @@ msgstr "自定义邮件通知偏好设置，及时了解重要更新和活动。
 msgid "Cyan"
 msgstr "蓝绿色"
 
-#: desk/src/pages/dashboard/Dashboard.vue:320
+#: desk/src/pages/dashboard/Dashboard.vue:325
 msgid "Daily tag volume will appear here once tickets are tagged."
 msgstr "为工单添加标签后，此处将显示每日标签使用量。"
 
@@ -3351,7 +3360,7 @@ msgid "Dark Mode"
 msgstr "深色模式"
 
 #: desk/src/components/layouts/layoutSettings.ts:25
-#: desk/src/pages/dashboard/Dashboard.vue:634
+#: desk/src/pages/dashboard/Dashboard.vue:639
 #: desk/src/pages/setup/SetupPreviewDesk.vue:628
 msgid "Dashboard"
 msgstr "数据面板"
@@ -3370,7 +3379,7 @@ msgstr "仪表盘已保存"
 #: desk/src/components/Settings/Holiday/HolidaysTableView.vue:101
 #: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:11
 #: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:22
-#: helpdesk/api/dashboard.py:344 helpdesk/api/dashboard.py:422
+#: helpdesk/api/dashboard.py:344 helpdesk/api/dashboard.py:428
 #: helpdesk/api/dashboard_tags.py:77
 #: helpdesk/helpdesk/doctype/hd_holiday/hd_holiday.json:20
 #: helpdesk/helpdesk/report/first_response_time_for_tickets/first_response_time_for_tickets.py:14
@@ -4006,7 +4015,8 @@ msgstr "创建后可编辑"
 #: desk/src/components/customer/NewCustomerDialog.vue:80
 #: desk/src/composables/contact.ts:440 desk/src/pages/SearchAgent.vue:184
 #: desk/src/pages/setup/SetupPreview.vue:165
-#: desk/src/pages/setup/SetupTeamStep.vue:32 helpdesk/utils.py:256
+#: desk/src/pages/setup/SetupTeamStep.vue:32 helpdesk/api/dashboard.py:585
+#: helpdesk/utils.py:256
 msgid "Email"
 msgstr "邮件"
 
@@ -4571,7 +4581,7 @@ msgstr "反馈已存在"
 msgid "Feedback Rating"
 msgstr "反馈评分"
 
-#: desk/src/pages/dashboard/Dashboard.vue:288 helpdesk/api/dashboard.py:419
+#: desk/src/pages/dashboard/Dashboard.vue:293 helpdesk/api/dashboard.py:425
 msgid "Feedback Trend"
 msgstr "反馈趋势"
 
@@ -4599,7 +4609,7 @@ msgstr "反馈邮件已发送至客户"
 msgid "Feedback from this contact will appear here once available."
 msgstr "来自此联系人的反馈将在可用后显示于此。"
 
-#: desk/src/pages/dashboard/Dashboard.vue:290
+#: desk/src/pages/dashboard/Dashboard.vue:295
 msgid "Feedback insights will appear once responses are collected."
 msgstr "收集到反馈后，此处将显示反馈分析。"
 
@@ -6056,10 +6066,10 @@ msgid "Last 3 Months"
 msgstr "过去3个月"
 
 #: desk/src/components/view-controls/Filter.vue:639
-#: desk/src/pages/dashboard/Dashboard.vue:509
-#: desk/src/pages/dashboard/Dashboard.vue:551
-#: desk/src/pages/dashboard/Dashboard.vue:553
-#: desk/src/pages/dashboard/Dashboard.vue:589 shared/src/filter/filter.ts:395
+#: desk/src/pages/dashboard/Dashboard.vue:28
+#: desk/src/pages/dashboard/Dashboard.vue:556
+#: desk/src/pages/dashboard/Dashboard.vue:558
+#: desk/src/pages/dashboard/Dashboard.vue:594 shared/src/filter/filter.ts:395
 msgid "Last 30 Days"
 msgstr "过去30天"
 
@@ -6068,20 +6078,20 @@ msgstr "过去30天"
 msgid "Last 6 Months"
 msgstr "过去 6 个月"
 
-#: desk/src/pages/dashboard/Dashboard.vue:558
-#: desk/src/pages/dashboard/Dashboard.vue:560
+#: desk/src/pages/dashboard/Dashboard.vue:563
+#: desk/src/pages/dashboard/Dashboard.vue:565
 msgid "Last 60 Days"
 msgstr "过去60天"
 
 #: desk/src/components/view-controls/Filter.vue:637
-#: desk/src/pages/dashboard/Dashboard.vue:544
-#: desk/src/pages/dashboard/Dashboard.vue:546 shared/src/filter/filter.ts:393
+#: desk/src/pages/dashboard/Dashboard.vue:549
+#: desk/src/pages/dashboard/Dashboard.vue:551 shared/src/filter/filter.ts:393
 msgid "Last 7 Days"
 msgstr "过去7天"
 
 #: desk/src/components/view-controls/Filter.vue:640
-#: desk/src/pages/dashboard/Dashboard.vue:565
-#: desk/src/pages/dashboard/Dashboard.vue:567 shared/src/filter/filter.ts:396
+#: desk/src/pages/dashboard/Dashboard.vue:570
+#: desk/src/pages/dashboard/Dashboard.vue:572 shared/src/filter/filter.ts:396
 msgid "Last 90 Days"
 msgstr "过去90天"
 
@@ -6722,7 +6732,7 @@ msgstr "将 {0} 下的文章和子分类移至您选择的分类。此操作无�
 msgid "Moving them also makes its subcategories top-level categories."
 msgstr "移动后，其子分类也将变为顶级分类。"
 
-#: desk/src/pages/dashboard/Dashboard.vue:269
+#: desk/src/pages/dashboard/Dashboard.vue:274
 msgid "My Dashboard"
 msgstr "我的仪表盘"
 
@@ -6730,8 +6740,8 @@ msgstr "我的仪表盘"
 msgid "My Open Tickets"
 msgstr "我的未结工单"
 
-#: desk/src/pages/dashboard/Dashboard.vue:347
-#: desk/src/pages/dashboard/Dashboard.vue:361
+#: desk/src/pages/dashboard/Dashboard.vue:352
+#: desk/src/pages/dashboard/Dashboard.vue:366
 msgid "My Organization"
 msgstr "我的组织"
 
@@ -6740,8 +6750,8 @@ msgstr "我的组织"
 msgid "My Recent Activity"
 msgstr "我的近期动态"
 
-#: desk/src/pages/dashboard/Dashboard.vue:352
-#: desk/src/pages/dashboard/Dashboard.vue:366
+#: desk/src/pages/dashboard/Dashboard.vue:357
+#: desk/src/pages/dashboard/Dashboard.vue:371
 msgid "My Stats"
 msgstr "我的统计"
 
@@ -7057,7 +7067,7 @@ msgstr "未找到节假日列表"
 msgid "No SLA found"
 msgstr "未找到 SLA"
 
-#: helpdesk/api/dashboard.py:478
+#: helpdesk/api/dashboard.py:500
 msgid "No Team"
 msgstr "无团队"
 
@@ -7083,7 +7093,7 @@ msgstr "未找到客服人员"
 msgid "No agents found"
 msgstr "未找到客服"
 
-#: desk/src/pages/dashboard/Dashboard.vue:86
+#: desk/src/pages/dashboard/Dashboard.vue:88
 msgid "No agents in this team"
 msgstr "此团队中暂无客服"
 
@@ -7123,11 +7133,11 @@ msgstr "暂无平均指标数据"
 msgid "No categories found"
 msgstr "未找到分类"
 
-#: desk/src/pages/dashboard/Dashboard.vue:309
+#: desk/src/pages/dashboard/Dashboard.vue:314
 msgid "No channel data"
 msgstr "暂无渠道数据"
 
-#: desk/src/pages/dashboard/Dashboard.vue:335
+#: desk/src/pages/dashboard/Dashboard.vue:340
 msgid "No chart data available"
 msgstr "暂无图表数据"
 
@@ -7173,11 +7183,15 @@ msgid ""
 "your filters."
 msgstr "未找到符合当前筛选条件的客户，请尝试调整或清除筛选条件。"
 
+#: desk/src/pages/dashboard/Dashboard.vue:114
+msgid "No data"
+msgstr "暂无数据"
+
 #: desk/src/pages/home/components/RecentFeedback.vue:275
 msgid "No feedback"
 msgstr "暂无反馈"
 
-#: desk/src/pages/dashboard/Dashboard.vue:289
+#: desk/src/pages/dashboard/Dashboard.vue:294
 msgid "No feedback data"
 msgstr "暂无反馈数据"
 
@@ -7266,7 +7280,7 @@ msgstr "没有上一个工单"
 msgid "No priorities in the list"
 msgstr "列表中暂无优先级"
 
-#: desk/src/pages/dashboard/Dashboard.vue:304
+#: desk/src/pages/dashboard/Dashboard.vue:309
 msgid "No priority data"
 msgstr "暂无优先级数据"
 
@@ -7291,7 +7305,7 @@ msgstr "暂无近期动态"
 msgid "No recently assigned tickets"
 msgstr "暂无近期分派的工单"
 
-#: desk/src/pages/dashboard/Dashboard.vue:87
+#: desk/src/pages/dashboard/Dashboard.vue:89
 #: shared/src/filter/FilterValueEditor.vue:97
 msgid "No results"
 msgstr "无结果"
@@ -7319,11 +7333,11 @@ msgstr "未找到常用回复"
 msgid "No system user is linked with this contact"
 msgstr "该联系人未关联系统用户"
 
-#: desk/src/pages/dashboard/Dashboard.vue:319
+#: desk/src/pages/dashboard/Dashboard.vue:324
 msgid "No tag activity"
 msgstr "暂无标签使用记录"
 
-#: desk/src/pages/dashboard/Dashboard.vue:314
+#: desk/src/pages/dashboard/Dashboard.vue:319
 msgid "No tags used yet"
 msgstr "尚未使用标签"
 
@@ -7331,7 +7345,7 @@ msgstr "尚未使用标签"
 msgid "No tags yet, type to create one"
 msgstr "暂无标签，输入即可创建"
 
-#: desk/src/pages/dashboard/Dashboard.vue:294
+#: desk/src/pages/dashboard/Dashboard.vue:299
 msgid "No team data"
 msgstr "暂无团队数据"
 
@@ -7339,11 +7353,11 @@ msgstr "暂无团队数据"
 msgid "No team found"
 msgstr "未找到团队"
 
-#: desk/src/pages/dashboard/Dashboard.vue:284
+#: desk/src/pages/dashboard/Dashboard.vue:289
 msgid "No ticket activity"
 msgstr "暂无工单活动"
 
-#: desk/src/pages/dashboard/Dashboard.vue:299
+#: desk/src/pages/dashboard/Dashboard.vue:304
 msgid "No ticket type data"
 msgstr "暂无工单类型数据"
 
@@ -7623,7 +7637,7 @@ msgstr "仅角色为 "
 #. Option for the 'Category' (Select) field in DocType 'HD Ticket Status'
 #. Option in a Select field in the tickets Web Form
 #: desk/src/pages/setup/SetupPreview.vue:423
-#: desk/src/pages/setup/SetupPreviewDesk.vue:344
+#: desk/src/pages/setup/SetupPreviewDesk.vue:344 helpdesk/api/dashboard.py:350
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.json:61
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:59
 #: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue:150
@@ -7759,7 +7773,7 @@ msgstr "订购"
 msgid "Order By"
 msgstr "排序方式"
 
-#: desk/src/pages/dashboard/Dashboard.vue:269
+#: desk/src/pages/dashboard/Dashboard.vue:274
 msgid "Organization Dashboard"
 msgstr "组织仪表盘"
 
@@ -7898,23 +7912,23 @@ msgstr "已等待 {0}"
 msgid "Pending since {0}"
 msgstr "自 {0} 起等待处理"
 
-#: helpdesk/api/dashboard.py:579
+#: helpdesk/api/dashboard.py:591
 msgid "Percentage of total tickets by channel"
 msgstr "各渠道工单占比"
 
-#: helpdesk/api/dashboard.py:545
+#: helpdesk/api/dashboard.py:556
 msgid "Percentage of total tickets by priority"
 msgstr "各优先级工单占比"
 
-#: helpdesk/api/dashboard.py:485
+#: helpdesk/api/dashboard.py:493
 msgid "Percentage of total tickets by team"
 msgstr "各团队工单占比"
 
-#: helpdesk/api/dashboard.py:515
+#: helpdesk/api/dashboard.py:526
 msgid "Percentage of total tickets by type"
 msgstr "各类型工单占比"
 
-#: desk/src/pages/dashboard/Dashboard.vue:39
+#: desk/src/pages/dashboard/Dashboard.vue:41
 msgid "Period"
 msgstr "期间"
 
@@ -8185,6 +8199,7 @@ msgstr "热门"
 #. Label of the portal_tab (Tab Break) field in DocType 'HD Settings'
 #: desk/src/components/ticket/TicketAgentDetails.vue:164
 #: desk/src/pages/ticket/MobileTicketAgent.vue:155
+#: helpdesk/api/dashboard.py:585
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:118
 msgid "Portal"
 msgstr "门户"
@@ -8218,7 +8233,7 @@ msgstr "偏好设置已更新"
 msgid "Preferences updated successfully."
 msgstr "偏好设置已成功更新。"
 
-#: desk/src/pages/dashboard/Dashboard.vue:533
+#: desk/src/pages/dashboard/Dashboard.vue:538
 msgid "Presets"
 msgstr "预设"
 
@@ -8281,7 +8296,7 @@ msgstr "优先级"
 #: desk/src/pages/home/components/PendingTickets.vue:33
 #: desk/src/pages/setup/SetupPreview.vue:436
 #: desk/src/pages/setup/SetupPreviewDesk.vue:198
-#: desk/src/pages/setup/SetupPreviewDesk.vue:550 helpdesk/api/dashboard.py:556
+#: desk/src/pages/setup/SetupPreviewDesk.vue:550 helpdesk/api/dashboard.py:567
 #: helpdesk/helpdesk/doctype/hd_service_level_priority/hd_service_level_priority.json:22
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:312
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:122
@@ -8469,7 +8484,7 @@ msgstr "优先级排名"
 msgid "Rate Your Support Experience"
 msgstr "评价您的支持体验"
 
-#: helpdesk/api/dashboard.py:423
+#: helpdesk/api/dashboard.py:429 helpdesk/api/dashboard.py:433
 msgid "Rated Tickets"
 msgstr "已评分工单"
 
@@ -8477,7 +8492,7 @@ msgstr "已评分工单"
 #. Label of the rating (Rating) field in DocType 'HD Ticket Feedback Option'
 #: desk/src/components/ticket/TicketFeedback.vue:4
 #: desk/src/pages/home/components/RecentFeedback.vue:314
-#: helpdesk/api/dashboard.py:429
+#: helpdesk/api/dashboard.py:435 helpdesk/api/dashboard.py:441
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:406
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:20
 #: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:31
@@ -9191,6 +9206,10 @@ msgstr "SLA 提醒"
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:227
 msgid "SLA Creation"
 msgstr "SLA创建"
+
+#: helpdesk/api/dashboard.py:352
+msgid "SLA Fulfilled"
+msgstr "SLA 达标"
 
 #. Label of the sla_mapping_section (Section Break) field in DocType 'HD Ticket
 #. Status'
@@ -10614,7 +10633,7 @@ msgstr "无法删除系统类型"
 msgid "Tag"
 msgstr "标签"
 
-#: desk/src/pages/dashboard/Dashboard.vue:318 helpdesk/api/dashboard_tags.py:74
+#: desk/src/pages/dashboard/Dashboard.vue:323 helpdesk/api/dashboard_tags.py:74
 msgid "Tag Trend"
 msgstr "标签趋势"
 
@@ -10667,10 +10686,10 @@ msgstr "青蓝色"
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:60
 #: desk/src/components/layouts/Sidebar.vue:381
 #: desk/src/pages/SearchAgent.vue:50 desk/src/pages/SearchAgent.vue:51
-#: desk/src/pages/dashboard/Dashboard.vue:55
+#: desk/src/pages/dashboard/Dashboard.vue:57
 #: desk/src/pages/home/components/PendingTickets.vue:36
 #: desk/src/pages/setup/SetupPreviewDesk.vue:559
-#: desk/src/pages/ticket/MobileTicketAgent.vue:62 helpdesk/api/dashboard.py:496
+#: desk/src/pages/ticket/MobileTicketAgent.vue:62 helpdesk/api/dashboard.py:507
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:38
 #: helpdesk/helpdesk/doctype/hd_saved_reply_team/hd_saved_reply_team.json:15
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:142
@@ -10862,7 +10881,7 @@ msgstr "在{0}这个节日之间不在开始日期和结束日期之间"
 msgid "The invitation sent to {0} will no longer be usable."
 msgstr "发送给 {0} 的邀请将不再有效。"
 
-#: desk/src/pages/dashboard/Dashboard.vue:315
+#: desk/src/pages/dashboard/Dashboard.vue:320
 msgid "The most used tags will be ranked here once tickets are tagged."
 msgstr "为工单添加标签后，此处将按使用次数排列标签。"
 
@@ -11272,7 +11291,7 @@ msgstr "工单摘要"
 msgid "Ticket Timeline"
 msgstr "工单时间线"
 
-#: desk/src/pages/dashboard/Dashboard.vue:283 helpdesk/api/dashboard.py:341
+#: desk/src/pages/dashboard/Dashboard.vue:288 helpdesk/api/dashboard.py:341
 msgid "Ticket Trend"
 msgstr "工单趋势"
 
@@ -11348,7 +11367,7 @@ msgstr "工单未找到"
 msgid "Ticket not found for the provided key."
 msgstr "未找到对应提供密钥的工单。"
 
-#: desk/src/pages/dashboard/Dashboard.vue:305
+#: desk/src/pages/dashboard/Dashboard.vue:310
 msgid "Ticket priorities will be reflected here once assigned."
 msgstr "给工单设置优先级后，此处将显示优先级分布。"
 
@@ -11374,7 +11393,7 @@ msgstr "工单状态"
 msgid "Ticket to merged with is required"
 msgstr "必须选择要合并到的目标工单"
 
-#: desk/src/pages/dashboard/Dashboard.vue:285
+#: desk/src/pages/dashboard/Dashboard.vue:290
 msgid "Ticket trends will appear here once tickets are created."
 msgstr "创建工单后，此处将显示工单趋势。"
 
@@ -11407,10 +11426,10 @@ msgstr "工单搜索分析"
 #: desk/src/pages/ticket/TicketBreadcrumbs.vue:7
 #: desk/src/pages/ticket/TicketNew.vue:61 desk/src/pages/ticket/Tickets.vue:6
 #: desk/src/pages/ticket/Tickets.vue:417 helpdesk/api/dashboard.py:176
-#: helpdesk/api/dashboard.py:345 helpdesk/api/dashboard.py:497
-#: helpdesk/api/dashboard.py:527 helpdesk/api/dashboard.py:557
-#: helpdesk/api/dashboard_tags.py:50 helpdesk/api/dashboard_tags.py:78
-#: helpdesk/tests/api/test_dashboard.py:98
+#: helpdesk/api/dashboard.py:345 helpdesk/api/dashboard.py:508
+#: helpdesk/api/dashboard.py:538 helpdesk/api/dashboard.py:568
+#: helpdesk/api/dashboard_tags.py:50 helpdesk/api/dashboard_tags.py:52
+#: helpdesk/api/dashboard_tags.py:78 helpdesk/tests/api/test_dashboard.py:98
 #: helpdesk/tests/api/test_dashboard.py:113
 #: helpdesk/tests/api/test_dashboard.py:124
 #: studio/helpdesk/stores/settings/organization.ts:61
@@ -11425,22 +11444,22 @@ msgstr "即将超时或已违反 SLA 的工单"
 msgid "Tickets assigned to you in the last 7 days"
 msgstr "最近 7 天分配给您的工单"
 
-#: desk/src/pages/dashboard/Dashboard.vue:308 helpdesk/api/dashboard.py:578
+#: desk/src/pages/dashboard/Dashboard.vue:313 helpdesk/api/dashboard.py:590
 msgid "Tickets by Channel"
 msgstr "按渠道统计工单"
 
-#: desk/src/pages/dashboard/Dashboard.vue:303 helpdesk/api/dashboard.py:544
-#: helpdesk/api/dashboard.py:553
+#: desk/src/pages/dashboard/Dashboard.vue:308 helpdesk/api/dashboard.py:555
+#: helpdesk/api/dashboard.py:564
 msgid "Tickets by Priority"
 msgstr "按优先级统计工单"
 
-#: desk/src/pages/dashboard/Dashboard.vue:293 helpdesk/api/dashboard.py:484
-#: helpdesk/api/dashboard.py:493
+#: desk/src/pages/dashboard/Dashboard.vue:298 helpdesk/api/dashboard.py:492
+#: helpdesk/api/dashboard.py:504
 msgid "Tickets by Team"
 msgstr "按团队统计工单"
 
-#: desk/src/pages/dashboard/Dashboard.vue:298 helpdesk/api/dashboard.py:514
-#: helpdesk/api/dashboard.py:523
+#: desk/src/pages/dashboard/Dashboard.vue:303 helpdesk/api/dashboard.py:525
+#: helpdesk/api/dashboard.py:534
 msgid "Tickets by Type"
 msgstr "按类型统计工单"
 
@@ -11464,15 +11483,15 @@ msgstr "等待您回复的工单"
 msgid "Tickets will arrive shortly. You can proceed with the setup."
 msgstr "工单即将送达，您可以继续进行设置。"
 
-#: desk/src/pages/dashboard/Dashboard.vue:300
+#: desk/src/pages/dashboard/Dashboard.vue:305
 msgid "Tickets will be categorized by type once created."
 msgstr "创建工单后，此处将按工单类型分组。"
 
-#: desk/src/pages/dashboard/Dashboard.vue:310
+#: desk/src/pages/dashboard/Dashboard.vue:315
 msgid "Tickets will be grouped by channel once received."
 msgstr "收到工单后，此处将按渠道分组。"
 
-#: desk/src/pages/dashboard/Dashboard.vue:295
+#: desk/src/pages/dashboard/Dashboard.vue:300
 msgid "Tickets will be grouped by team once available."
 msgstr "分派工单后，此处将按团队分组。"
 
@@ -11571,8 +11590,8 @@ msgstr "必须填写被叫号码"
 #: desk/src/components/Settings/Holiday/HolidaysCalendarView.vue:45
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:398
 #: desk/src/components/view-controls/Filter.vue:649
-#: desk/src/pages/dashboard/Dashboard.vue:537
-#: desk/src/pages/dashboard/Dashboard.vue:539
+#: desk/src/pages/dashboard/Dashboard.vue:542
+#: desk/src/pages/dashboard/Dashboard.vue:544
 #: desk/src/stores/statusExpiry.ts:28 desk/src/stores/statusExpiry.ts:29
 #: shared/src/filter/filter.ts:390
 #: studio/helpdesk/composables/useChatRows.ts:42
@@ -11606,7 +11625,7 @@ msgstr "置顶文章数量过多"
 msgid "Top Result"
 msgstr "置顶结果"
 
-#: desk/src/pages/dashboard/Dashboard.vue:313 helpdesk/api/dashboard_tags.py:45
+#: desk/src/pages/dashboard/Dashboard.vue:318 helpdesk/api/dashboard_tags.py:45
 msgid "Top Tags"
 msgstr "热门标签"
 
@@ -11636,15 +11655,15 @@ msgstr "总挂起时长"
 msgid "Total number of tickets created"
 msgstr "创建的工单总数"
 
-#: helpdesk/api/dashboard.py:554
+#: helpdesk/api/dashboard.py:565
 msgid "Total tickets by priority"
 msgstr "按优先级统计的工单总数"
 
-#: helpdesk/api/dashboard.py:494
+#: helpdesk/api/dashboard.py:505
 msgid "Total tickets by team"
 msgstr "按团队统计的工单总数"
 
-#: helpdesk/api/dashboard.py:524
+#: helpdesk/api/dashboard.py:535
 msgid "Total tickets by type"
 msgstr "按类型统计的工单总数"
 
@@ -11712,7 +11731,7 @@ msgstr "Twilio 号码"
 #. Label of the type (Select) field in DocType 'HD View'
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:67
 #: desk/src/pages/SearchAgent.vue:77 desk/src/pages/SearchAgent.vue:78
-#: desk/src/pages/call-logs/CallLogModal.vue:24 helpdesk/api/dashboard.py:526
+#: desk/src/pages/call-logs/CallLogModal.vue:24 helpdesk/api/dashboard.py:537
 #: helpdesk/helpdesk/doctype/hd_field_layout/hd_field_layout.json:39
 #: helpdesk/helpdesk/doctype/hd_notification/hd_notification.json:42
 #: helpdesk/helpdesk/doctype/hd_view/hd_view.json:68 helpdesk/utils.py:299
@@ -13264,7 +13283,7 @@ msgstr "{0} 次"
 msgid "{0} to spare"
 msgstr "还剩 {0}"
 
-#: desk/src/pages/dashboard/Dashboard.vue:593
+#: desk/src/pages/dashboard/Dashboard.vue:598
 #, python-brace-format
 msgid "{0} to {1}"
 msgstr "{0} 至 {1}"

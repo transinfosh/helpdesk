@@ -49,7 +49,7 @@ class TagDashboard(HelpdeskDashboard):
             {"type": "category"},
             _("Tickets"),
             tickets,
-            seriesConfig={tickets: {"showDataLabels": True}},
+            seriesConfig={tickets: {"label": _("Tickets"), "showDataLabels": True}},
             horizontal=True,
         )
 

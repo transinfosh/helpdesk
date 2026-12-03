@@ -9,12 +9,14 @@ import frappe
 from bs4 import BeautifulSoup
 from docx import Document as WordDocument
 from frappe.tests import IntegrationTestCase
+from frappe.tests.utils import change_settings
 from openpyxl import Workbook
 from pypdf import PdfWriter
 from werkzeug.wrappers import Request
 
 from helpdesk.api import feedback_attachment as policy
 from helpdesk.api import remote_intake
+from helpdesk.api.doc import get_list_data
 from helpdesk.test_utils import (
     create_customer,
     make_contact,
@@ -711,6 +713,121 @@ class TestRemoteIntake(IntegrationTestCase):
             frappe.set_user(self.agent)
             with self.assertRaises(frappe.PermissionError):
                 remote_intake.get_intake_metadata()
+
+    def project(self, title, customer=None, **fields):
+        return frappe.get_doc({
+            "doctype": "HD Project", "customer": customer or self.customer,
+            "title": title, **fields,
+        }).insert()
+
+    def test_managed_project_scope_and_ticket_history(self):
+        first = self.project(" Alpha ", is_default=1)
+        self.project("Unset flag", is_default="0", enabled="0")
+        self.assertTrue(first.reload().is_default)
+        second = self.project("Beta", is_default=1)
+        self.assertEqual(first.reload().title, "Alpha")
+        self.assertFalse(first.is_default)
+        foreign = self.project("Alpha", create_customer(unique_name("Other")).name)
+        for title, fields in (("ALPHA", {}), ("   ", {}), ("Invalid", {"enabled": "0", "is_default": "1"})):
+            with self.assertRaises(frappe.ValidationError):
+                self.project(title, **fields)
+        foreign.customer = self.customer
+        with self.assertRaises(frappe.ValidationError):
+            foreign.save()
+        with self.set_user(self.agent):
+            self.assertTrue(frappe.has_permission("HD Project", "read", doc=foreign.reload()))
+            with patch.dict(frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}):
+                self.assertFalse(frappe.has_permission("HD Project", "read", doc=foreign))
+                self.assertFalse(frappe.has_permission("HD Project", "write", doc=first))
+                self.assertNotIn(foreign.name, frappe.get_list("HD Project", pluck="name", limit=0))
+                options = remote_intake.get_intake_metadata()["projects"]
+                self.assertEqual([p.name for p in options], [second.name, first.name])
+                args = ("Project feedback", "Body", self.customer, {"email": self.reporter}, str(uuid4()))
+                for values in ({"project_id": foreign.name}, {"project_id": "unknown"},
+                               {"project_id": first.name, "project": "old"}):
+                    with self.assertRaises(frappe.ValidationError):
+                        remote_intake.submit_ticket(*args, **values)
+                name = remote_intake.submit_ticket(*args, project_id=first.name)["name"]
+                ticket = frappe.get_doc("HD Ticket", name)
+                self.assertEqual(ticket.project, first.name)
+                with self.set_user("Administrator"):
+                    first.enabled = 0
+                    first.save()
+                self.assertEqual(remote_intake.submit_ticket(*args, project_id=first.name)["name"], name)
+                with self.assertRaises(frappe.ValidationError):
+                    remote_intake.submit_ticket(*args[:-1], str(uuid4()), project_id=first.name)
+                ticket.subject = "Edited after disabling the project"
+                ticket.save()
+                with change_settings("HD Settings", {"skip_email_workflow": 1}):
+                    communication = ticket.reply_via_agent("Update on the disabled project")
+                self.assertEqual(frappe.db.get_value("Communication", communication, "reference_name"), str(name))
+                detail = remote_intake.get_ticket_detail(name, self.customer, self.reporter)
+                self.assertEqual((detail.project, detail.project_title), (first.name, "Alpha"))
+                ticket.customer = foreign.customer
+                with self.assertRaises(frappe.ValidationError):
+                    ticket.save()
+
+    def test_project_maintenance_roles(self):
+        agent = frappe.get_doc("User", self.agent)
+        with self.set_user(agent.name), self.assertRaises(frappe.PermissionError):
+            self.project("Unauthorized")
+        for role in ("Agent Manager", "System Manager"):
+            agent.add_roles(role)
+            with self.set_user(agent.name):
+                project = self.project(role)
+                project.title += " updated"
+                project.save()
+                project.delete()
+            agent.remove_roles(role)
+        customer_user = frappe.get_doc({
+            "doctype": "User", "email": unique_email("project-customer"),
+            "first_name": "Customer", "send_welcome_email": 0,
+        }).insert()
+        customer_user.add_roles("HD Customer")
+        project = self.project("Internal")
+        with self.set_user(customer_user.name):
+            self.assertFalse(frappe.has_permission("HD Project", "read", doc=project))
+            with self.assertRaises(frappe.PermissionError):
+                frappe.get_list("HD Project", pluck="name")
+
+    def test_project_metadata_query_count(self):
+        self.project("First")
+        counts = []
+        for length in (1, 5):
+            if length == 5:
+                for index in range(4):
+                    self.project(f"Project {index}")
+            with self.set_user(self.agent), patch.dict(
+                frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+            ), patch.object(frappe.local.db, "sql", wraps=frappe.db.sql) as sql:
+                result = remote_intake.get_intake_metadata()
+            self.assertEqual(len(result["projects"]), length)
+            counts.append(sum("tabHD Project" in str(call.args[0]) for call in sql.call_args_list))
+        self.assertEqual(counts, [1, 1])
+
+    def test_ticket_columns_show_project_titles_in_one_query(self):
+        projects = [self.project(f"Column {i}") for i in range(5)]
+        with self.set_user(self.agent), patch.dict(
+            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+        ):
+            ids = [
+                remote_intake.submit_ticket(
+                    "Column test", "", self.customer, {"email": self.reporter},
+                    str(uuid4()), project_id=project.name,
+                )["name"]
+                for project in projects
+            ]
+            counts = []
+            for size in (1, 5):
+                with patch.object(frappe.local.db, "sql", wraps=frappe.db.sql) as sql:
+                    rows = get_list_data(
+                        "HD Ticket", filters=[["project", "in", [p.name for p in projects[:size]]]],
+                        columns=[{"label": "Project", "key": "project", "type": "Link"}],
+                    )["data"]
+                self.assertEqual({str(row.name) for row in rows}, {str(i) for i in ids[:size]})
+                self.assertEqual({r.project_title for r in rows}, {p.title for p in projects[:size]})
+                counts.append(sum("tabHD Project" in str(call.args[0]) for call in sql.call_args_list))
+            self.assertEqual(counts, [1, 1])
 
     def test_metadata_includes_enabled_ticket_types_only(self):
         active = frappe.get_doc(

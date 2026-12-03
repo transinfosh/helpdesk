@@ -6867,3 +6867,39 @@ msgstr "反馈附件总大小不得超过 20 MiB。"
 #: api/remote_intake.py:219
 msgid "The reporter email matches multiple Helpdesk accounts."
 msgstr "反馈人邮箱与多个服务台账号匹配。"
+
+msgid "Project"
+msgstr "项目"
+
+msgid "Projects"
+msgstr "项目"
+
+msgid "Project Name"
+msgstr "项目名称"
+
+msgid "HD Project"
+msgstr "项目"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Enter a project name."
+msgstr "请输入项目名称。"
+
+msgid "The project customer cannot be changed."
+msgstr "无法更改项目所属客户。"
+
+msgid "A default project must be enabled."
+msgstr "默认项目必须处于启用状态。"
+
+msgid "This customer already has a project with that name."
+msgstr "该客户已有同名项目。"
+
+msgid "Select an enabled project belonging to this customer."
+msgstr "请选择属于该客户的已启用项目。"
+
+msgid "Supply either a project ID or a legacy project name."
+msgstr "项目编号和旧版项目名称只能填写一项。"
+
+msgid "The default project changed. Reload and try again."
+msgstr "默认项目已更改，请刷新后重试。"

@@ -185,7 +185,7 @@ const { notifyTicketUpdate } = useNotifyTicketUpdate(ticket.value?.name);
 const dateFormat = window.date_format;
 const { getStatus, colorMap } = useTicketStatusStore();
 
-const CORE_FIELDS = ["priority", "ticket_type", "customer", "agent_group"];
+const CORE_FIELDS = ["priority", "ticket_type", "customer", "project", "agent_group"];
 
 const coreFields = computed(() => {
   const fieldsMeta = getFields();
@@ -329,6 +329,7 @@ function getFieldInFormat(fieldTemplate, fieldMeta) {
       `Set ${fieldMeta?.label || fieldTemplate.fieldname}...`,
     readonly: Boolean(fieldMeta.read_only),
     disabled: Boolean(fieldMeta.read_only),
+    filters: fieldMeta.filters,
     url_method: fieldTemplate.url_method || "",
     fieldname: fieldTemplate.fieldname,
     required: fieldTemplate.required || fieldMeta?.required || false,

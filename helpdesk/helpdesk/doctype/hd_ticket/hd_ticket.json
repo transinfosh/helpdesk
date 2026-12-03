@@ -55,6 +55,7 @@
   "additional_info",
   "contact",
   "customer",
+  "project",
   "email_account",
   "column_break_16",
   "via_customer_portal",
@@ -549,7 +550,7 @@
    "label": "Last Customer Response",
    "permlevel": 8,
    "read_only": 1
-    },
+  },
   {
    "default": "0",
    "fieldname": "raised_outside_working_hours",
@@ -574,6 +575,15 @@
    "label": "Resolution Failed By",
    "permlevel": 7,
    "read_only": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "HD Project",
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "permlevel": 8
   }
  ],
  "grid_page_length": 50,
@@ -700,5 +710,6 @@
  "timeline_field": "contact",
  "title_field": "subject",
  "track_changes": 1,
- "track_seen": 1
+ "track_seen": 1,
+ "title": "Ticket"
 }

@@ -136,6 +136,16 @@ def get_list_data(
         or []
     )
 
+    if doctype == "HD Ticket" and "project" in rows and not show_customer_portal_fields:
+        project_ids = {row.project for row in data if row.get("project")}
+        if project_ids:
+            titles = dict(frappe.get_list(
+                "HD Project", filters={"name": ["in", list(project_ids)]},
+                fields=["name", "title"], as_list=True, limit=0,
+            ))
+            for row in data:
+                row.project_title = titles.get(row.get("project"), "")
+
     if doctype == "TP Call Log":
         data = parse_call_logs(data)
 

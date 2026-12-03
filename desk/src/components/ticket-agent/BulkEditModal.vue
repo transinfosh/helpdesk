@@ -37,7 +37,7 @@ import { globalStore } from "@/stores/globalStore";
 import { getMeta } from "@/stores/meta";
 import { __ } from "@/translation";
 import { getFieldComponent } from "@framework/ui/fields";
-import { Button, call, Combobox, Dialog, toast } from "frappe-ui";
+import { Button, call, Combobox, createResource, Dialog, toast } from "frappe-ui";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 
 const BULK_UPDATE_METHOD =
@@ -106,11 +106,21 @@ const selectedField = computed(
     null
 );
 
+// Mixed customers have no common project. Fetch only when this field is selected.
+const selectedCustomers = createResource({ url: "frappe.client.get_list" });
+const projectCustomer = computed(() => {
+  const rows = selectedCustomers.data || [];
+  return rows.length === 1 ? rows[0].customer || "" : "";
+});
+
 // Its own label would repeat the Combobox; the default placeholder is the raw doctype.
 const field = computed(
   () =>
     selectedField.value && {
       ...selectedField.value,
+      ...(fieldname.value === "project" && {
+        filters: { customer: projectCustomer.value, enabled: 1 },
+      }),
       label: __("Value"),
       placeholder: __("Select {0}", selectedField.value.label),
     }
@@ -180,6 +190,18 @@ watch(open, (isOpen) => {
 
 watch(fieldname, () => {
   value.value = null;
+  if (fieldname.value === "project") {
+    selectedCustomers.submit({
+      doctype: "HD Ticket",
+      fields: ["customer"],
+      filters: [["name", "in", Array.from(props.selections)]],
+      group_by: "customer",
+      order_by: "customer asc",
+      limit_page_length: 2,
+    });
+  } else {
+    selectedCustomers.reset();
+  }
 });
 
 onMounted(() => $socket.on("progress", onProgress));

@@ -87,6 +87,7 @@ export interface HDTicket extends DocType {
   contact?: string;
   /** Customer: Link (HD Customer) */
   customer?: string;
+  project?: string;
   /** Email Account: Link (Email Account) */
   email_account?: string;
   /** Via Customer Portal: Check */

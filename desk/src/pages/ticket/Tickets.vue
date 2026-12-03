@@ -165,6 +165,9 @@ const options = computed(() => ({
   // two fields Helpdesk never fills in, and the per-ticket feedback-link token
   groupByExclude: ["avg_response_time", "user_resolution_time", "key"],
   columnConfig: {
+    project: {
+      custom: ({ row }) => h("span", { class: "truncate" }, row.project_title || ""),
+    },
     subject: {
       custom: ({ row, item }) => {
         const seenBy = row._seen ? JSON.parse(row._seen) : [];

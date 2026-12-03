@@ -2,6 +2,9 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on("HD Ticket", {
+  setup(frm) {
+    frm.set_query("project", () => ({ filters: { customer: frm.doc.customer || "", enabled: 1 } }));
+  },
   onload(frm) {
     if (frm.is_new()) return;
     frm.call("mark_seen");

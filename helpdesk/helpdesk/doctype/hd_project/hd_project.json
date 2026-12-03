@@ -1,0 +1,79 @@
+{
+ "doctype": "DocType",
+ "name": "HD Project",
+ "title": "Project",
+ "module": "Helpdesk",
+ "engine": "InnoDB",
+ "modified": "2026-12-03 12:00:00",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,customer",
+ "track_changes": 1,
+ "field_order": [
+  "title",
+  "customer",
+  "enabled",
+  "is_default"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Project Name",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "options": "HD Customer",
+   "label": "Customer",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "set_only_once": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "label": "Default",
+   "default": "0",
+   "in_list_view": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Agent",
+   "read": 1,
+   "select": 1
+  },
+  {
+   "role": "Agent Manager",
+   "read": 1,
+   "select": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "select": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1
+  }
+ ]
+}

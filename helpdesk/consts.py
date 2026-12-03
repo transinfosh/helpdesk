@@ -45,4 +45,4 @@ CUSTOMER_ALWAYS_WRITABLE_FIELDS = (
 )
 
 # shown on the agent details tab from meta, whether or not the template lists them
-CORE_TICKET_FIELDS = ("priority", "ticket_type", "customer", "agent_group")
+CORE_TICKET_FIELDS = ("priority", "ticket_type", "customer", "project", "agent_group")

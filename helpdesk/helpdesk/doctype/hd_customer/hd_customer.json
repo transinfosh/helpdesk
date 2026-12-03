@@ -112,7 +112,13 @@
  ],
  "image_field": "image",
  "index_web_pages_for_search": 1,
- "links": [],
+ "links": [
+  {
+   "link_doctype": "HD Project",
+   "link_fieldname": "customer",
+   "group": "Projects"
+  }
+ ],
  "modified": "2026-10-09 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Helpdesk",
@@ -192,5 +198,6 @@
  "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title": "Customer"
 }

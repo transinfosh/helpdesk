@@ -172,6 +172,10 @@ standard_queries = {
 }
 
 # For List View
+mandatory_permission_query_conditions = {
+    "HD Project": "helpdesk.helpdesk.doctype.hd_project.hd_project.permission_query",
+}
+
 permission_query_conditions = {
     "HD Ticket": "helpdesk.helpdesk.doctype.hd_ticket.hd_ticket.permission_query",
     "HD Article": "helpdesk.helpdesk.doctype.hd_article.hd_article.permission_query",
@@ -180,6 +184,10 @@ permission_query_conditions = {
     "HD Customer": "helpdesk.helpdesk.doctype.hd_customer.hd_customer.permission_query",
 }
 
+
+mandatory_has_permission = {
+    "HD Project": "helpdesk.helpdesk.doctype.hd_project.hd_project.has_permission",
+}
 
 has_permission = {
     "HD Agent": "helpdesk.helpdesk.doctype.hd_agent.hd_agent.has_permission",

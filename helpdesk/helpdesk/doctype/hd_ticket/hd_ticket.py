@@ -55,7 +55,7 @@ from ..hd_service_level_agreement.utils import get_sla
 from .customer_edit_controller import CustomerEditController
 from .ticket_origin import resolve_ticket_origin
 
-customer_not_allowed_fields = ["customer"]
+customer_not_allowed_fields = {"customer", "project"}
 
 
 class HDTicket(Document, CustomerEditController):
@@ -131,6 +131,21 @@ class HDTicket(Document, CustomerEditController):
 
     def validate(self):
         self.validate_feedback()
+        self.validate_project()
+
+    def validate_project(self):
+        if not self.project:
+            return
+        changed = self.is_new() or self.has_value_changed("project")
+        if not changed and not self.has_value_changed("customer"):
+            return
+        filters = {"name": self.project, "customer": self.customer}
+        if changed:
+            filters["enabled"] = 1
+        if not self.customer or not frappe.qb.get_query(
+            "HD Project", filters=filters, for_update=True, ignore_permissions=False, limit=1,
+        ).run():
+            frappe.throw(_("Select an enabled project belonging to this customer."))
 
     def before_save(self):
         self.set_resolution_date()
@@ -1301,6 +1316,13 @@ class HDTicket(Document, CustomerEditController):
                 "width": "8rem",
             },
             {
+                "label": "Project",
+                "type": "Link",
+                "options": "HD Project",
+                "key": "project",
+                "width": "10rem",
+            },
+            {
                 "label": "Priority",
                 "type": "Link",
                 "options": "HD Ticket Priority",
@@ -1448,10 +1470,7 @@ class HDTicket(Document, CustomerEditController):
 
     @staticmethod
     def filter_standard_fields(fields):
-        for f in fields:
-            if f["name"] in customer_not_allowed_fields:
-                fields.remove(f)
-        return fields
+        return [field for field in fields if field["name"] not in customer_not_allowed_fields]
 
     def notify_customers(self):
         ping_customers(self)

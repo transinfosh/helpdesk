@@ -28,6 +28,7 @@ import { APIOptions, Field, FieldValue } from "@/types";
 import { parseApiOptions } from "@/utils";
 import { Link } from "@framework/ui";
 import {
+  call,
   Combobox,
   createResource,
   DatePicker,
@@ -36,7 +37,7 @@ import {
   Select,
   TextInput,
 } from "frappe-ui";
-import { computed, h, nextTick } from "vue";
+import { computed, h, nextTick, ref, watch } from "vue";
 
 interface P {
   field: Field;
@@ -54,6 +55,25 @@ interface E {
 
 const props = defineProps<P>();
 const emit = defineEmits<E>();
+
+const projectTitle = ref<string>();
+watch(
+  () => props.field.options === "HD Project" ? props.value : null,
+  async (name, _, onCleanup) => {
+    projectTitle.value = undefined;
+    if (!name) return;
+    let current = true;
+    onCleanup(() => {
+      current = false;
+    });
+    const title = await call<string | null>("frappe.desk.search.get_link_title", {
+      doctype: "HD Project",
+      docname: name,
+    });
+    if (current) projectTitle.value = title ?? undefined;
+  },
+  { immediate: true }
+);
 
 const apiOptions = createResource({
   url: props.field.url_method,
@@ -153,6 +173,8 @@ const component = computed(() => {
   } else if (props.field.fieldtype === "Link" && props.field.options) {
     const linkProps = {
       doctype: props.field.options,
+      filters: props.field.filters,
+      title: projectTitle.value,
       redirectable: props.field.options in REDIRECT_ROUTES,
       class: "!w-full !bg-surface-base !border-transparent !text-base",
       onRedirect: handleRedirect,

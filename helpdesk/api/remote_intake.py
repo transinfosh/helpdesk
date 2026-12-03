@@ -51,6 +51,13 @@ def get_intake_metadata(customer_name: str = "") -> dict:
     _, customer = _integration(customer_name, require_customer=False)
     return {
         "customer_name": customer,
+        "projects": frappe.get_list(
+            "HD Project",
+            filters={"customer": customer, "enabled": 1},
+            fields=["name", "title", "is_default"],
+            order_by="is_default desc, title asc, name asc",
+            limit=0,
+        ),
         "ticket_types": frappe.get_list(
             "HD Ticket Type",
             filters={"disabled": 0},
@@ -76,6 +83,7 @@ def submit_ticket(
     diagnostics: dict | None = None,
     description_format: str = "",
     attachment_tokens: list | None = None,
+    project_id: str = "",
 ) -> dict:
     owner, customer = _integration(customer_name)
     frappe.has_permission("HD Ticket", "create", throw=True)
@@ -99,6 +107,12 @@ def submit_ticket(
     ):
         return previous[0]
 
+    if project and project_id:
+        frappe.throw(_("Supply either a project ID or a legacy project name."))
+    if project_id and not frappe.get_list(
+        "HD Project", filters={"name": project_id, "customer": customer, "enabled": 1}, limit=1
+    ):
+        frappe.throw(_("Select an enabled project belonging to this customer."))
     if ticket_type and not frappe.get_list(
         "HD Ticket Type", filters={"name": ticket_type, "disabled": 0}, limit=1
     ):
@@ -117,6 +131,7 @@ def submit_ticket(
             "description": _description(
                 description, project, source_site, diagnostics or {}, inline_images
             ),
+            "project": project_id or None,
             "ticket_type": ticket_type,
             "raised_by": email,
             "contact": contact,
@@ -160,12 +175,17 @@ def get_ticket_detail(
     email = _reporter_email(owner, reporter_email, reporter_username)
     filters = {**_scope(owner, customer, email), "name": ticket_name}
     rows = frappe.get_list(
-        "HD Ticket", filters=filters, fields=(*TICKET_FIELDS, "description"), limit=1
+        "HD Ticket", filters=filters, fields=(*TICKET_FIELDS, "description", "project"), limit=1
     )
     if not rows:
         frappe.throw(_("Feedback ticket is unavailable."), frappe.PermissionError)
     ticket = rows[0]
     frappe.has_permission("HD Ticket", "read", doc=ticket.name, throw=True)
+    titles = (
+        frappe.get_list("HD Project", filters={"name": ticket.project}, pluck="title", limit=1)
+        if ticket.project else []
+    )
+    ticket.project_title = titles[0] if titles else ""
     ticket.description = _plain_text(ticket.description)
     ticket.communications = _customer_communications(ticket.name, email)
     return ticket

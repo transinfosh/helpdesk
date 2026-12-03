@@ -26,7 +26,7 @@ export const confirmLoginToFrappeCloud = () => {
 
   $dialog({
     title: __("Login to Frappe Cloud?"),
-    message: "Are you sure you want to login to your Frappe Cloud dashboard?",
+    message: __("Are you sure you want to login to your Frappe Cloud dashboard?"),
     actions: [
       {
         label: __("Confirm"),

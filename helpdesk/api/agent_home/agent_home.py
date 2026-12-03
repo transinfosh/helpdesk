@@ -456,17 +456,17 @@ def _get_upcoming_sla_tickets(limit=10):
             due_time = ticket.get("resolution_by")
             time_until = format_time_difference(due_time, context="until")
             reason_text = (
-                f"Resolution due in {time_until}"
+                _("Resolution due in {0}").format(time_until)
                 if time_until != "overdue"
-                else "Resolution overdue"
+                else _("Resolution overdue")
             )
         else:
             due_time = ticket.get("response_by")
             time_until = format_time_difference(due_time, context="until")
             reason_text = (
-                f"Response due in {time_until}"
+                _("Response due in {0}").format(time_until)
                 if time_until != "overdue"
-                else "Response overdue"
+                else _("Response overdue")
             )
 
         # Calculate seconds until due for frontend urgency coloring
@@ -532,7 +532,7 @@ def _get_new_tickets(limit=10):
     for ticket in tickets:
         ticket["reason"] = {
             "type": "new_tickets",
-            "text": "Recently assigned",
+            "text": _("Recently assigned"),
         }
 
     total_count = get_ticket_count(filters=filters)
@@ -570,7 +570,7 @@ def _get_pending_response_tickets(limit=10):
         time_ago = format_time_difference(t.get("last_customer_response"))
         t["reason"] = {
             "type": "pending",
-            "text": f"Pending for {time_ago}",
+            "text": _("Pending for {0}").format(time_ago),
         }
 
     return tickets, total_count

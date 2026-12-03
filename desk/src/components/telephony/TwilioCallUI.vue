@@ -172,6 +172,7 @@
 </template>
 
 <script setup lang="ts">
+import { __ } from "@/translation";
 import { useTelephonyStore } from "@/stores/telephony";
 import { Call, Device } from "@twilio/voice-sdk";
 import { useDraggable, useWindowSize } from "@vueuse/core";
@@ -290,7 +291,7 @@ function toggleMute() {
 }
 
 function handleIncomingCall(call) {
-  log.value = `Incoming call from ${call.parameters.From}`;
+  log.value = __("Incoming call from {0}", call.parameters.From);
   phoneNumber.value = call.parameters.From;
 
   showCallPopup.value = true;
@@ -353,7 +354,7 @@ async function makeOutgoingCall(number) {
   phoneNumber.value = number;
 
   if (device) {
-    log.value = `Attempting to call ${number} ...`;
+    log.value = __("Attempting to call {0} ...", number);
     onCallStarted && onCallStarted();
 
     try {
@@ -420,7 +421,7 @@ async function makeOutgoingCall(number) {
   } else {
     onCallFailed && onCallFailed();
     log.value = "Unable to make call.";
-    toast.error("Unable to make call.");
+    toast.error(__("Unable to make call."));
   }
 }
 

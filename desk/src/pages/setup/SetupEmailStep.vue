@@ -51,16 +51,7 @@
           v-if="receiveOnly"
           theme="amber"
           :title="__('Connected for receiving only')"
-          :description="
-            defaultOutgoing
-              ? __(
-                  'Microsoft doesn\'t let personal Outlook.com mailboxes send email from other apps. Replies go out from {0}.',
-                  [defaultOutgoing]
-                )
-              : __(
-                  'Microsoft doesn\'t let personal Outlook.com mailboxes send email from other apps. Replies go out from your default outgoing account.'
-                )
-          "
+          :description="receiveOnlyDescription"
         />
 
         <div
@@ -179,6 +170,16 @@ const picker = ref<InstanceType<typeof SetupProviderPicker> | null>(null);
 const receiveOnly = ref(false);
 const defaultOutgoing = computed(
   () => controller.accounts.find((a) => a.default_outgoing)?.email_id
+);
+const receiveOnlyDescription = computed(() =>
+  defaultOutgoing.value
+    ? __(
+        "Microsoft doesn't let personal Outlook.com mailboxes send email from other apps. Replies go out from {0}.",
+        [defaultOutgoing.value]
+      )
+    : __(
+        "Microsoft doesn't let personal Outlook.com mailboxes send email from other apps. Replies go out from your default outgoing account."
+      )
 );
 const pickerScreen = ref("picker");
 

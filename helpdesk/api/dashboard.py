@@ -341,7 +341,7 @@ class HelpdeskDashboard:
             _("Ticket Trend"),
             subtitle,
             "date",
-            {"type": "time", "title": "Date", "timeGrain": "day"},
+            {"type": "time", "title": _("Date"), "timeGrain": "day"},
             _("Tickets"),
             [closed_status, open_status],
             y2=sla_fulfilled_status,
@@ -349,7 +349,7 @@ class HelpdeskDashboard:
                 sla_fulfilled_status: {"type": "line", "showDataPoints": True}
             },
             stacked=True,
-            y2Axis={"title": "% SLA", "min": 0, "max": 100},
+            y2Axis={"title": _("% SLA"), "min": 0, "max": 100},
         )
 
     def get_feedback_trend_data(self):
@@ -419,7 +419,7 @@ class HelpdeskDashboard:
             _("Feedback Trend"),
             subtitle,
             "date",
-            {"type": "time", "title": "Date", "timeGrain": "day"},
+            {"type": "time", "title": _("Date"), "timeGrain": "day"},
             _("Rated Tickets"),
             rated_tickets,
             y2=rating,
@@ -493,8 +493,8 @@ def get_team_chart_data(
             _("Tickets by Team"),
             _("Total tickets by team"),
             "team",
-            {"type": "category", "title": "Team"},
-            "Tickets",
+            {"type": "category", "title": _("Team")},
+            _("Tickets"),
             "count",
         )
 
@@ -523,8 +523,8 @@ def get_ticket_type_chart_data(
             _("Tickets by Type"),
             _("Total tickets by type"),
             "type",
-            {"type": "category", "title": "Type"},
-            "Tickets",
+            {"type": "category", "title": _("Type")},
+            _("Tickets"),
             "count",
         )
 
@@ -553,8 +553,8 @@ def get_ticket_priority_chart_data(
             _("Tickets by Priority"),
             _("Total tickets by priority"),
             "priority",
-            {"type": "category", "title": "Priority"},
-            "Tickets",
+            {"type": "category", "title": _("Priority")},
+            _("Tickets"),
             "count",
         )
 

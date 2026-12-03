@@ -4,7 +4,7 @@ import json
 import frappe
 import phonenumbers
 from bs4 import BeautifulSoup
-from frappe import _
+from frappe import N_, _
 from frappe.model.document import Document
 from frappe.query_builder import Order
 from frappe.query_builder.functions import Function
@@ -247,25 +247,25 @@ def get_agents_team(user: str | None = None):
 
 contact_default_columns = [
     {
-        "label": "Name",
+        "label": N_("Name"),
         "type": "Data",
         "key": "full_name",
         "width": "17rem",
     },
     {
-        "label": "Email",
+        "label": N_("Email"),
         "type": "Data",
         "key": "email_id",
         "width": "17rem",
     },
     {
-        "label": "Mobile",
+        "label": N_("Mobile"),
         "type": "Data",
         "key": "mobile_no",
         "width": "12rem",
     },
     {
-        "label": "Created On",
+        "label": N_("Created On"),
         "type": "Datetime",
         "key": "creation",
         "width": "8rem",
@@ -276,63 +276,63 @@ contact_default_rows = ["name", "email_id", "mobile_no", "image", "creation"]
 
 call_log_default_columns = [
     {
-        "label": "Name",
+        "label": N_("Name"),
         "type": "Data",
         "key": "name",
         "width": "9rem",
     },
     {
-        "label": "Caller",
+        "label": N_("Caller"),
         "type": "Link",
         "key": "caller",
         "options": "User",
         "width": "12rem",
     },
     {
-        "label": "Receiver",
+        "label": N_("Receiver"),
         "type": "Link",
         "key": "receiver",
         "options": "User",
         "width": "12rem",
     },
     {
-        "label": "Type",
+        "label": N_("Type"),
         "type": "Select",
         "key": "type",
         "width": "9rem",
     },
     {
-        "label": "Medium",
+        "label": N_("Medium"),
         "type": "Select",
         "key": "telephony_medium",
         "width": "9rem",
     },
     {
-        "label": "Status",
+        "label": N_("Status"),
         "type": "Select",
         "key": "status",
         "width": "9rem",
     },
     {
-        "label": "Duration",
+        "label": N_("Duration"),
         "type": "Duration",
         "key": "duration",
         "width": "6rem",
     },
     {
-        "label": "From (number)",
+        "label": N_("From (number)"),
         "type": "Data",
         "key": "from",
         "width": "9rem",
     },
     {
-        "label": "To (number)",
+        "label": N_("To (number)"),
         "type": "Data",
         "key": "to",
         "width": "9rem",
     },
     {
-        "label": "Created On",
+        "label": N_("Created On"),
         "type": "Datetime",
         "key": "creation",
         "width": "8rem",
@@ -519,22 +519,20 @@ def format_time_difference(dt, context="ago"):
 
     if context == "until":
         diff = dt - now
-        past_label = "overdue"
     else:
         diff = now - dt
-        past_label = "0m"
 
     total_seconds = diff.total_seconds()
 
     if total_seconds < 0:
-        return past_label
+        return "overdue" if context == "until" else _("{0}m").format(0)
 
     if total_seconds < 3600:
-        return f"{int(total_seconds // 60)}m"
+        return _("{0}m").format(int(total_seconds // 60))
     elif total_seconds < 86400:
-        return f"{int(total_seconds // 3600)}h"
+        return _("{0}h").format(int(total_seconds // 3600))
     else:
-        return f"{int(total_seconds // 86400)}d"
+        return _("{0}d").format(int(total_seconds // 86400))
 
 
 def get_country_from_timezone(time_zone: str):

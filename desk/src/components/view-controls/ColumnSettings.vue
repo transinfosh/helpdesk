@@ -205,23 +205,23 @@ const rows = computed({
 });
 
 const fields = computed(() => {
-  let allFields = list.data?.fields;
-  if (!allFields) return [];
-  if (columns.value === "") return allFields;
-  return allFields.filter((field) => {
-    return !columns.value.find((column) => column.key === field.value);
-  });
+  return (list.data?.fields || [])
+    .filter((field) =>
+      columns.value === "" ||
+      !columns.value.some((column) => column.key === field.value)
+    )
+    .map((field) => ({ ...field, label: __(field.label) }));
 });
 
 function addColumn(c) {
-  // Combobox normalisation overwrites the option's `type` with "option", so
-  // read the real fieldtype back from the source list.
-  const type = list.data?.fields?.find((f) => f.value === c.value)?.type;
+  // Save the field's source type and label independently of the displayed option.
+  const field = list.data?.fields?.find((f) => f.value === c.value);
+  const type = field?.type;
   let align = ["Float", "Int", "Percent", "Currency"].includes(type)
     ? "right"
     : "left";
   let _column = {
-    label: c.label,
+    label: field?.label ?? c.label,
     type,
     key: c.value,
     width: "10rem",

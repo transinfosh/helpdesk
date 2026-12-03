@@ -4,11 +4,7 @@
       <Banner
         v-if="failure"
         :theme="failure.cancelled ? 'gray' : 'red'"
-        :title="
-          failure.mailbox
-            ? __('Couldn\'t connect {0}', [failure.mailbox])
-            : __('Couldn\'t connect your mailbox')
-        "
+        :title="failureTitle"
         :description="failure.message"
         dismissible
         @dismiss="failure = null"
@@ -71,12 +67,7 @@
         v-if="wrongMailbox"
         theme="red"
         :title="__('You signed in with another Google account')"
-        :description="
-          __(
-            'That isn\'t the address you entered. Sign in with {0}, or set up manually.',
-            [gmail]
-          )
-        "
+        :description="wrongMailboxDescription"
       />
 
       <FormControl
@@ -84,9 +75,7 @@
         type="email"
         :label="__('Email address')"
         placeholder="support@example.com"
-        :description="
-          __('The Gmail or Google Workspace email ID you\'re connecting.')
-        "
+        :description="gmailDescription"
         :error="gmailInvalid ? __('Enter a valid email address') : undefined"
         @blur="checked = normalizeEmail(gmail)"
         @update:model-value="wrongMailbox = false"
@@ -380,6 +369,11 @@ const connecting = ref<string | null>(null);
 const creating = ref(false);
 const error = ref("");
 const failure = ref<Failure | null>(null);
+const failureTitle = computed(() =>
+  failure.value?.mailbox
+    ? __("Couldn't connect {0}", [failure.value.mailbox])
+    : __("Couldn't connect your mailbox")
+);
 
 const canSignIn = (p: EmailService) => !!props.oneClick[p.service];
 const SIGN_IN_WITH: Record<string, string> = {
@@ -401,6 +395,15 @@ const clientId = computed(() => props.oneClick.GMail?.client_id ?? "");
 const gmail = ref("");
 const checked = ref("");
 const wrongMailbox = ref(false);
+const wrongMailboxDescription = computed(() =>
+  __(
+    "That isn't the address you entered. Sign in with {0}, or set up manually.",
+    [gmail.value]
+  )
+);
+const gmailDescription = computed(() =>
+  __("The Gmail or Google Workspace email ID you're connecting.")
+);
 function kindOf(value: string) {
   const address = normalizeEmail(value);
   if (!validateEmailWithZod(address)) return null;

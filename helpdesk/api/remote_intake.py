@@ -17,6 +17,7 @@ from frappe.utils import cint, md_to_html, validate_email_address
 from helpdesk.api.feedback_attachment import (
     FILE_BYTES,
     FILE_LIMIT,
+    IMAGE_FORMAT,
     TOTAL_FILE_BYTES,
     validate_attachment,
 )
@@ -73,6 +74,8 @@ def submit_ticket(
     source_site: str = "",
     origin: dict | None = None,
     diagnostics: dict | None = None,
+    description_format: str = "",
+    attachment_tokens: list | None = None,
 ) -> dict:
     owner, customer = _integration(customer_name)
     frappe.has_permission("HD Ticket", "create", throw=True)
@@ -101,13 +104,18 @@ def submit_ticket(
     ):
         frappe.throw(_("Select an active ticket type."))
     files = _get_uploads([] if attachments is None else attachments, owner)
+    inline_images = None
+    if description_format or attachment_tokens is not None:
+        if description_format != "html":
+            frappe.throw(_("Invalid feedback attachments."))
+        inline_images = _inline_images(attachments or [], attachment_tokens, files)
     contact = _resolve_contact(email, _text(reporter.get("full_name"), 90))
     ticket = frappe.get_doc(
         {
             "doctype": "HD Ticket",
             "subject": subject,
             "description": _description(
-                description, project, source_site, diagnostics or {}
+                description, project, source_site, diagnostics or {}, inline_images
             ),
             "ticket_type": ticket_type,
             "raised_by": email,
@@ -296,25 +304,72 @@ def _get_uploads(names: list[str], owner: str) -> list:
     return uploads
 
 
+def _inline_images(
+    names: list[str], tokens: list | None, files: list
+) -> dict[str, str]:
+    if not isinstance(tokens, list) or len(tokens) != len(names):
+        frappe.throw(_("Invalid feedback attachments."))
+    by_name = {file.name: file for file in files}
+    images = {}
+    for name, token in zip(names, tokens, strict=True):
+        file = by_name[name]
+        is_image = Path(file.file_name).suffix.lower().lstrip(".") in IMAGE_FORMAT
+        if not is_image and token is None:
+            continue
+        if (
+            not is_image
+            or not isinstance(token, str)
+            or not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", token)
+            or f"attachment:{token}" in images
+        ):
+            frappe.throw(_("Invalid feedback attachments."))
+        images[f"attachment:{token}"] = file.file_url
+    return images
+
+
 def _description(
-    description: str, project: str, source_site: str, diagnostics: dict
+    description: str,
+    project: str,
+    source_site: str,
+    diagnostics: dict,
+    inline_images: dict | None = None,
 ) -> str:
     if len(description) > 12000:
         frappe.throw(_("Feedback description must be 12,000 characters or shorter."))
     parts = []
-    if description.strip():
-        parts.append(
-            nh3.clean(
-                md_to_html(description),
-                tags=MARKDOWN_TAGS,
-                attributes={"a": {"href"}},
-                clean_content_tags={"script", "style"},
-                url_schemes={"http", "https", "mailto"},
-                url_relative="deny",
-                set_tag_attribute_values={"a": {"target": "_blank"}},
-                link_rel="noopener noreferrer",
-            )
+    if description.strip() or inline_images:
+        rich = inline_images is not None
+        cleaned = nh3.clean(
+            description if rich else md_to_html(description),
+            tags=MARKDOWN_TAGS | {"img", "s"} if rich else MARKDOWN_TAGS,
+            attributes={"a": {"href"}, "img": {"src", "alt"}}
+            if rich
+            else {"a": {"href"}},
+            clean_content_tags={"script", "style"},
+            url_schemes={"http", "https", "mailto", "attachment"}
+            if rich
+            else {"http", "https", "mailto"},
+            url_relative="deny",
+            set_tag_attribute_values={"a": {"target": "_blank"}},
+            link_rel="noopener noreferrer",
         )
+        if rich:
+            fragment = BeautifulSoup(cleaned, "html.parser")
+            used = set()
+            for image in fragment.find_all("img"):
+                src = image.get("src")
+                if src in inline_images:
+                    image["src"] = inline_images[src]
+                    used.add(src)
+                else:
+                    image.decompose()
+            if used != inline_images.keys():
+                frappe.throw(_("Invalid feedback attachments."))
+            for link in fragment.select("a[href]"):
+                if link["href"].lower().startswith("attachment:"):
+                    del link["href"]
+            cleaned = str(fragment)
+        parts.append(cleaned)
     for label, value in ((_("Project"), project), (_("Source site"), source_site)):
         if value := _text(value, 140):
             parts.append(f"<p><strong>{escape(label)}</strong> {escape(value)}</p>")

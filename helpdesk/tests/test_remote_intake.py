@@ -298,6 +298,93 @@ class TestRemoteIntake(IntegrationTestCase):
                     str(first["name"]), self.customer, "someone@example.net"
                 )
 
+    def test_rich_description_resolves_only_this_submissions_verified_images(self):
+        token = str(uuid4())
+        with (
+            patch.dict(
+                frappe.conf,
+                helpdesk_remote_intake_customers={self.agent: self.customer},
+            ),
+            self.set_user(self.agent),
+        ):
+            file_name = make_feedback_screenshot()
+            url = frappe.db.get_value("File", file_name, "file_url")
+            document = (
+                frappe.get_doc(
+                    {
+                        "doctype": "File",
+                        "file_name": unique_name("feedback-note") + ".txt",
+                        "is_private": 1,
+                        "content": b"Note",
+                    }
+                )
+                .insert()
+                .name
+            )
+            # The lock order is sorted; use the opposite order on the wire.
+            files = sorted([file_name, document], reverse=True)
+            tokens = [token if name == file_name else None for name in files]
+            description = (
+                f'<p><s>Before</s><img src="attachment:{token}" alt="A &amp; B"></p>'
+                f'<img src="{url}"><img src="https://example.org/extra.png">'
+                '<img src="data:image/png;base64,unused"><script>discard_me</script>'
+            )
+            ticket = remote_intake.submit_ticket(
+                "Inline screenshot",
+                description,
+                self.customer,
+                {"email": self.reporter},
+                str(uuid4()),
+                attachments=files,
+                description_format="html",
+                attachment_tokens=tokens,
+            )
+            name = ticket["name"]
+            html = frappe.db.get_value("HD Ticket", name, "description")
+            opening = frappe.db.get_value(
+                "Communication",
+                {"reference_doctype": "HD Ticket", "reference_name": name},
+                "content",
+            )
+            self.assertEqual(
+                remote_intake.get_ticket_detail(
+                    str(name), self.customer, self.reporter
+                )["description"],
+                "Before",
+            )
+        for content in (html, opening):
+            with self.subTest(content=content):
+                soup = BeautifulSoup(content, "html.parser")
+                self.assertEqual([img.get("src") for img in soup.select("img")], [url])
+                self.assertEqual(soup.img["alt"], "A & B")
+                self.assertEqual(soup.s.get_text(), "Before")
+                self.assertNotIn("discard_me", content)
+        self.assertEqual(
+            frappe.db.get_value("File", file_name, "attached_to_name"), str(name)
+        )
+
+    def test_rich_description_rejects_unused_image_manifest(self):
+        with (
+            patch.dict(
+                frappe.conf,
+                helpdesk_remote_intake_customers={self.agent: self.customer},
+            ),
+            self.set_user(self.agent),
+        ):
+            file_name = make_feedback_screenshot()
+            with self.assertRaises(frappe.ValidationError):
+                remote_intake.submit_ticket(
+                    "Unreferenced",
+                    "",
+                    self.customer,
+                    {"email": self.reporter},
+                    str(uuid4()),
+                    attachments=[file_name],
+                    description_format="html",
+                    attachment_tokens=[str(uuid4())],
+                )
+            self.assertFalse(frappe.db.get_value("File", file_name, "attached_to_name"))
+
     def test_ticket_stores_restricted_markdown_and_returns_plain_text(self):
         description = (
             "# Export issue\n\n**Expected** and *actual*\n\n- First\n- Second\n\n"

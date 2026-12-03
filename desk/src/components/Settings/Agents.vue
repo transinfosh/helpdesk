@@ -6,7 +6,7 @@
     <template #header-actions>
       <Button
         @click="() => setActiveSettingsTab('Invite Agents')"
-        label="New"
+        :label="__('New')"
         variant="solid"
         class="rtl:flex-row-reverse"
       >
@@ -87,11 +87,11 @@
           v-if="!agents.loading && !agents.data?.length"
           variant="badge"
           :icon="AgentIcon"
-          title="No agent found"
+          :title="__('No agent found')"
           :description="
             activeFilter.length
-              ? 'Try a different search or filter.'
-              : 'Add one to get started.'
+              ? __('Try a different search or filter.')
+              : __('Add one to get started.')
           "
         />
         <!-- Agent List -->
@@ -182,7 +182,7 @@ import { useAuthStore } from "@/stores/auth";
 import { useUserStore } from "@/stores/user";
 import { __ } from "@/translation";
 import { Avatar, Button, call, Dropdown, toast } from "frappe-ui";
-import { h, onUnmounted } from "vue";
+import { computed, h, onUnmounted } from "vue";
 import AgentIcon from "../icons/AgentIcon.vue";
 import { activeFilter, useAgents } from "./agents";
 import { setActiveSettingsTab } from "./settingsModal";
@@ -229,7 +229,7 @@ function getOptions(agent) {
   let filters = agentStore.filters;
   return [
     {
-      label: "Disable Agent",
+      label: __("Disable Agent"),
       icon: "lucide-x-circle",
       theme: "red",
       onClick: async () => {
@@ -239,7 +239,7 @@ function getOptions(agent) {
       condition: () => agent.is_active,
     },
     {
-      label: "Enable Agent",
+      label: __("Enable Agent"),
       icon: "lucide-check-circle",
       onClick: async () => {
         await agentStore.updateAgent(agent.name, 1);
@@ -250,29 +250,29 @@ function getOptions(agent) {
   ];
 }
 
-const dropdownOptions = [
+const dropdownOptions = computed(() => [
   {
-    label: "All",
+    label: __("All"),
     onClick: () => {
       agentStore.filters["is_active"] = ["in", [0, 1]];
       activeFilter.value = "All";
     },
   },
   {
-    label: "Active",
+    label: __("Active"),
     onClick: () => {
       agentStore.filters["is_active"] = ["=", 1];
       activeFilter.value = "Active";
     },
   },
   {
-    label: "Inactive",
+    label: __("Inactive"),
     onClick: () => {
       agentStore.filters["is_active"] = ["=", 0];
       activeFilter.value = "Inactive";
     },
   },
-];
+]);
 
 onUnmounted(() => {
   agents.filters = {};

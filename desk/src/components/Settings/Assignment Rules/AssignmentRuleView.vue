@@ -165,14 +165,11 @@
               "
             >
               <span class="text-p-sm">
-                Conditions for this rule were created from
-                <a :href="deskUrl" target="_blank" class="underline">desk</a>
-                which are not compatible with this UI, you will need to recreate
-                the conditions here if you want to manage and add new conditions
-                from this UI.
+                {{ __("This interface cannot use the conditions created in Desk for this rule. Recreate them here to manage or add conditions.") }}
+                <a :href="deskUrl" target="_blank" class="underline">{{ __("Open Desk") }}</a>
               </span>
               <Button
-                label="I understand, add conditions"
+                :label="__('I understand, add conditions')"
                 variant="subtle"
                 theme="gray"
                 @click="useNewUIForAssignCondition = true"
@@ -246,14 +243,11 @@
               "
             >
               <span class="text-p-sm">
-                Conditions for this rule were created from
-                <a :href="deskUrl" target="_blank" class="underline">desk</a>
-                which are not compatible with this UI, you will need to recreate
-                the conditions here if you want to manage and add new conditions
-                from this UI.
+                {{ __("This interface cannot use the conditions created in Desk for this rule. Recreate them here to manage or add conditions.") }}
+                <a :href="deskUrl" target="_blank" class="underline">{{ __("Open Desk") }}</a>
               </span>
               <Button
-                label="I understand, add conditions"
+                :label="__('I understand, add conditions')"
                 variant="subtle"
                 theme="gray"
                 @click="useNewUIForUnassignCondition = true"
@@ -327,7 +321,7 @@ import {
   Switch,
   toast,
 } from "frappe-ui";
-import { onMounted, onUnmounted, provide, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, provide, ref, watch } from "vue";
 import {
   assignmentRuleData,
   assignmentRulesActiveScreen,
@@ -500,7 +494,7 @@ const saveAssignmentRule = () => {
 const showOverwriteConfirm = () => {
   showConfirmDialog.value = {
     show: true,
-    title: "Confirm overwrite",
+    title: __("Confirm overwrite"),
     message:
       "Your old condition will be overwritten. Are you sure you want to save?",
     onConfirm: () => {
@@ -556,13 +550,13 @@ const createAssignmentRuleResource = createResource({
   },
 });
 
-const priorityOptions = [
-  { label: "Low", value: "0" },
-  { label: "Low-Medium", value: "1" },
-  { label: "Medium", value: "2" },
-  { label: "Medium-High", value: "3" },
-  { label: "High", value: "4" },
-];
+const priorityOptions = computed(() => [
+  { label: __("Low"), value: "0" },
+  { label: __("Low-Medium"), value: "1" },
+  { label: __("Medium"), value: "2" },
+  { label: __("Medium-High"), value: "3" },
+  { label: __("High"), value: "4" },
+]);
 
 const updateAssignmentRule = async () => {
   isLoading.value = true;

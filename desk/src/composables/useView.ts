@@ -40,7 +40,7 @@ export const views = createListResource({
 });
 
 export const currentView = ref({
-  label: "List",
+  label: "",
   icon: LucideAlignJustify,
 });
 
@@ -400,7 +400,7 @@ export function useView(dt: string = null) {
 
     createView(view, (d) => {
       currentView.value = {
-        label: d.label || __("List"),
+        label: d.label || "",
         icon: getIcon(d.icon),
       };
       router.push({

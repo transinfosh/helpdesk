@@ -110,6 +110,7 @@
 </template>
 
 <script setup lang="ts">
+import { __ } from "@/translation";
 import LucideCheck from "~icons/lucide/check";
 import LucideChevronDown from "~icons/lucide/chevron-down";
 import {
@@ -132,16 +133,16 @@ import AssigneeSearch from "./AssigneeSearch.vue";
 
 const { getUser } = useUserStore();
 
-const ticketRoutingOptions = [
+const ticketRoutingOptions = computed(() => [
   {
-    label: "Auto-rotate",
+    label: __("Auto-rotate"),
     value: "Round Robin",
   },
   {
-    label: "Assign by workload",
+    label: __("Assign by workload"),
     value: "Load Balancing",
   },
-];
+]);
 
 const removeAssignedUser = (user) => {
   assignmentRuleData.value.users = assignmentRuleData.value.users.filter(

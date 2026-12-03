@@ -66,11 +66,12 @@
 </template>
 
 <script setup lang="ts">
+import { __ } from "@/translation";
 import DurationPicker from "@/components/frappe-ui/DurationPicker.vue";
 import { slaData } from "@/stores/sla";
 import { ConfirmDelete } from "@/utils";
 import { Button, Checkbox, Dropdown, Popover } from "frappe-ui";
-import { inject, ref } from "vue";
+import { computed, inject, ref } from "vue";
 import EditResponseResolutionModal from "./Modals/EditResponseResolutionModal.vue";
 import { formatTimeHMS } from "./utils";
 
@@ -100,9 +101,9 @@ const priorityData = ref({
 
 const priorityOptions = inject<Array<any>>("priorityOptions");
 
-const dropdownOptions = [
+const dropdownOptions = computed(() => [
   {
-    label: "Edit",
+    label: __("Edit"),
     onClick: () => editItem(),
     icon: "lucide-edit",
   },
@@ -110,7 +111,7 @@ const dropdownOptions = [
     onConfirmDelete: () => deleteItem(),
     isConfirmingDelete,
   }),
-];
+]);
 
 const gridTemplateColumns = inject<string>("gridTemplateColumns");
 

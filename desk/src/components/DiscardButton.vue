@@ -3,6 +3,7 @@
 </template>
 
 <script setup lang="ts">
+import { __ } from "@/translation";
 import { globalStore } from "@/stores/globalStore";
 const { $dialog } = globalStore();
 const emit = defineEmits<{
@@ -34,7 +35,7 @@ function handleDiscard() {
     },
     actions: [
       {
-        label: "Delete",
+        label: __("Delete"),
         theme: "red",
         iconLeft: "lucide-trash-2",
         variant: "solid",

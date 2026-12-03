@@ -132,11 +132,10 @@
                 v-if="!useNewUI"
               >
                 <span class="text-p-sm">
-                  Conditions for this SLA were created from
-                  <a :href="deskUrl" target="_blank" class="underline">desk</a>
-                  which are not compatible with this UI, you will need to
-                  recreate the conditions here if you want to manage and add new
-                  conditions from this UI.
+                  {{
+                    __("This interface cannot use the conditions created in Desk for this SLA. Recreate them here to manage or add conditions.")
+                  }}
+                  <a :href="deskUrl" target="_blank" class="underline">{{ __("Open Desk") }}</a>
                 </span>
                 <Button
                   :label="__('I understand, add conditions')"

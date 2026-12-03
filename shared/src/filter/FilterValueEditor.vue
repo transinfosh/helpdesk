@@ -258,7 +258,7 @@ const options = computed<Array<{ label: string; value: string }>>(() => {
     ].filter((option) => matches(option.label));
   }
   if (isDate.value)
-    return timespanOptions.filter((option) => matches(option.label));
+    return timespanOptions.value.filter((option) => matches(option.label));
   if (isLink.value) return withSelectedOptions(linkSearch.results.data || []);
   const values =
     props.field.fieldtype === "Check"

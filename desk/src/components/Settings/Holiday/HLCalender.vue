@@ -115,7 +115,7 @@
                         class="w-full flex !justify-start"
                         icon-left="lucide-edit"
                         variant="ghost"
-                        label="Edit"
+                        :label="__('Edit')"
                         @click="
                           () => {
                             closePopover();
@@ -129,7 +129,7 @@
                         icon-left="lucide-trash-2"
                         variant="ghost"
                         :label="
-                          isConfirmingDelete ? 'Confirm Delete' : 'Delete'
+                          isConfirmingDelete ? __('Confirm Delete') : __('Delete')
                         "
                         :theme="isConfirmingDelete ? 'red' : 'gray'"
                         @click="

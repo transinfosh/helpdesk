@@ -5,7 +5,7 @@
         ref="searchInput"
         v-model="query"
         type="text"
-        :placeholder="placeholder"
+        :placeholder="placeholder ?? __('Search fields...')"
         autocomplete="off"
         @keydown="onKeydown"
         variant="outline"
@@ -72,7 +72,6 @@ interface E {
 }
 
 const props = withDefaults(defineProps<P>(), {
-  placeholder: "Search fields...",
   showShortcutHint: false,
 });
 const emit = defineEmits<E>();

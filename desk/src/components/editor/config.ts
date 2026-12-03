@@ -1,3 +1,4 @@
+import { __ } from "@/translation";
 import {
   CleanStyles,
   ComponentUtils,
@@ -65,7 +66,9 @@ export function buildEditorExtensions(
 
 /** Clear-formatting toolbar button (ports the v0 `ClearFormattingUtility`). */
 export const ClearFormatting: CommandMenuItem = {
-  label: "Clear formatting",
+  get label() {
+    return __("Clear formatting");
+  },
   icon: "lucide-brush-cleaning",
   action: (editor) =>
     editor.chain().focus().unsetAllMarks().clearNodes().cleanStyles().run(),
@@ -73,7 +76,9 @@ export const ClearFormatting: CommandMenuItem = {
 
 /** Code block button; frappe-ui ships the node but no toolbar item for it. */
 export const InsertCodeBlock: CommandMenuItem = {
-  label: "Code block",
+  get label() {
+    return __("Code block");
+  },
   icon: "lucide-square-code",
   isActive: (editor) => editor.isActive("codeBlock"),
   action: (editor) => editor.chain().focus().toggleCodeBlock().run(),

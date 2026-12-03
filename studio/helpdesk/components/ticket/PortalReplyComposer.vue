@@ -123,14 +123,16 @@ watch(
   { immediate: true, flush: "post" }
 );
 
-// CommentComposer has no `accept` prop; set it on the file input.
+// CommentComposer does not expose the attachment control props.
 watchEffect(() => {
+  const label = __("Attach file");
   const input = root.value?.querySelector<HTMLInputElement>(
-    '[aria-label="Attach file"] + input[type="file"]'
+    '.portal-reply-composer button + input[type="file"]'
   );
+  input?.previousElementSibling?.setAttribute("aria-label", label);
   if (props.accept) input?.setAttribute("accept", props.accept);
   else input?.removeAttribute("accept");
-});
+}, { flush: "post" });
 // 0 = natural height.
 const height = useStorage("kb:composer-height", 0);
 const { height: viewportHeight } = useWindowSize();

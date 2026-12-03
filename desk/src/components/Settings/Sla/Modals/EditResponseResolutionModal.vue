@@ -1,19 +1,19 @@
 <template>
-  <Dialog v-model:open="dialog" title="Edit response and resolution">
+  <Dialog v-model:open="dialog" :title="__('Edit response and resolution')">
     <template #default>
       <div class="flex flex-col gap-4">
         <FormControl
           :type="'select'"
           size="sm"
           variant="subtle"
-          placeholder="Select Priority"
-          label="Priority"
+          :placeholder="__('Select Priority')"
+          :label="__('Priority')"
           v-model="priorityData.priority"
           :options="priorityOptions"
           required
         />
         <div>
-          <FormLabel label="Response time" required />
+          <FormLabel :label="__('Response time')" required />
           <Popover bare>
             <template #trigger>
               <div
@@ -22,7 +22,7 @@
                 <div v-if="priorityData.response_time">
                   {{ formatTimeHMS(priorityData.response_time) }}
                 </div>
-                <div v-else class="text-ink-gray-4">Select time</div>
+                <div v-else class="text-ink-gray-4">{{ __("Select time") }}</div>
               </div>
             </template>
             <template #default>
@@ -36,7 +36,7 @@
           </Popover>
         </div>
         <div>
-          <FormLabel label="Resolution time" required />
+          <FormLabel :label="__('Resolution time')" required />
           <Popover bare>
             <template #trigger>
               <div
@@ -45,7 +45,7 @@
                 <div v-if="priorityData.resolution_time">
                   {{ formatTimeHMS(priorityData.resolution_time) }}
                 </div>
-                <div v-else class="text-ink-gray-4">Select time</div>
+                <div v-else class="text-ink-gray-4">{{ __("Select time") }}</div>
               </div>
             </template>
             <template #default>
@@ -60,7 +60,7 @@
         </div>
         <Checkbox
           v-model="priorityData.default_priority"
-          label="Set default priority"
+          :label="__('Set default priority')"
         />
       </div>
     </template>
@@ -70,7 +70,7 @@
           <Button
             variant="subtle"
             :theme="isConfirmingDelete ? 'red' : 'gray'"
-            :label="isConfirmingDelete ? 'Confirm Delete' : 'Delete'"
+            :label="isConfirmingDelete ? __('Confirm Delete') : __('Delete')"
             @click="deleteItem"
             icon-left="lucide-trash-2"
           />
@@ -80,9 +80,9 @@
             variant="subtle"
             theme="gray"
             @click="dialog = false"
-            label="Cancel"
+            :label="__('Cancel')"
           />
-          <Button variant="solid" @click="onSave" label="Save" />
+          <Button variant="solid" @click="onSave" :label="__('Save')" />
         </div>
       </div>
     </template>

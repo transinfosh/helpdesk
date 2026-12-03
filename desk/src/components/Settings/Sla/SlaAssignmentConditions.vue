@@ -30,6 +30,8 @@
 </template>
 
 <script setup lang="ts">
+import { __ } from "@/translation";
+import { computed } from "vue";
 import LucidePlus from "~icons/lucide/plus";
 import { Button, Dropdown, ErrorMessage } from "frappe-ui";
 import { slaDataErrors, validateSlaData } from "@/stores/sla";
@@ -54,21 +56,21 @@ const getConjunction = () => {
   return conjunction;
 };
 
-const dropdownOptions = [
+const dropdownOptions = computed(() => [
   {
-    label: "Add condition",
+    label: __("Add condition"),
     onClick: () => {
       addCondition();
     },
   },
   {
-    label: "Add condition group",
+    label: __("Add condition group"),
     onClick: () => {
       const conjunction = getConjunction();
       props.conditions.push(conjunction, [[]]);
     },
   },
-];
+]);
 
 const addCondition = () => {
   const isValid = validateConditions(props.conditions);

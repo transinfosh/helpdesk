@@ -10,7 +10,7 @@
     </div>
     <div class="flex flex-col items-center gap-1">
       <div class="text-base-medium text-ink-gray-6">
-        {{ __(title) }}
+        {{ title ? __(title) : __("No Data Found") }}
       </div>
       <div
         v-if="descriptionText"
@@ -60,7 +60,7 @@
             'text-md font-medium text-ink-gray-8': text === 'lg',
           }"
         >
-          {{ __(title) }}
+          {{ title ? __(title) : __("No Data Found") }}
         </span>
         <span
           v-if="descriptionText"
@@ -92,10 +92,11 @@
 </template>
 
 <script setup lang="ts">
+import { __ } from "@/translation";
 import { Button, type ButtonProps } from "frappe-ui";
 import { VNode, computed } from "vue";
 interface Props {
-  title: string;
+  title?: string;
   icon?: VNode | string;
   description?: string;
   actions?: (ButtonProps & { onClick?: () => void })[];
@@ -105,7 +106,6 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  title: "No Data Found",
   icon: "",
   variant: "default",
   text: "lg",
@@ -114,9 +114,7 @@ const props = withDefaults(defineProps<Props>(), {
 const descriptionText = computed(() =>
   props.description !== undefined && props.description !== ""
     ? props.description
-    : `Create new ${props.title
-        .split(" ")[1]
-        .toLocaleLowerCase()} using the Create button.`
+    : __("Use the Create button to add an item.")
 );
 </script>
 

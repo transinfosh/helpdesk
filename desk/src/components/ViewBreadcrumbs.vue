@@ -13,7 +13,7 @@
       <template #default="{ open }">
         <Button variant="ghost" class="max-w-[200px] sm:max-w-none">
           <span class="text-lg-medium text-nowrap truncate">{{
-            currentView.label
+            currentView.label || __("List")
           }}</span>
           <template #prefix>
             <component
@@ -46,7 +46,7 @@
             v-if="item.is_standard"
             class="ms-1 flex-shrink-0"
             size="sm"
-            label="Standard"
+            :label="__('Standard')"
           />
         </div>
       </template>

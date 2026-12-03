@@ -7,7 +7,7 @@
         <Button
           ref="sendEmailRef"
           variant="ghost"
-          label="Reply"
+          :label="__('Reply')"
           :class="[
             showEmailBox ? '!bg-surface-gray-4 hover:!bg-surface-gray-3' : '',
           ]"
@@ -19,7 +19,7 @@
         </Button>
         <Button
           variant="ghost"
-          label="Comment"
+          :label="__('Comment')"
           :class="[
             showCommentBox ? '!bg-surface-gray-4 hover:!bg-surface-gray-3' : '',
           ]"
@@ -46,7 +46,7 @@
             :label="
               isMobileView ? 'Send' : isMac ? 'Send (⌘ + ⏎)' : 'Send (Ctrl + ⏎)'
             "
-            placeholder="Hi John, we are looking into this issue."
+            :placeholder="__('Hi John, we are looking into this issue.')"
             :ticketId="ticketId"
             :to-emails="toEmails"
             :cc-emails="ccEmails"
@@ -92,7 +92,7 @@
             :ticketId="ticketId"
             :editable="showCommentBox"
             :doctype="doctype"
-            placeholder="@John could you please look into this?"
+            :placeholder="__('@John could you please look into this?')"
             @sending="
               () => {
                 showCommentBox = false;

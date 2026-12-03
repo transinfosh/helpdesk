@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  frappe\n"
 "Report-Msgid-Bugs-To: hello@frappe.io\n"
-"POT-Creation-Date: 2026-12-03 21:59+0806\n"
+"POT-Creation-Date: 2026-12-03 22:45+0806\n"
 "PO-Revision-Date: 2026-06-29 21:58+0000\n"
 "Last-Translator: hello@frappe.io\n"
 "Language: zh_CN\n"
@@ -33,7 +33,7 @@ msgstr "SLA达成率"
 msgid "% of tickets created that were resolved within SLA"
 msgstr "在SLA时限内解决的工单创建百分比"
 
-#: desk/src/components/view-controls/Filter.vue:416
+#: desk/src/components/view-controls/Filter.vue:417
 msgid "%John%"
 msgstr "%张三%"
 
@@ -80,7 +80,7 @@ msgstr "- {0}作为重开状态<br>"
 msgid "0 is no feedback, 1 is Like, 2 is Dislike"
 msgstr "0表示无反馈，1表示满意，2表示不满意"
 
-#: desk/src/components/view-controls/Filter.vue:411
+#: desk/src/components/view-controls/Filter.vue:412
 msgid "01/01/2022 to 01/31/2022"
 msgstr "01/01/2022 至 01/31/2022"
 
@@ -108,7 +108,7 @@ msgstr "有 1 篇已归档文章关联了工单。删除后将从该工单中移
 msgid "1 article"
 msgstr "1 篇文章"
 
-#: desk/src/utils.ts:569
+#: desk/src/utils.ts:571
 msgid ""
 "1 article is linked to a ticket. Archive it to keep the link, or delete "
 "it and remove it from the ticket."
@@ -246,6 +246,10 @@ msgstr "<span class=\"h3\" style=\"\"><a href=\"/helpdesk\">访问服务台</a><
 msgid "<span class=\"h4\">Helpdesk Configuration<br></span>"
 msgstr "<span class=\"h4\">服务台配置<br></span>"
 
+#: desk/src/components/CommunicationArea.vue:95
+msgid "@John could you please look into this?"
+msgstr "@张三，能请你看一下这个问题吗？"
+
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:32
 msgid "A category cannot be its own parent"
 msgstr "分类不能作为自身的上级分类"
@@ -289,6 +293,21 @@ msgstr "一个工单最多只能置顶 {0} 条评论"
 msgid "A workday with this name already exists"
 msgstr "已存在同名的工作日"
 
+#: desk/src/components/Settings/Telephony/ExotelSettings.vue:82
+#: desk/src/components/Settings/Telephony/ExotelSettings.vue:85
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:56
+msgid "API Key"
+msgstr "API 密钥"
+
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:62
+msgid "API Secret"
+msgstr "API 机密"
+
+#: desk/src/components/Settings/Telephony/ExotelSettings.vue:91
+#: desk/src/components/Settings/Telephony/ExotelSettings.vue:94
+msgid "API Token"
+msgstr "API 令牌"
+
 #: desk/src/pages/setup/SetupProviderPicker.vue:395
 msgid "API key"
 msgstr "API 密钥"
@@ -330,6 +349,13 @@ msgstr "科目"
 msgid "Account Info & Security"
 msgstr "账户信息与安全"
 
+#: desk/src/components/Settings/Telephony/ExotelSettings.vue:63
+#: desk/src/components/Settings/Telephony/ExotelSettings.vue:66
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:38
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:41
+msgid "Account SID"
+msgstr "账户 SID"
+
 #: desk/src/pages/setup/SetupPreview.vue:652
 msgid "Account and login"
 msgstr "账户与登录"
@@ -361,6 +387,7 @@ msgid "Actions"
 msgstr "操作"
 
 #. Option for the 'Category' (Select) field in DocType 'HD Agent Status'
+#: desk/src/components/Settings/Agents.vue:262
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentSchedule.vue⁩:42
 #: helpdesk/helpdesk/doctype/hd_agent_status/hd_agent_status.json:40
 msgid "Active"
@@ -381,6 +408,7 @@ msgstr ""
 "离开：客服暂时无法联系。<br>\n"
 "不可用：客服已离线或不可用。"
 
+#: desk/src/components/ticket-agent/TicketActivityPanel.vue:83
 #: desk/src/pages/setup/SetupPreviewDesk.vue:651
 #: desk/src/pages/ticket/MobileTicketAgent.vue:525
 msgid "Activity"
@@ -415,6 +443,10 @@ msgstr "添加邮箱"
 msgid "Add Filter"
 msgstr "添加筛选条件"
 
+#: shared/src/filter/Filter.vue:91
+msgid "Add Filter (A)"
+msgstr "添加筛选条件 (A)"
+
 #: shared/src/filter/Filter.vue:120
 msgid "Add Filter..."
 msgstr "添加筛选器..."
@@ -423,9 +455,16 @@ msgstr "添加筛选器..."
 msgid "Add Frappe as an app"
 msgstr "将 Frappe 添加为应用"
 
-#: desk/src/components/Settings/Holiday/HolidayView.vue:165
+#: desk/src/components/Settings/Holiday/HolidayView.vue:164
+#: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:5
+#: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:55
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:130
 msgid "Add Holiday"
 msgstr "添加节假日"
+
+#: desk/src/components/Settings/Teams/TeamEdit.vue:40
+msgid "Add Member"
+msgstr "添加成员"
 
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:205
 msgid "Add New Article"
@@ -434,6 +473,11 @@ msgstr "新建文章"
 #: desk/src/components/contact/EditContactDialog.vue:97
 msgid "Add Phone"
 msgstr "添加电话"
+
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:54
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:63
+msgid "Add Recurring Holiday"
+msgstr "添加周期性假期"
 
 #: desk/src/components/view-controls/SortBy.vue:143
 msgid "Add Sort"
@@ -461,6 +505,10 @@ msgstr "添加自定义条件"
 msgid "Add a short description"
 msgstr "添加简短描述"
 
+#: desk/src/components/ticket/TicketSplitModal.vue:14
+msgid "Add a subject for the new ticket"
+msgstr "为新工单填写主题"
+
 #: desk/src/components/Settings/SavedReplies/components/ActionsEditor.vue:87
 msgid "Add action"
 msgstr "添加操作"
@@ -485,10 +533,15 @@ msgstr "添加评论"
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRulesSection.vue⁩:29
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRulesSection.vue⁩:67
 #: desk/src/components/Settings/Sla/SlaAssignmentConditions.vue:25
+#: desk/src/components/Settings/Sla/SlaAssignmentConditions.vue:61
+#: desk/src/components/conditions-filter/CFConditions.vue:25
+#: desk/src/components/conditions-filter/CFConditions.vue:81
 msgid "Add condition"
 msgstr "添加条件"
 
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRulesSection.vue⁩:73
+#: desk/src/components/Settings/Sla/SlaAssignmentConditions.vue:67
+#: desk/src/components/conditions-filter/CFConditions.vue:90
 msgid "Add condition group"
 msgstr "添加条件组"
 
@@ -496,7 +549,7 @@ msgstr "添加条件组"
 msgid "Add filter"
 msgstr "添加筛选器"
 
-#: desk/src/components/Settings/Holiday/HolidayView.vue:136
+#: desk/src/components/Settings/Holiday/HolidayView.vue:135
 msgid "Add holidays here to make sure they’re excluded from SLA calculations."
 msgstr "在此添加节假日，以确保在 SLA 计算中将其排除。"
 
@@ -518,23 +571,31 @@ msgstr "向此团队添加成员以开始使用。"
 msgid "Add more"
 msgstr "添加更多"
 
+#: desk/src/components/Settings/Agents.vue:94
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRulesListView.vue⁩:23
+#: desk/src/components/Settings/FieldDependency/FieldDependencyList.vue:54
 #: desk/src/components/Settings/Holiday/HolidayList.vue:23
 #: desk/src/components/Settings/SavedReplies/SavedRepliesList.vue:75
 #: desk/src/components/Settings/Sla/SlaPolicyList.vue:23
+#: desk/src/components/Settings/Teams/TeamsList.vue:114
 msgid "Add one to get started."
 msgstr "添加一个开始."
 
-#: desk/src/components/Settings/Holiday/HolidayView.vue:117
+#: desk/src/components/Settings/Holiday/HolidayView.vue:116
 msgid "Add recurring holidays such as weekends."
 msgstr "添加周期性节假日（如周末）。"
+
+#: desk/src/components/Settings/Sla/SlaPriorityList.vue:52
+#: desk/src/components/Settings/Sla/SlaWorkDaysList.vue:41
+msgid "Add row"
+msgstr "添加行"
 
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:88
 #: desk/src/components/modals/ShortcutsModal.vue:91
 msgid "Add tags"
 msgstr "添加标签"
 
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:210
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:209
 msgid ""
 "Add time targets around support milestones like first reply and "
 "resolution times."
@@ -650,6 +711,10 @@ msgstr "客服状态"
 msgid "Agent name"
 msgstr "客服姓名"
 
+#: desk/src/components/Settings/Teams/components/AgentSelector.vue:58
+msgid "Agent not found"
+msgstr "未找到客服人员"
+
 #: studio/helpdesk/stores/settings/index.ts:106
 msgid "Agent portal"
 msgstr "客服门户"
@@ -685,6 +750,7 @@ msgid ""
 msgstr "客服将无法再查看和创建全局范围的常用回复。"
 
 #: desk/src/components/SavedRepliesSelectorModal.vue:185
+#: desk/src/components/Settings/Agents.vue:255
 #: desk/src/components/Settings/SavedReplies/SavedRepliesList.vue:306
 #: desk/src/components/contact/FeedbackList.vue:118
 #: desk/src/components/notifications/NotificationFilters.vue:24
@@ -789,9 +855,14 @@ msgstr "已发送过的邀请不会重复发送。"
 msgid "Amber"
 msgstr "琥珀色"
 
+#: desk/src/components/ticket-agent/TicketActivityPanel.vue:107
 #: desk/src/pages/setup/SetupPreviewDesk.vue:654
 msgid "Analytics"
 msgstr "数据分析"
+
+#: desk/src/components/Settings/FieldDependency/FieldDependencyCriteria.vue:97
+msgid "Any"
+msgstr "任意"
 
 #: shared/src/settings/PortalPermissionsForm.vue:121
 msgid ""
@@ -929,6 +1000,10 @@ msgid ""
 "action(s)."
 msgstr "应用“{0}”将丢弃您当前的回复及其 {1} 项操作。"
 
+#: desk/src/composables/useApps.ts:58
+msgid "Apps"
+msgstr "应用"
+
 #: desk/src/pages/knowledge-base/Article.vue:699
 #: desk/src/pages/knowledge-base/Article.vue:741
 #: desk/src/pages/knowledge-base/Article.vue:901
@@ -1009,16 +1084,16 @@ msgstr "确定要放弃更改吗？"
 msgid "Are you sure you want to discard this article?"
 msgstr "确定要放弃这篇文章吗？"
 
-#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:452
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:446
 #: desk/src/components/Settings/EmailNotifications/Notification.vue:89
 #: desk/src/components/Settings/FieldDependency/FieldDependency.vue:72
-#: desk/src/components/Settings/Holiday/HolidayView.vue:194
+#: desk/src/components/Settings/Holiday/HolidayView.vue:193
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:264
 #: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:301
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:383
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:382
 #: desk/src/components/Settings/Teams/NewTeam.vue:109
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:208
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:185
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:186
 msgid "Are you sure you want to go back? Unsaved changes will be lost."
 msgstr "是否确认返回？未保存的修改将会丢失。"
 
@@ -1162,6 +1237,10 @@ msgstr "将工单分派给客服"
 msgid "Assign agent"
 msgstr "分派客服"
 
+#: ⁨desk/src/components/Settings/Assignment Rules/AssigneeRules.vue⁩:142
+msgid "Assign by workload"
+msgstr "按工作量分派"
+
 #: desk/src/components/modals/ShortcutsModal.vue:89
 msgid "Assign ticket"
 msgstr "分派工单"
@@ -1202,6 +1281,7 @@ msgid "Assigned {0} ticket(s)"
 msgstr "已分派 {0} 个工单"
 
 #: desk/src/components/ticket-agent/AssignTo.vue:11
+#: desk/src/components/ticket-agent/TicketDetailsTab.vue:36
 #: desk/src/pages/setup/SetupPreviewDesk.vue:520
 msgid "Assignee"
 msgstr "负责人"
@@ -1257,7 +1337,7 @@ msgid ""
 "based on predefined conditions."
 msgstr "分配规则根据预设条件自动将工单路由至正确的团队成员。"
 
-#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:274
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:268
 msgid "Assignment Schedule"
 msgstr "分配计划"
 
@@ -1265,7 +1345,7 @@ msgstr "分配计划"
 msgid "Assignment rule"
 msgstr "分配规则"
 
-#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:547
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:541
 msgid "Assignment rule created successfully."
 msgstr "分派规则创建成功。"
 
@@ -1277,7 +1357,7 @@ msgstr "分派规则删除成功。"
 msgid "Assignment rule duplicated successfully."
 msgstr "分派规则复制成功。"
 
-#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:634
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:628
 msgid "Assignment rule updated successfully."
 msgstr "分派规则更新成功。"
 
@@ -1321,6 +1401,7 @@ msgid "At least one team is required"
 msgstr "至少需要选择一个团队"
 
 #: desk/src/components/EmailEditor.vue:164
+#: studio/helpdesk/components/ticket/PortalReplyComposer.vue:128
 msgid "Attach file"
 msgstr "添加附件"
 
@@ -1340,6 +1421,11 @@ msgstr "附件必须是随工单上传的文件"
 #: desk/src/pages/setup/SetupPreviewDesk.vue:745
 msgid "Attachments over 10 MB fail to upload"
 msgstr "超过 10 MB 的附件无法上传"
+
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:47
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:50
+msgid "Auth Token"
+msgstr "身份验证令牌"
 
 #. Label of the author (Link) field in DocType 'HD Article'
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:67
@@ -1376,6 +1462,10 @@ msgstr "从门户视图自动生成——除非您明确操作目的，否则请
 #, python-brace-format
 msgid "Auto-reply received from {0}."
 msgstr "收到来自 {0} 的自动回复。"
+
+#: ⁨desk/src/components/Settings/Assignment Rules/AssigneeRules.vue⁩:138
+msgid "Auto-rotate"
+msgstr "轮流分派"
 
 #. Label of the auto_set_customer_from_contact (Check) field in DocType 'HD
 #. Settings'
@@ -1573,6 +1663,12 @@ msgstr "基础支持轮换"
 msgid "Based On"
 msgstr "基于"
 
+#: desk/src/components/SkeletonLoader.vue:187
+msgid ""
+"Based on the selected filters no tickets found. Try adjusting the date "
+"range or filters applied."
+msgstr "当前筛选条件下没有找到工单。请尝试调整日期范围或筛选条件。"
+
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.js:34
 msgid "Based on your HR Policy, select your leave allocation period's end date"
 msgstr "根据人力资源政策选择假期分配周期结束日期"
@@ -1589,6 +1685,12 @@ msgstr "密送"
 #: desk/src/components/EmailEditor.vue:88
 msgid "Bcc:"
 msgstr "密送："
+
+#: desk/src/components/conditions-filter/CFCondition.vue:411
+#: desk/src/components/view-controls/Filter.vue:325
+#: shared/src/filter/filter.ts:270
+msgid "Between"
+msgstr "介于"
 
 #: desk/src/components/Settings/settingsModal.ts:194
 #: desk/src/pages/setup/SetupPreview.vue:657
@@ -1613,6 +1715,10 @@ msgstr "黑"
 #: shared/src/settings/BannerPicker.vue:144
 msgid "Blue"
 msgstr "蓝色"
+
+#: desk/src/components/BrandLogo.vue:5
+msgid "Brand Logo"
+msgstr "品牌标志"
 
 #: desk/src/components/Settings/General/components/Branding.vue:10
 msgid "Brand name"
@@ -1723,7 +1829,7 @@ msgstr "作者：{0} 及其他 {1} 人"
 msgid "CSV"
 msgstr "CSV"
 
-#: desk/src/components/Settings/Holiday/HolidayView.vue:146
+#: desk/src/components/Settings/Holiday/HolidayView.vue:145
 msgid "Calendar"
 msgstr "日历"
 
@@ -1732,8 +1838,10 @@ msgid "Call Details"
 msgstr "通话详情"
 
 #: desk/src/components/command-palette/commands.ts:86
-#: desk/src/components/layouts/AppSidebar.vue:196
+#: desk/src/components/layouts/AppSidebar.vue:206
 #: desk/src/components/layouts/layoutSettings.ts:55
+#: desk/src/pages/call-logs/CallLogs.vue:5
+#: desk/src/pages/call-logs/CallLogs.vue:141
 msgid "Call Logs"
 msgstr "通话记录"
 
@@ -1753,6 +1861,11 @@ msgstr "通话时长（秒）"
 msgid "Caller"
 msgstr "主叫方"
 
+#: desk/src/components/telephony/CallUI.vue:21
+msgid "Calling Medium"
+msgstr "通话服务商"
+
+#: desk/src/components/ticket-agent/TicketActivityPanel.vue:101
 #: desk/src/pages/ticket/MobileTicketAgent.vue:543
 msgid "Calls"
 msgstr "通话记录"
@@ -1803,9 +1916,12 @@ msgstr "无法重置我的密码"
 
 #: desk/src/components/EmailEditor.vue:444
 #: desk/src/components/ListViewBuilder.vue:954
+#: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:49
+#: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:83
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:141
 #: desk/src/components/ticket-agent/BulkAssignModal.vue:8
 #: desk/src/components/ticket-agent/BulkEditModal.vue:23
+#: desk/src/components/view-controls/ColumnSettings.vue:126
 #: desk/src/pages/home/Home.vue:44 desk/src/pages/setup/Setup.vue:85
 #: shared/src/utils.ts:454
 msgid "Cancel"
@@ -2063,7 +2179,7 @@ msgstr "选择图标"
 msgid "Choose an image file"
 msgstr "选择图片文件"
 
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:162
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:161
 msgid "Choose how long this SLA policy will be active."
 msgstr "选择此 SLA 策略的有效时长。"
 
@@ -2071,11 +2187,11 @@ msgstr "选择此 SLA 策略的有效时长。"
 msgid "Choose how tickets are distributed among selected assignees."
 msgstr "选择工单在选定负责人间的分配方式。"
 
-#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:278
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:272
 msgid "Choose the days of the week when this rule should be active."
 msgstr "选择本周内规则生效的具体日期。"
 
-#: desk/src/components/Settings/Holiday/HolidayView.vue:66
+#: desk/src/components/Settings/Holiday/HolidayView.vue:65
 msgid "Choose the duration of this holiday list."
 msgstr "选择此节假日列表的适用时段。"
 
@@ -2087,7 +2203,7 @@ msgstr "选择受本分配规则影响的工单范围。"
 msgid "Choose which tickets are affected by this policy."
 msgstr "选择受此策略影响的工单。"
 
-#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:202
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:199
 msgid "Choose which tickets are affected by this un-assignment rule."
 msgstr "选择受本取消分配规则影响的工单范围。"
 
@@ -2129,6 +2245,8 @@ msgstr "清除表格"
 msgid "Clear all"
 msgstr "全部清除"
 
+#: desk/src/components/view-controls/Filter.vue:19
+#: desk/src/components/view-controls/Filter.vue:153
 #: shared/src/filter/FilterTrigger.vue:34
 #: shared/src/filter/FilterTrigger.vue:40
 msgid "Clear all Filter"
@@ -2146,6 +2264,10 @@ msgstr "清除所有筛选条件"
 #: desk/src/components/command-palette/ticketListCommands.ts:69
 msgid "Clear filters"
 msgstr "清除筛选条件"
+
+#: desk/src/components/editor/config.ts:70 desk/src/utils.ts:146
+msgid "Clear formatting"
+msgstr "清除格式"
 
 #: desk/src/components/AvailabilityPanel.vue:87
 #: desk/src/components/AvailabilityPanel.vue:88
@@ -2227,6 +2349,11 @@ msgstr "由 {0} 关闭"
 msgid "Closed or rated tickets cannot be updated by non-agents"
 msgstr "非客服人员无法更新已关闭或已评分工单"
 
+#: desk/src/components/editor/config.ts:80
+msgid "Code block"
+msgstr "代码块"
+
+#: desk/src/components/layouts/AppSidebar.vue:99
 #: desk/src/pages/setup/SetupPreviewDesk.vue:108
 msgid "Collapse"
 msgstr "收起"
@@ -2265,11 +2392,13 @@ msgid "Command Palette"
 msgstr "命令面板"
 
 #. Label of the reference_comment (Link) field in DocType 'HD Notification'
+#: desk/src/components/CommunicationArea.vue:22
 #: desk/src/components/SavedReplyActions/SavedReplyActionComment.vue:7
 #: desk/src/components/SavedReplyActions/SavedReplyActionComment.vue:20
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:101
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:102
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:119
+#: desk/src/components/ticket/TicketFeedback.vue:19
 #: desk/src/pages/setup/SetupPreviewDesk.vue:403
 #: helpdesk/helpdesk/doctype/hd_notification/hd_notification.json:55
 msgid "Comment"
@@ -2297,6 +2426,7 @@ msgid "Commented By"
 msgstr "评论人"
 
 #. Label of the comments_section (Section Break) field in DocType 'HD Settings'
+#: desk/src/components/ticket-agent/TicketActivityPanel.vue:93
 #: desk/src/pages/SearchAgent.vue:353
 #: desk/src/pages/setup/SetupPreviewDesk.vue:653
 #: desk/src/pages/ticket/MobileTicketAgent.vue:535
@@ -2357,12 +2487,15 @@ msgstr "在此配置您的 Twilio 电话集成设置"
 msgid "Configure your telephony settings."
 msgstr "配置您的电话集成设置。"
 
+#: desk/src/components/ConfirmDialog.vue:15
+#: desk/src/components/Settings/Teams/RenameTeamModal.vue:22
 #: desk/src/components/banners/CustomerPortalPermissionBanner.vue:7
 #: desk/src/components/customer/ContactCard.vue:225
 #: desk/src/components/customer/ContactCard.vue:263
 #: desk/src/components/customer/ContactCard.vue:292
 #: desk/src/components/customer/RevokeInviteButton.vue:11
-#: desk/src/composables/useView.ts:303 desk/src/composables/useView.ts:330
+#: desk/src/composables/fc.ts:32 desk/src/composables/useView.ts:303
+#: desk/src/composables/useView.ts:330
 #: desk/src/pages/knowledge-base/NewArticle.vue:159
 #: desk/src/pages/setup/SetupPasswordStep.vue:110
 #: desk/src/pages/ticket/MobileTicketAgent.vue:231
@@ -2377,6 +2510,8 @@ msgstr "确认"
 msgid "Confirm Changes"
 msgstr "确认更改"
 
+#: desk/src/components/Settings/Holiday/HLCalender.vue:132
+#: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:73
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:131
 #: shared/src/utils.ts:44
 msgid "Confirm Delete"
@@ -2390,7 +2525,8 @@ msgstr "确认密码"
 msgid "Confirm new password"
 msgstr "确认新密码"
 
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:421
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:497
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:420
 msgid "Confirm overwrite"
 msgstr "确认覆盖"
 
@@ -2471,6 +2607,7 @@ msgstr "联系人 {0} 没有邮箱地址"
 #: desk/src/components/customer/CustomerContactTab.vue:4
 #: desk/src/components/layouts/layoutSettings.ts:50
 #: desk/src/pages/contact/Contact.vue:326 desk/src/pages/contact/Contacts.vue:6
+#: desk/src/pages/contact/Contacts.vue:80
 #: desk/src/pages/customer/Customer.vue:74
 #: desk/src/pages/customer/Customer.vue:168
 #: desk/src/pages/setup/SetupPreviewDesk.vue:632
@@ -2636,6 +2773,10 @@ msgstr "无法邀请 {0}，对方可能已是成员或有待处理的邀请。"
 #, python-brace-format
 msgid "Could not invite {0}: user is disabled."
 msgstr "无法邀请 {0}：用户已被禁用。"
+
+#: desk/src/components/Settings/CloudSettings/CloudPanel.vue:11
+msgid "Could not load Cloud Settings"
+msgstr "无法加载云端设置"
 
 #: studio/helpdesk/components/knowledge_base/PortalInfiniteScroll.vue:12
 msgid "Could not load more articles"
@@ -3015,6 +3156,7 @@ msgstr "客户已更新"
 #: desk/src/components/layouts/layoutSettings.ts:40
 #: desk/src/pages/customer/Customer.vue:214
 #: desk/src/pages/customer/Customers.vue:6
+#: desk/src/pages/customer/Customers.vue:86
 #: desk/src/pages/setup/SetupPreviewDesk.vue:631
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:95
 #: shared/src/settings/categoryAccess.ts:9
@@ -3086,6 +3228,10 @@ msgstr "自定义邮件通知偏好设置，及时了解重要更新和活动。
 msgid "Cyan"
 msgstr "蓝绿色"
 
+#: desk/src/pages/dashboard/Dashboard.vue:320
+msgid "Daily tag volume will appear here once tickets are tagged."
+msgstr "为工单添加标签后，此处将显示每日标签使用量。"
+
 #: helpdesk/api/dashboard_tags.py:75
 #, python-brace-format
 msgid "Daily volume of the top {0} tags"
@@ -3098,6 +3244,7 @@ msgstr "排名前 {0} 个标签的每日工单量"
 msgid "Danger"
 msgstr "危险"
 
+#: desk/src/components/Settings/Preferences/components/ThemeSwitcher.vue:148
 #: studio/helpdesk/stores/settings/index.ts:40
 msgid "Dark"
 msgstr "深色"
@@ -3112,16 +3259,31 @@ msgstr "深色模式"
 msgid "Dashboard"
 msgstr "数据面板"
 
+#: desk/src/components/SkeletonLoader.vue:186
+msgid ""
+"Dashboard charts will appear here once you start receiving or creating "
+"tickets."
+msgstr "收到或创建工单后，此处将显示仪表板图表。"
+
 #: desk/src/pages/home/Home.vue:263 desk/src/pages/home/Home.vue:285
 msgid "Dashboard saved"
 msgstr "仪表盘已保存"
 
 #. Label of the holiday_date (Date) field in DocType 'HD Holiday'
+#: desk/src/components/Settings/Holiday/HolidaysTableView.vue:101
+#: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:11
+#: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:22
 #: helpdesk/api/dashboard_tags.py:77
 #: helpdesk/helpdesk/doctype/hd_holiday/hd_holiday.json:20
 #: helpdesk/helpdesk/report/support_hour_distribution/support_hour_distribution.py:77
 msgid "Date"
 msgstr "日期"
+
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:74
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:183
+#: desk/src/components/Settings/Sla/SlaWorkDaysList.vue:94
+msgid "Day"
+msgstr "星期"
 
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.py:73
 msgid "Day count for auto closing tickets cannot be negative or zero"
@@ -3132,6 +3294,7 @@ msgid "Days"
 msgstr "天"
 
 #. Label of the is_default (Check) field in DocType 'HD Project'
+#: desk/src/components/Settings/Sla/SlaPolicyListItem.vue:11
 #: desk/src/components/customer/CustomerProjectsTab.vue:43
 #: desk/src/pages/project/ProjectDialog.vue:37
 #: helpdesk/helpdesk/doctype/hd_project/hd_project.json:49
@@ -3187,6 +3350,7 @@ msgid "Default medium"
 msgstr "默认媒介"
 
 #. Label of the default_priority (Link) field in DocType 'HD Settings'
+#: desk/src/components/Settings/Sla/SlaPriorityList.vue:147
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:317
 msgid "Default priority"
 msgstr "默认优先级"
@@ -3196,6 +3360,7 @@ msgid "Default template can not be deleted"
 msgstr "无法删除默认模板"
 
 #. Label of the default_ticket_status (Link) field in DocType 'HD Settings'
+#: desk/src/components/Settings/Sla/SlaStatusList.vue:5
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:534
 msgid "Default ticket status"
 msgstr "默认工单状态"
@@ -3210,12 +3375,19 @@ msgstr "默认工单类型"
 msgid "Define who receives the tickets and how they’re distributed among agents."
 msgstr "定义工单接收人及其在客服人员间的分配方式。"
 
+#: desk/src/components/ticket-agent/TicketSLA.vue:122
+msgid "Delay (total)"
+msgstr "累计超时"
+
 #: desk/src/components/DeleteWithTicketsDialog.vue:20
 #: desk/src/components/DeleteWithTicketsDialog.vue:65
+#: desk/src/components/DiscardButton.vue:38
 #: desk/src/components/ListViewBuilder.vue:388
 #: desk/src/components/ListViewBuilder.vue:392
 #: desk/src/components/ListViewBuilder.vue:398
+#: desk/src/components/Settings/Holiday/HLCalender.vue:132
 #: desk/src/components/Settings/SavedReplies/components/ActionsEditor.vue:57
+#: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:73
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:131
 #: desk/src/components/ticket-agent/TicketHeader.vue:202
 #: desk/src/components/ticket-agent/TicketHeader.vue:271
@@ -3337,8 +3509,11 @@ msgstr "请描述您的问题…"
 #. Label of a field in the tickets Web Form
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:103
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:104
+#: desk/src/components/Settings/Holiday/HolidayView.vue:52
 #: desk/src/components/Settings/Holiday/HolidayView.vue:53
-#: desk/src/components/Settings/Holiday/HolidayView.vue:54
+#: desk/src/components/Settings/Holiday/HolidaysTableView.vue:31
+#: desk/src/components/Settings/Holiday/HolidaysTableView.vue:105
+#: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:35
 #: desk/src/components/Settings/Sla/SlaPolicyView.vue:83
 #: desk/src/components/Settings/Sla/SlaPolicyView.vue:84
 #: desk/src/components/knowledge-base/CategoryModal.vue:122
@@ -3366,6 +3541,10 @@ msgstr "描述模板"
 msgid "Description Weight"
 msgstr "描述权重"
 
+#: desk/src/composables/useApps.ts:17
+msgid "Desk"
+msgstr "工作台"
+
 #. Label of the details_section (Section Break) field in DocType 'HD
 #. Notification'
 #. Label of the sb_details (Section Break) field in DocType 'HD Ticket'
@@ -3384,6 +3563,10 @@ msgstr "诊断信息"
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:451
 msgid "Direct"
 msgstr "直接访问"
+
+#: desk/src/components/Settings/Agents.vue:232
+msgid "Disable Agent"
+msgstr "禁用客服人员"
 
 #: desk/src/components/Settings/General/components/TicketSettings.vue:67
 msgid "Disable global saved replies"
@@ -3414,6 +3597,8 @@ msgid ""
 "updates, and alerts."
 msgstr "禁用此工单的所有邮件通知——包括创建、更新和提醒。"
 
+#: desk/src/components/CommentTextEditor.vue:65
+#: desk/src/components/EmailEditor.vue:194
 #: desk/src/components/TextEditor.vue:43
 #: desk/src/components/ticket-agent/BulkReplyModal.vue:23
 #: desk/src/pages/knowledge-base/NewArticle.vue:27
@@ -3508,6 +3693,10 @@ msgstr "将新徽标拖放或粘贴到此处"
 #: desk/src/pages/setup/SetupWorkspaceStep.vue:76
 msgid "Drop or paste your logo here"
 msgstr "将徽标拖放或粘贴到此处"
+
+#: desk/src/components/ticket-agent/TicketSLA.vue:96
+msgid "Due by"
+msgstr "截止时间"
 
 #: desk/src/pages/setup/SetupPreviewDesk.vue:497
 msgid "Due in 1h 58m"
@@ -3620,6 +3809,11 @@ msgstr "此前，每位联系人都可以查看所属公司的全部工单。现
 msgid "Easily invite new agents, managers, or admins."
 msgstr "轻松邀请新的客服、经理或管理员。"
 
+#: desk/src/components/Settings/Holiday/HLCalender.vue:118
+#: desk/src/components/Settings/Holiday/HolidaysTableView.vue:76
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:225
+#: desk/src/components/Settings/Sla/SlaPriorityListItem.vue:106
+#: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:131
 #: desk/src/components/ticket-agent/BulkEditModal.vue:2
 #: desk/src/components/ticket-agent/timeline/TimelineCommentRow.vue:148
 #: desk/src/composables/useView.ts:266 desk/src/pages/contact/Contact.vue:33
@@ -3642,9 +3836,17 @@ msgstr "编辑联系人"
 msgid "Edit Customer"
 msgstr "编辑客户"
 
+#: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:5
+msgid "Edit Holiday"
+msgstr "编辑节假日"
+
 #: desk/src/pages/project/ProjectDialog.vue:73
 msgid "Edit Project"
 msgstr "编辑项目"
+
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:62
+msgid "Edit Recurring Holiday"
+msgstr "编辑周期性假期"
 
 #: desk/src/components/knowledge-base/CategoryModal.vue:244
 msgid "Edit category"
@@ -3653,6 +3855,10 @@ msgstr "编辑分类"
 #: shared/src/AvatarRow.vue:67
 msgid "Edit name"
 msgstr "编辑名称"
+
+#: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:2
+msgid "Edit response and resolution"
+msgstr "编辑响应和解决时限"
 
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:5
 msgid "Edit workday"
@@ -3741,6 +3947,7 @@ msgid "Email {0}"
 msgstr "邮箱 {0}"
 
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:42
+#: desk/src/components/ticket-agent/TicketActivityPanel.vue:88
 #: desk/src/composables/contact.ts:447 desk/src/pages/SearchAgent.vue:352
 #: desk/src/pages/setup/SetupPreviewDesk.vue:652
 #: desk/src/pages/ticket/MobileTicketAgent.vue:530
@@ -3771,6 +3978,10 @@ msgstr "空 —— 请选择要筛选的字段"
 #: desk/src/components/view-controls/SortBy.vue:131
 msgid "Empty - Choose a field to sort by"
 msgstr "空 - 选择排序字段"
+
+#: desk/src/components/Settings/Agents.vue:242
+msgid "Enable Agent"
+msgstr "启用客服人员"
 
 #: desk/src/components/erpnext-integration/ERPNextIntegrationSettings.vue:36
 msgid "Enable ERPNext Integration"
@@ -3835,6 +4046,7 @@ msgid "End Time"
 msgstr "结束时间"
 
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:71
+#: desk/src/components/Settings/Sla/SlaWorkDaysList.vue:106
 msgid "End time"
 msgstr "结束时间"
 
@@ -3845,6 +4057,10 @@ msgstr "结束时间为必填项"
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:252
 msgid "End time must be after start time"
 msgstr "结束时间必须晚于开始时间"
+
+#: desk/src/components/Settings/General/components/TicketSettings.vue:218
+msgid "Enter Notification Message"
+msgstr "输入通知内容"
 
 #: helpdesk/api/remote_intake.py:123
 msgid "Enter a feedback subject of 140 characters or fewer."
@@ -3892,6 +4108,24 @@ msgstr "输入主要联系人的名字"
 msgid "Entry Point"
 msgstr "入口来源"
 
+#: desk/src/components/conditions-filter/CFCondition.vue:329
+#: desk/src/components/conditions-filter/CFCondition.vue:349
+#: desk/src/components/conditions-filter/CFCondition.vue:366
+#: desk/src/components/conditions-filter/CFCondition.vue:377
+#: desk/src/components/conditions-filter/CFCondition.vue:388
+#: desk/src/components/conditions-filter/CFCondition.vue:404
+#: desk/src/components/conditions-filter/CFCondition.vue:418
+#: desk/src/components/view-controls/Filter.vue:242
+#: desk/src/components/view-controls/Filter.vue:263
+#: desk/src/components/view-controls/Filter.vue:280
+#: desk/src/components/view-controls/Filter.vue:291
+#: desk/src/components/view-controls/Filter.vue:302
+#: desk/src/components/view-controls/Filter.vue:318
+#: desk/src/components/view-controls/Filter.vue:333
+#: shared/src/filter/filter.ts:235
+msgid "Equals"
+msgstr "等于"
+
 #: helpdesk/overrides/email_account.py:242
 #, python-brace-format
 msgid "Error processing email at index {0}, message: {1}"
@@ -3927,6 +4161,36 @@ msgstr "所有文章均已置顶"
 #: shared/src/settings/pinnedListText.ts:18
 msgid "Every category is pinned"
 msgstr "所有分类均已置顶"
+
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:116
+#: desk/src/components/Settings/Holiday/utils.ts:11
+msgid "Every fifth week"
+msgstr "每月第五周"
+
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:96
+#: desk/src/components/Settings/Holiday/utils.ts:7
+msgid "Every first week"
+msgstr "每月第一周"
+
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:111
+#: desk/src/components/Settings/Holiday/utils.ts:10
+msgid "Every fourth week"
+msgstr "每月第四周"
+
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:101
+#: desk/src/components/Settings/Holiday/utils.ts:8
+msgid "Every second week"
+msgstr "每月第二周"
+
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:106
+#: desk/src/components/Settings/Holiday/utils.ts:9
+msgid "Every third week"
+msgstr "每月第三周"
+
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:86
+#: desk/src/components/Settings/Holiday/utils.ts:4
+msgid "Every week"
+msgstr "每周"
 
 #. Option for the 'Visible to' (Select) field in DocType 'HD Ticket Template
 #. Field'
@@ -3984,6 +4248,14 @@ msgstr "现有用户将立即加入，其他用户将收到邀请。"
 msgid "Exotel"
 msgstr "Exotel"
 
+#: desk/src/components/Settings/Telephony/ExotelSettings.vue:42
+msgid "Exotel number"
+msgstr "Exotel 号码"
+
+#: desk/src/components/layouts/AppSidebar.vue:99
+msgid "Expand"
+msgstr "展开"
+
 #: desk/src/components/knowledge-base/CategoryRow.vue:44
 #: studio/helpdesk/components/knowledge_base/PortalArticleSidebar.vue:94
 #, python-brace-format
@@ -4020,6 +4292,8 @@ msgid "External"
 msgstr "外部链接"
 
 #. Option for the 'SLA Status' (Select) field in DocType 'HD Ticket'
+#: desk/src/components/ticket/TicketAgentDetails.vue:85
+#: desk/src/components/ticket/TicketAgentDetails.vue:129
 #: desk/src/pages/call-logs/CallLogModal.vue:212
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
 #: shared/src/ticketCells.ts:70
@@ -4044,7 +4318,7 @@ msgstr "加载分析数据失败"
 
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:194
 #: desk/src/components/Settings/Telephony/Telephony.vue:187
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:173
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:174
 msgid "Failed to load telephony agent"
 msgstr "加载电话客服失败"
 
@@ -4055,7 +4329,7 @@ msgstr "保存 Exotel 设置失败"
 
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:244
 #: desk/src/components/Settings/Telephony/Telephony.vue:215
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:216
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:217
 msgid "Failed to save Twilio settings"
 msgstr "保存 Twilio 设置失败"
 
@@ -4102,6 +4376,7 @@ msgstr "精选"
 #. Label of the feedback_section (Section Break) field in DocType 'HD Settings'
 #. Label of the feedback_tab (Tab Break) field in DocType 'HD Ticket'
 #: desk/src/components/ticket-agent/TicketFeedback.vue:2
+#: desk/src/components/ticket/TicketFeedback.vue:10
 #: desk/src/pages/contact/Contact.vue:87 desk/src/pages/contact/Contact.vue:178
 #: desk/src/pages/home/components/RecentFeedback.vue:197
 #: desk/src/pages/home/components/RecentFeedback.vue:314
@@ -4140,7 +4415,7 @@ msgstr "反馈已存在"
 msgid "Feedback Rating"
 msgstr "反馈评分"
 
-#: helpdesk/api/dashboard.py:419
+#: desk/src/pages/dashboard/Dashboard.vue:288 helpdesk/api/dashboard.py:419
 msgid "Feedback Trend"
 msgstr "反馈趋势"
 
@@ -4167,6 +4442,10 @@ msgstr "反馈邮件已发送至客户"
 #: desk/src/components/contact/ContactFeedback.vue:20
 msgid "Feedback from this contact will appear here once available."
 msgstr "来自此联系人的反馈将在可用后显示于此。"
+
+#: desk/src/pages/dashboard/Dashboard.vue:290
+msgid "Feedback insights will appear once responses are collected."
+msgstr "收集到反馈后，此处将显示反馈分析。"
 
 #: helpdesk/api/remote_intake.py:213 helpdesk/api/remote_intake.py:234
 msgid "Feedback ticket is unavailable."
@@ -4255,6 +4534,7 @@ msgstr "文件大小超过 {0}"
 
 #: desk/src/components/view-controls/Filter.vue:6
 #: desk/src/pages/setup/SetupPreviewDesk.vue:172
+#: shared/src/filter/FilterTrigger.vue:4
 msgid "Filter"
 msgstr "筛选"
 
@@ -4286,6 +4566,9 @@ msgstr "查看可在内容中使用的所有变量"
 #: desk/src/components/Settings/SavedReplies/savedReplies.ts:60
 #: desk/src/components/contact/EditContactDialog.vue:34
 #: desk/src/components/customer/NewCustomerDialog.vue:67
+#: desk/src/components/view-controls/ColumnSettings.vue:110
+#: desk/src/components/view-controls/Filter.vue:59
+#: desk/src/components/view-controls/Filter.vue:91
 #: desk/src/composables/contact.ts:423
 msgid "First Name"
 msgstr "姓名"
@@ -4296,6 +4579,8 @@ msgid "First Responded On"
 msgstr "首次回复时间"
 
 #: desk/src/components/customer/TicketsTab.vue:223
+#: desk/src/components/ticket-agent/TicketSLA.vue:72
+#: desk/src/components/ticket/TicketAgentDetails.vue:148
 #: desk/src/pages/setup/SetupPreviewDesk.vue:197
 #: desk/src/pages/setup/SetupPreviewDesk.vue:491
 #: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:24
@@ -4326,6 +4611,10 @@ msgstr "首次响应时间"
 msgid "First Response Time for Tickets"
 msgstr "工单首次响应时间"
 
+#: desk/src/components/view-controls/Filter.vue:134
+msgid "First name"
+msgstr "名字"
+
 #: desk/src/composables/contact.ts:224 desk/src/composables/contact.ts:282
 msgid "First name is required"
 msgstr "名字为必填项"
@@ -4344,6 +4633,10 @@ msgstr "首次响应截止时间"
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:357
 msgid "First response overdue"
 msgstr "首次响应已逾期"
+
+#: desk/src/components/Settings/Sla/SlaPriorityList.vue:152
+msgid "First response time"
+msgstr "首次响应时限"
 
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:567
 msgid "Follow-up"
@@ -4369,6 +4662,9 @@ msgstr "Frappe Helpdesk 移动版"
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:210
+#: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:35
+#: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:110
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:74
 msgid "Friday"
@@ -4390,8 +4686,8 @@ msgstr "从"
 msgid "From Date"
 msgstr "开始日期"
 
-#: desk/src/components/Settings/Holiday/HolidayView.vue:71
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:167
+#: desk/src/components/Settings/Holiday/HolidayView.vue:70
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:166
 msgid "From date"
 msgstr "开始日期"
 
@@ -4400,11 +4696,17 @@ msgid "From is required"
 msgstr "发件人为必填项"
 
 #. Option for the 'SLA Status' (Select) field in DocType 'HD Ticket'
+#: desk/src/components/ticket-agent/TicketSLA.vue:74
+#: desk/src/components/ticket-agent/TicketSLA.vue:80
 #: desk/src/pages/setup/SetupPreviewDesk.vue:497
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
 #: shared/src/ticketCells.ts:70
 msgid "Fulfilled"
 msgstr "已履行"
+
+#: desk/src/components/ticket-agent/TicketSLA.vue:130
+msgid "Fulfilled in"
+msgstr "实际用时"
 
 #: desk/src/components/Settings/SavedReplies/savedReplies.ts:72
 msgid "Full Name"
@@ -4512,6 +4814,14 @@ msgstr "极强"
 #: desk/src/pages/home/components/PendingTickets.vue:249
 msgid "Great! All your tickets are within SLA"
 msgstr "太好了！您的所有工单均符合 SLA 要求"
+
+#: shared/src/filter/filter.ts:249
+msgid "Greater Than"
+msgstr "大于"
+
+#: shared/src/filter/filter.ts:251
+msgid "Greater Than or Equal To"
+msgstr "大于或等于"
 
 #. Option for the 'Color' (Select) field in DocType 'HD Agent Status'
 #. Option for the 'Color' (Select) field in DocType 'HD Ticket Status'
@@ -4825,6 +5135,10 @@ msgstr "Daniel 您好，"
 msgid "Hi Daniel, we are looking into this issue."
 msgstr "Daniel 您好，我们正在排查此问题。"
 
+#: desk/src/components/CommunicationArea.vue:49
+msgid "Hi John, we are looking into this issue."
+msgstr "您好，张三，我们正在调查这个问题。"
+
 #: desk/src/pages/setup/preview.ts:10
 msgid "Hi,"
 msgstr "您好，"
@@ -4847,6 +5161,8 @@ msgid "Hide view from sidebar"
 msgstr "从侧边栏隐藏视图"
 
 #. Option for the 'Level' (Select) field in DocType 'HD Ticket Priority'
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleListItem.vue⁩:109
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:558
 #: helpdesk/helpdesk/doctype/hd_ticket_priority/hd_ticket_priority.json:25
 msgid "High"
 msgstr "高"
@@ -4868,7 +5184,7 @@ msgstr "假期表"
 msgid "Holiday List Name"
 msgstr "假期表名称"
 
-#: desk/src/components/Settings/Holiday/HolidayView.vue:357
+#: desk/src/components/Settings/Holiday/HolidayView.vue:356
 msgid "Holiday list created successfully."
 msgstr "节假日列表创建成功。"
 
@@ -4880,18 +5196,23 @@ msgstr "节假日列表已成功删除。"
 msgid "Holiday list duplicated successfully."
 msgstr "节假日列表已成功复制。"
 
-#: desk/src/components/Settings/Holiday/HolidayView.vue:419
+#: desk/src/components/Settings/Holiday/HolidayView.vue:418
 msgid "Holiday list updated successfully."
 msgstr "节假日列表更新成功。"
 
 #. Label of the holidays_section (Section Break) field in DocType 'HD Service
 #. Holiday List'
 #. Label of the holidays (Table) field in DocType 'HD Service Holiday List'
-#: desk/src/components/Settings/Holiday/HolidayView.vue:132
-#: desk/src/components/Settings/Holiday/HolidayView.vue:174
+#: desk/src/components/Settings/Holiday/HolidayView.vue:131
+#: desk/src/components/Settings/Holiday/HolidayView.vue:173
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:87
 msgid "Holidays"
 msgstr "假期"
+
+#: desk/src/components/Settings/Holiday/HolidayView.vue:26
+#, python-brace-format
+msgid "Holidays in this list: {0}"
+msgstr "此列表共有 {0} 个假期"
 
 #: desk/src/components/layouts/layoutSettings.ts:20
 #: desk/src/pages/home/Home.vue:5 desk/src/pages/setup/SetupPreviewDesk.vue:627
@@ -4911,7 +5232,13 @@ msgstr "如何创建"
 msgid "How was setting up Helpdesk?"
 msgstr "本次 Helpdesk 配置体验如何？"
 
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:142
+#: desk/src/components/frappe-ui/DurationPicker.vue:46
+msgid "Hrs"
+msgstr "小时"
+
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:172
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:250
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:141
 msgid "I understand, add conditions"
 msgstr "我已知悉，继续添加条件"
 
@@ -5059,6 +5386,20 @@ msgstr "用于登录和注册页面等多个场景的图片。推荐使用透明
 msgid "Image updated successfully."
 msgstr "图片更新成功。"
 
+#: desk/src/components/conditions-filter/CFCondition.vue:333
+#: desk/src/components/conditions-filter/CFCondition.vue:353
+#: desk/src/components/conditions-filter/CFCondition.vue:368
+#: desk/src/components/conditions-filter/CFCondition.vue:381
+#: desk/src/components/conditions-filter/CFCondition.vue:395
+#: desk/src/components/view-controls/Filter.vue:246
+#: desk/src/components/view-controls/Filter.vue:267
+#: desk/src/components/view-controls/Filter.vue:282
+#: desk/src/components/view-controls/Filter.vue:295
+#: desk/src/components/view-controls/Filter.vue:309
+#: shared/src/filter/filter.ts:243
+msgid "In"
+msgstr "属于"
+
 #: shared/src/utils.ts:96
 msgid "In 1 hour"
 msgstr "1 小时后"
@@ -5106,6 +5447,7 @@ msgid "In {0} years"
 msgstr "{0} 年后"
 
 #: desk/src/components/Settings/Agents.vue:122
+#: desk/src/components/Settings/Agents.vue:269
 msgid "Inactive"
 msgstr "失效"
 
@@ -5211,9 +5553,9 @@ msgstr "反馈来源无效。"
 msgid "Invalid feedback submission ID."
 msgstr "反馈提交编号无效。"
 
-#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:480
-#: desk/src/components/Settings/Holiday/HolidayView.vue:327
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:412
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:474
+#: desk/src/components/Settings/Holiday/HolidayView.vue:326
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:411
 msgid "Invalid fields, check if all are filled in and values are correct."
 msgstr "字段数据无效，请检查是否已填写所有必填项且数值正确。"
 
@@ -5345,6 +5687,26 @@ msgstr "发票显示了错误的账单地址"
 msgid "Invoices, payment methods and refunds."
 msgstr "发票、付款方式与退款说明。"
 
+#: desk/src/components/conditions-filter/CFCondition.vue:335
+#: desk/src/components/conditions-filter/CFCondition.vue:343
+#: desk/src/components/conditions-filter/CFCondition.vue:355
+#: desk/src/components/conditions-filter/CFCondition.vue:370
+#: desk/src/components/conditions-filter/CFCondition.vue:383
+#: desk/src/components/conditions-filter/CFCondition.vue:397
+#: desk/src/components/conditions-filter/CFCondition.vue:406
+#: desk/src/components/conditions-filter/CFCondition.vue:420
+#: desk/src/components/view-controls/Filter.vue:248
+#: desk/src/components/view-controls/Filter.vue:257
+#: desk/src/components/view-controls/Filter.vue:269
+#: desk/src/components/view-controls/Filter.vue:284
+#: desk/src/components/view-controls/Filter.vue:297
+#: desk/src/components/view-controls/Filter.vue:311
+#: desk/src/components/view-controls/Filter.vue:320
+#: desk/src/components/view-controls/Filter.vue:335
+#: shared/src/filter/filter.ts:246
+msgid "Is"
+msgstr "为"
+
 #. Label of the is_active (Check) field in DocType 'HD Agent'
 #: helpdesk/helpdesk/doctype/hd_agent/hd_agent.json:39
 msgid "Is Active"
@@ -5403,11 +5765,11 @@ msgstr "设置是否完成"
 msgid "John"
 msgstr "张三"
 
-#: desk/src/components/view-controls/Filter.vue:425
+#: desk/src/components/view-controls/Filter.vue:426
 msgid "John Doe"
 msgstr "张三"
 
-#: desk/src/components/view-controls/Filter.vue:413
+#: desk/src/components/view-controls/Filter.vue:414
 msgid "John, Jane, Doe"
 msgstr "张三, 李四, 王五"
 
@@ -5468,6 +5830,7 @@ msgstr "必须将知识库设为公开后才能开启 {0}"
 #. Label of the label (Data) field in DocType 'HD Ticket Feedback Option'
 #. Label of the label_agent (Data) field in DocType 'HD Ticket Status'
 #. Label of the label (Data) field in DocType 'HD View'
+#: desk/src/components/view-controls/ColumnSettings.vue:107
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:26
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.json:35
 #: helpdesk/helpdesk/doctype/hd_view/hd_view.json:41
@@ -5497,30 +5860,43 @@ msgstr "语言与时间"
 msgid "Last"
 msgstr "最近"
 
+#: desk/src/components/view-controls/Filter.vue:638
+#: shared/src/filter/filter.ts:394
+msgid "Last 14 Days"
+msgstr "过去 14 天"
+
 #: desk/src/pages/home/components/RecentFeedback.vue:367
 #: desk/src/pages/home/components/RecentFeedback.vue:396
 msgid "Last 3 Months"
 msgstr "过去3个月"
 
+#: desk/src/components/view-controls/Filter.vue:639
 #: desk/src/pages/dashboard/Dashboard.vue:509
 #: desk/src/pages/dashboard/Dashboard.vue:551
 #: desk/src/pages/dashboard/Dashboard.vue:553
-#: desk/src/pages/dashboard/Dashboard.vue:589
+#: desk/src/pages/dashboard/Dashboard.vue:589 shared/src/filter/filter.ts:395
 msgid "Last 30 Days"
 msgstr "过去30天"
+
+#: desk/src/components/view-controls/Filter.vue:645
+#: shared/src/filter/filter.ts:400
+msgid "Last 6 Months"
+msgstr "过去 6 个月"
 
 #: desk/src/pages/dashboard/Dashboard.vue:558
 #: desk/src/pages/dashboard/Dashboard.vue:560
 msgid "Last 60 Days"
 msgstr "过去60天"
 
+#: desk/src/components/view-controls/Filter.vue:637
 #: desk/src/pages/dashboard/Dashboard.vue:544
-#: desk/src/pages/dashboard/Dashboard.vue:546
+#: desk/src/pages/dashboard/Dashboard.vue:546 shared/src/filter/filter.ts:393
 msgid "Last 7 Days"
 msgstr "过去7天"
 
+#: desk/src/components/view-controls/Filter.vue:640
 #: desk/src/pages/dashboard/Dashboard.vue:565
-#: desk/src/pages/dashboard/Dashboard.vue:567
+#: desk/src/pages/dashboard/Dashboard.vue:567 shared/src/filter/filter.ts:396
 msgid "Last 90 Days"
 msgstr "过去90天"
 
@@ -5538,8 +5914,10 @@ msgstr "客户最后响应时间"
 msgid "Last Modified"
 msgstr "最后修改时间"
 
+#: desk/src/components/view-controls/Filter.vue:643
 #: desk/src/pages/home/components/RecentFeedback.vue:363
 #: desk/src/pages/home/components/RecentFeedback.vue:395
+#: shared/src/filter/filter.ts:398
 msgid "Last Month"
 msgstr "上个月"
 
@@ -5550,11 +5928,23 @@ msgstr "上个月"
 msgid "Last Name"
 msgstr "姓"
 
-#: desk/src/components/view-controls/Filter.vue:419
+#: desk/src/components/view-controls/Filter.vue:644
+#: shared/src/filter/filter.ts:399
+msgid "Last Quarter"
+msgstr "上季度"
+
+#: desk/src/components/view-controls/Filter.vue:420
+#: desk/src/components/view-controls/Filter.vue:642
 #: desk/src/pages/home/components/RecentFeedback.vue:359
 #: desk/src/pages/home/components/RecentFeedback.vue:394
+#: shared/src/filter/filter.ts:397
 msgid "Last Week"
 msgstr "上周"
+
+#: desk/src/components/view-controls/Filter.vue:646
+#: shared/src/filter/filter.ts:401
+msgid "Last Year"
+msgstr "去年"
 
 #: desk/src/components/ChartCardBase.vue:145
 msgid "Last month"
@@ -5585,7 +5975,7 @@ msgid "Layout"
 msgstr "布局"
 
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:133
-#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:210
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:207
 msgid "Learn about conditions"
 msgstr "了解条件设置"
 
@@ -5602,6 +5992,14 @@ msgstr "详情请见"
 msgid "Left"
 msgstr "左值"
 
+#: shared/src/filter/filter.ts:248
+msgid "Less Than"
+msgstr "小于"
+
+#: shared/src/filter/filter.ts:250
+msgid "Less Than or Equal To"
+msgstr "小于或等于"
+
 #. Description of the 'Apply outside working hours' (Check) field in DocType
 #. 'HD Settings'
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:599
@@ -5615,6 +6013,7 @@ msgstr "告知客户他们是在工作时间之外提交的工单，以及预计
 msgid "Level"
 msgstr "级别"
 
+#: desk/src/components/Settings/Preferences/components/ThemeSwitcher.vue:136
 #: studio/helpdesk/stores/settings/index.ts:39
 msgid "Light"
 msgstr "浅色"
@@ -5622,6 +6021,20 @@ msgstr "浅色"
 #: shared/src/themeMenu.ts:24
 msgid "Light Mode"
 msgstr "浅色模式"
+
+#: desk/src/components/conditions-filter/CFCondition.vue:331
+#: desk/src/components/conditions-filter/CFCondition.vue:341
+#: desk/src/components/conditions-filter/CFCondition.vue:351
+#: desk/src/components/conditions-filter/CFCondition.vue:379
+#: desk/src/components/conditions-filter/CFCondition.vue:393
+#: desk/src/components/view-controls/Filter.vue:244
+#: desk/src/components/view-controls/Filter.vue:255
+#: desk/src/components/view-controls/Filter.vue:265
+#: desk/src/components/view-controls/Filter.vue:293
+#: desk/src/components/view-controls/Filter.vue:307
+#: shared/src/filter/filter.ts:239
+msgid "Like"
+msgstr "包含"
 
 #. Option for the 'Banner preset' (Select) field in DocType 'HD Settings'
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:293
@@ -5646,9 +6059,10 @@ msgstr "链接"
 #. Label of the list_tab (Tab Break) field in DocType 'HD View'
 #: desk/src/components/ListViewBuilder.vue:1024
 #: desk/src/components/ListViewBuilder.vue:1115
-#: desk/src/components/Settings/Holiday/HolidayView.vue:151
+#: desk/src/components/Settings/Holiday/HolidayView.vue:150
+#: desk/src/components/ViewBreadcrumbs.vue:16
 #: desk/src/components/command-palette/ticketListCommands.ts:102
-#: desk/src/composables/useView.ts:383 desk/src/composables/useView.ts:403
+#: desk/src/composables/useView.ts:383
 #: desk/src/pages/setup/SetupPreviewDesk.vue:140
 #: desk/src/pages/ticket/Tickets.vue:400
 #: helpdesk/helpdesk/doctype/hd_form_script/hd_form_script.json:38
@@ -5740,6 +6154,10 @@ msgstr "登录"
 msgid "Login to Frappe Cloud"
 msgstr "登录 Frappe Cloud"
 
+#: desk/src/composables/fc.ts:28
+msgid "Login to Frappe Cloud?"
+msgstr "登录 Frappe Cloud？"
+
 #. Label of the brand_logo (Attach Image) field in DocType 'HD Settings'
 #: desk/src/components/Settings/General/components/Branding.vue:15
 #: desk/src/components/customer/EditCustomerDialog.vue:29
@@ -5762,9 +6180,16 @@ msgid "Longest wait"
 msgstr "最长等待时间"
 
 #. Option for the 'Level' (Select) field in DocType 'HD Ticket Priority'
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleListItem.vue⁩:105
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:554
 #: helpdesk/helpdesk/doctype/hd_ticket_priority/hd_ticket_priority.json:25
 msgid "Low"
 msgstr "低"
+
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleListItem.vue⁩:106
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:555
+msgid "Low-Medium"
+msgstr "中低"
 
 #. Description of the 'Rank' (Int) field in DocType 'HD Service Level
 #. Agreement'
@@ -5792,6 +6217,10 @@ msgstr "拨打电话"
 msgid "Make all existing contacts customer managers"
 msgstr "将所有现有联系人设为客户经理"
 
+#: desk/src/components/telephony/CallUI.vue:6
+msgid "Make call"
+msgstr "拨打电话"
+
 #: desk/src/components/Settings/General/components/TicketSettings.vue:10
 msgid "Make feedback mandatory"
 msgstr "将反馈设为必填"
@@ -5809,6 +6238,11 @@ msgstr "公开知识库"
 #: desk/src/composables/useView.ts:257
 msgid "Make view private"
 msgstr "将视图设为私有"
+
+#: desk/src/components/Settings/FieldDependency/FieldDependencyCriteria.vue:46
+#, python-brace-format
+msgid "Make {0} mandatory if {1} is set to"
+msgstr "将 {1} 设为以下值时，{0} 为必填项"
 
 #: studio/helpdesk/stores/settings/organization.ts:45
 msgid "Manage Organization"
@@ -5882,11 +6316,18 @@ msgid "Masters"
 msgstr "主数据"
 
 #. Option for the 'Level' (Select) field in DocType 'HD Ticket Priority'
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleListItem.vue⁩:107
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:556
 #: desk/src/pages/setup/SetupPreview.vue:439
 #: desk/src/pages/setup/SetupPreviewDesk.vue:555
 #: helpdesk/helpdesk/doctype/hd_ticket_priority/hd_ticket_priority.json:25
 msgid "Medium"
 msgstr "中"
+
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleListItem.vue⁩:108
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:557
+msgid "Medium-High"
+msgstr "中高"
 
 #: studio/helpdesk/stores/settings/roles.ts:17
 msgid "Member"
@@ -5936,6 +6377,15 @@ msgstr "合并工单"
 msgid "Merge with another category"
 msgstr "合并到其他分类"
 
+#: desk/src/components/ticket/TicketMergeModal.vue:2
+msgid "Merge with another ticket"
+msgstr "与其他工单合并"
+
+#: desk/src/components/ticket/TicketMergeModal.vue:93
+#, python-brace-format
+msgid "Merge with ticket #{0}"
+msgstr "与工单 #{0} 合并"
+
 #. Label of the merged_with (Link) field in DocType 'HD Ticket'
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:519
 msgid "Merged With"
@@ -5951,6 +6401,10 @@ msgstr "信息"
 #: desk/src/components/Settings/SavedReplies/savedReplies.ts:64
 msgid "Middle Name"
 msgstr "中间名"
+
+#: desk/src/components/frappe-ui/DurationPicker.vue:90
+msgid "Min"
+msgstr "分钟"
 
 #. Label of the misc_tab (Tab Break) field in DocType 'HD Settings'
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:150
@@ -5973,6 +6427,7 @@ msgid "Mobile No"
 msgstr "手机号码"
 
 #: desk/src/components/customer/NewCustomerDialog.vue:89
+#: desk/src/components/telephony/CallUI.vue:17
 msgid "Mobile Number"
 msgstr "手机号码"
 
@@ -5984,6 +6439,9 @@ msgstr "主要联系人的手机号码"
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:194
+#: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:19
+#: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:106
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:74
 msgid "Monday"
@@ -6051,6 +6509,10 @@ msgstr "移动后，其子分类也将变为顶级分类。"
 msgid "My Dashboard"
 msgstr "我的仪表盘"
 
+#: desk/src/components/ViewModal.vue:12
+msgid "My Open Tickets"
+msgstr "我的未结工单"
+
 #: desk/src/pages/dashboard/Dashboard.vue:347
 #: desk/src/pages/dashboard/Dashboard.vue:361
 msgid "My Organization"
@@ -6097,8 +6559,8 @@ msgstr "我的工单"
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:46
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:47
 #: desk/src/components/Settings/FieldDependency/FieldDependencyList.vue:68
+#: desk/src/components/Settings/Holiday/HolidayView.vue:36
 #: desk/src/components/Settings/Holiday/HolidayView.vue:37
-#: desk/src/components/Settings/Holiday/HolidayView.vue:38
 #: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:47
 #: desk/src/components/Settings/Sla/SlaPolicyView.vue:49
 #: desk/src/components/Settings/Sla/SlaPolicyView.vue:50
@@ -6131,6 +6593,10 @@ msgstr "必须填写名称"
 msgid "Name shown on the customer portal<br> (e.g., Replied → Awaiting Response)."
 msgstr "客户门户显示的名称<br>（例如：已回复 → 等待响应）。"
 
+#: desk/src/components/Settings/Holiday/Modals/AddHolidayModal.vue:34
+msgid "National holiday, etc."
+msgstr "例如法定节假日"
+
 #: desk/src/components/command-palette/CommandPalette.vue:146
 #: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue:149
 msgid "Navigate"
@@ -6149,6 +6615,10 @@ msgstr "负面"
 msgid "Negative first"
 msgstr "负面优先"
 
+#: desk/src/components/conditions-filter/CFCondition.vue:99
+msgid "Nested conditions"
+msgstr "嵌套条件"
+
 #: desk/src/components/customer/ContactCard.vue:129
 #: desk/src/stores/statusExpiry.ts:38 desk/src/stores/statusExpiry.ts:39
 #: studio/helpdesk/components/settings/PortalMemberList.vue:273
@@ -6156,6 +6626,7 @@ msgid "Never"
 msgstr "从不"
 
 #: desk/src/components/SavedRepliesSelectorModal.vue:9
+#: desk/src/components/Settings/Agents.vue:9
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRulesList.vue⁩:19
 #: desk/src/components/Settings/FieldDependency/FieldDependencyList.vue:27
 #: desk/src/components/Settings/Holiday/Holidays.vue:12
@@ -6185,6 +6656,7 @@ msgid "New Business Holiday"
 msgstr "新建节假日"
 
 #: desk/src/pages/call-logs/CallLogModal.vue:226
+#: desk/src/pages/call-logs/CallLogs.vue:9
 msgid "New Call Log"
 msgstr "新建通话记录"
 
@@ -6232,6 +6704,10 @@ msgstr "新建团队"
 #: desk/src/pages/ticket/TicketNew.vue:65
 msgid "New Ticket"
 msgstr "新建工单"
+
+#: desk/src/components/ticket/TicketSplitModal.vue:11
+msgid "New Ticket Subject"
+msgstr "新工单主题"
 
 #. Description of the 'Default agent status' (Link) field in DocType 'HD
 #. Settings'
@@ -6287,11 +6763,52 @@ msgstr "请填写新标题"
 msgid "New {0} account"
 msgstr "新建 {0} 账户"
 
+#: desk/src/components/view-controls/Filter.vue:658
+#: shared/src/filter/filter.ts:412
+msgid "Next 14 Days"
+msgstr "未来 14 天"
+
+#: desk/src/components/view-controls/Filter.vue:659
+#: shared/src/filter/filter.ts:413
+msgid "Next 30 Days"
+msgstr "未来 30 天"
+
+#: desk/src/components/view-controls/Filter.vue:664
+#: shared/src/filter/filter.ts:409
+msgid "Next 6 Months"
+msgstr "未来 6 个月"
+
+#: desk/src/components/view-controls/Filter.vue:657
+#: shared/src/filter/filter.ts:411
+msgid "Next 7 Days"
+msgstr "未来 7 天"
+
+#: desk/src/components/view-controls/Filter.vue:662
+#: shared/src/filter/filter.ts:407
+msgid "Next Month"
+msgstr "下月"
+
+#: desk/src/components/view-controls/Filter.vue:663
+#: shared/src/filter/filter.ts:408
+msgid "Next Quarter"
+msgstr "下季度"
+
+#: desk/src/components/view-controls/Filter.vue:661
+#: shared/src/filter/filter.ts:406
+msgid "Next Week"
+msgstr "下周"
+
+#: desk/src/components/view-controls/Filter.vue:665
+#: shared/src/filter/filter.ts:410
+msgid "Next Year"
+msgstr "明年"
+
 #: desk/src/components/command-palette/ticketCommands.ts:207
 #: desk/src/components/modals/ShortcutsModal.vue:107
 msgid "Next ticket"
 msgstr "下一个工单"
 
+#: desk/src/components/TicketField.vue:208 desk/src/components/UniInput.vue:112
 #: desk/src/pages/project/Projects.vue:49
 msgid "No"
 msgstr "否"
@@ -6300,6 +6817,11 @@ msgstr "否"
 msgid "No Answer"
 msgstr "未答复"
 
+#: desk/src/pages/call-logs/CallLogs.vue:63
+msgid "No Call Logs Found"
+msgstr "未找到通话记录"
+
+#: desk/src/components/EmptyState.vue:13 desk/src/components/EmptyState.vue:63
 #: desk/src/components/ListViewBuilder.vue:500
 msgid "No Data Found"
 msgstr "暂无数据"
@@ -6335,6 +6857,10 @@ msgstr "暂无进行中的工单"
 msgid "No additional comments"
 msgstr "无补充评价"
 
+#: desk/src/components/Settings/Agents.vue:90
+msgid "No agent found"
+msgstr "未找到客服人员"
+
 #: desk/src/components/ticket-agent/AssignTo.vue:158
 msgid "No agents found"
 msgstr "未找到客服"
@@ -6342,6 +6868,10 @@ msgstr "未找到客服"
 #: desk/src/pages/dashboard/Dashboard.vue:86
 msgid "No agents in this team"
 msgstr "此团队中暂无客服"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:933
+msgid "No articles found"
+msgstr "未找到文章"
 
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:938
 msgid ""
@@ -6375,6 +6905,14 @@ msgstr "暂无平均指标数据"
 msgid "No categories found"
 msgstr "未找到分类"
 
+#: desk/src/pages/dashboard/Dashboard.vue:309
+msgid "No channel data"
+msgstr "暂无渠道数据"
+
+#: desk/src/pages/dashboard/Dashboard.vue:335
+msgid "No chart data available"
+msgstr "暂无图表数据"
+
 #: desk/src/pages/home/Home.vue:88
 msgid "No charts added"
 msgstr "尚未添加图表"
@@ -6389,6 +6927,7 @@ msgid "No contact has the email {0}"
 msgstr "没有联系人的邮箱为 {0}"
 
 #: desk/src/components/customer/CustomerContactTab.vue:29
+#: desk/src/pages/contact/Contacts.vue:61
 msgid "No contacts found"
 msgstr "未找到联系人"
 
@@ -6406,6 +6945,10 @@ msgstr "没有可添加的联系人"
 msgid "No country found"
 msgstr "未找到国家/地区"
 
+#: desk/src/pages/customer/Customers.vue:67
+msgid "No customers found"
+msgstr "未找到客户"
+
 #: desk/src/pages/customer/Customers.vue:69
 msgid ""
 "No customers found for the applied filters. Try adjusting or clearing "
@@ -6416,9 +6959,17 @@ msgstr "未找到符合当前筛选条件的客户，请尝试调整或清除筛
 msgid "No feedback"
 msgstr "暂无反馈"
 
+#: desk/src/pages/dashboard/Dashboard.vue:289
+msgid "No feedback data"
+msgstr "暂无反馈数据"
+
 #: desk/src/components/contact/ContactFeedback.vue:16
 msgid "No feedback yet"
 msgstr "暂无反馈"
+
+#: desk/src/components/Settings/FieldDependency/FieldDependencyList.vue:53
+msgid "No field dependency found"
+msgstr "未找到字段依赖"
 
 #: shared/src/filter/FilterFieldList.vue:50
 msgid "No fields found"
@@ -6427,6 +6978,11 @@ msgstr "未找到字段"
 #: shared/src/IconPicker.vue:61
 msgid "No icons found"
 msgstr "未找到图标"
+
+#: desk/src/components/Settings/Holiday/HolidaysTableView.vue:52
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:47
+msgid "No items in the list"
+msgstr "列表为空"
 
 #: shared/src/settings/HeaderLinks.vue:68
 msgid "No links added yet."
@@ -6464,6 +7020,10 @@ msgstr "没有下一个工单"
 msgid "No one"
 msgstr "无人"
 
+#: desk/src/components/SearchMultiSelect.vue:176
+msgid "No options found"
+msgstr "未找到选项"
+
 #: studio/helpdesk/components/settings/PortalOrganizationList.vue:144
 msgid "No organizations"
 msgstr "暂无组织"
@@ -6483,6 +7043,14 @@ msgstr "暂无待处理工单"
 #: desk/src/components/ticket-agent/TicketNavigation.vue:10
 msgid "No previous ticket"
 msgstr "没有上一个工单"
+
+#: desk/src/components/Settings/Sla/SlaPriorityList.vue:37
+msgid "No priorities in the list"
+msgstr "列表中暂无优先级"
+
+#: desk/src/pages/dashboard/Dashboard.vue:304
+msgid "No priority data"
+msgstr "暂无优先级数据"
 
 #: desk/src/components/customer/CustomerProjectsTab.vue:25
 #: desk/src/pages/project/Projects.vue:56
@@ -6533,10 +7101,35 @@ msgstr "未找到常用回复"
 msgid "No system user is linked with this contact"
 msgstr "该联系人未关联系统用户"
 
+#: desk/src/pages/dashboard/Dashboard.vue:319
+msgid "No tag activity"
+msgstr "暂无标签使用记录"
+
+#: desk/src/pages/dashboard/Dashboard.vue:314
+msgid "No tags used yet"
+msgstr "尚未使用标签"
+
 #: desk/src/components/tag/Tags.vue:83
 msgid "No tags yet, type to create one"
 msgstr "暂无标签，输入即可创建"
 
+#: desk/src/pages/dashboard/Dashboard.vue:294
+msgid "No team data"
+msgstr "暂无团队数据"
+
+#: desk/src/components/Settings/Teams/TeamsList.vue:110
+msgid "No team found"
+msgstr "未找到团队"
+
+#: desk/src/pages/dashboard/Dashboard.vue:284
+msgid "No ticket activity"
+msgstr "暂无工单活动"
+
+#: desk/src/pages/dashboard/Dashboard.vue:299
+msgid "No ticket type data"
+msgstr "暂无工单类型数据"
+
+#: desk/src/components/SkeletonLoader.vue:185
 #: desk/src/components/customer/TicketsTab.vue:51
 #: desk/src/pages/ticket/Tickets.vue:227
 #: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:151
@@ -6580,6 +7173,10 @@ msgstr "未选择工单"
 msgid "No user linked to contact {0}"
 msgstr "联系人 {0} 未关联用户"
 
+#: desk/src/components/Settings/Sla/SlaWorkDaysList.vue:34
+msgid "No workdays in the list"
+msgstr "列表中暂无工作日"
+
 #: desk/src/components/ticket-agent/timeline/TicketTimeline.vue:24
 #, python-brace-format
 msgid "No {0} yet"
@@ -6602,10 +7199,56 @@ msgstr "不允许"
 msgid "Not Assigned"
 msgstr "未分派"
 
+#: desk/src/components/conditions-filter/CFCondition.vue:330
+#: desk/src/components/conditions-filter/CFCondition.vue:350
+#: desk/src/components/conditions-filter/CFCondition.vue:367
+#: desk/src/components/conditions-filter/CFCondition.vue:378
+#: desk/src/components/conditions-filter/CFCondition.vue:405
+#: desk/src/components/conditions-filter/CFCondition.vue:419
+#: desk/src/components/view-controls/Filter.vue:243
+#: desk/src/components/view-controls/Filter.vue:264
+#: desk/src/components/view-controls/Filter.vue:281
+#: desk/src/components/view-controls/Filter.vue:292
+#: desk/src/components/view-controls/Filter.vue:319
+#: desk/src/components/view-controls/Filter.vue:334
+#: shared/src/filter/filter.ts:236
+msgid "Not Equals"
+msgstr "不等于"
+
+#: desk/src/components/conditions-filter/CFCondition.vue:334
+#: desk/src/components/conditions-filter/CFCondition.vue:354
+#: desk/src/components/conditions-filter/CFCondition.vue:369
+#: desk/src/components/conditions-filter/CFCondition.vue:382
+#: desk/src/components/conditions-filter/CFCondition.vue:396
+#: desk/src/components/view-controls/Filter.vue:247
+#: desk/src/components/view-controls/Filter.vue:268
+#: desk/src/components/view-controls/Filter.vue:283
+#: desk/src/components/view-controls/Filter.vue:296
+#: desk/src/components/view-controls/Filter.vue:310
+#: shared/src/filter/filter.ts:244
+msgid "Not In"
+msgstr "不属于"
+
+#: desk/src/components/conditions-filter/CFCondition.vue:332
+#: desk/src/components/conditions-filter/CFCondition.vue:342
+#: desk/src/components/conditions-filter/CFCondition.vue:352
+#: desk/src/components/conditions-filter/CFCondition.vue:380
+#: desk/src/components/conditions-filter/CFCondition.vue:394
+#: desk/src/components/view-controls/Filter.vue:245
+#: desk/src/components/view-controls/Filter.vue:256
+#: desk/src/components/view-controls/Filter.vue:266
+#: desk/src/components/view-controls/Filter.vue:294
+#: desk/src/components/view-controls/Filter.vue:308
+#: shared/src/filter/filter.ts:240
+msgid "Not Like"
+msgstr "不包含"
+
 #: desk/src/pages/call-logs/CallLogModal.vue:10
 msgid "Not Saved"
 msgstr "尚未保存"
 
+#: desk/src/components/conditions-filter/CFCondition.vue:250
+#: desk/src/components/view-controls/Filter.vue:358
 #: shared/src/filter/FilterValueEditor.vue:257
 msgid "Not Set"
 msgstr "空值"
@@ -6646,8 +7289,8 @@ msgstr "尚未置顶任何文章。首页将不显示精选文章。"
 msgid "Notification Settings"
 msgstr "通知设置"
 
-#: desk/src/components/layouts/AppSidebar.vue:221
-#: desk/src/components/layouts/AppSidebar.vue:230
+#: desk/src/components/layouts/AppSidebar.vue:231
+#: desk/src/components/layouts/AppSidebar.vue:240
 #: desk/src/components/notifications/Notifications.vue:23
 #: desk/src/pages/MobileNotifications.vue:6
 #: desk/src/pages/setup/SetupPreviewDesk.vue:52
@@ -6655,7 +7298,7 @@ msgid "Notifications"
 msgstr "通知"
 
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:144
-#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:225
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:222
 msgid "Old Condition"
 msgstr "原有条件"
 
@@ -6676,6 +7319,10 @@ msgstr "挂起时间"
 #: studio/helpdesk/composables/useTicketDetails.ts:72
 msgid "On hold"
 msgstr "挂起中"
+
+#: desk/src/components/ticket-agent/TicketSLA.vue:100
+msgid "On hold since"
+msgstr "暂停起始时间"
 
 #: studio/helpdesk/components/knowledge_base/PortalTableOfContents.vue:12
 #: studio/helpdesk/components/knowledge_base/PortalTableOfContents.vue:41
@@ -6765,6 +7412,12 @@ msgstr "待处理"
 msgid "Open API controls in the Admin console"
 msgstr "在管理控制台中打开 API 控制"
 
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:169
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:247
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:138
+msgid "Open Desk"
+msgstr "打开工作台"
+
 #: desk/src/pages/setup/SetupProviderPicker.vue:159
 msgid "Open Google Admin console"
 msgstr "打开 Google 管理控制台"
@@ -6805,6 +7458,10 @@ msgstr "在 Claude 中打开"
 #: shared/src/settings/HeaderLinks.vue:26
 msgid "Open in new tab"
 msgstr "在新标签页中打开"
+
+#: desk/src/components/conditions-filter/CFCondition.vue:90
+msgid "Open nested conditions"
+msgstr "打开嵌套条件"
 
 #: desk/src/components/modals/ShortcutsModal.vue:99
 msgid "Open reply box"
@@ -6851,6 +7508,10 @@ msgstr "打开已预填此地址的设置表单。"
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:55
 msgid "Optional. The SLA clock stops between break start and break end."
 msgstr "选填。在休息开始至结束期间，SLA 计时将暂停。"
+
+#: desk/src/components/SearchMultiSelect.vue:63
+msgid "Options"
+msgstr "选项"
 
 #: desk/src/components/knowledge-base/CategoryRow.vue:109
 #: shared/src/settings/PinnedList.vue:46
@@ -7180,6 +7841,10 @@ msgstr "请正确配置您的 Exotel 设置"
 msgid "Please configure your Twilio settings correctly"
 msgstr "请正确配置您的 Twilio 设置"
 
+#: desk/src/components/Settings/CloudSettings/CloudPanel.vue:12
+msgid "Please contact support."
+msgstr "请联系技术支持。"
+
 #: desk/src/components/layouts/Sidebar.vue:426
 msgid "Please create a new ticket to proceed with the next step."
 msgstr "请新建一个工单以继续下一步。"
@@ -7212,7 +7877,7 @@ msgid "Please fill all required fields for Exotel"
 msgstr "请填写 Exotel 的所有必填字段"
 
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:229
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:205
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:206
 msgid "Please fill all required fields for Twilio"
 msgstr "请填写 Twilio 的所有必填字段"
 
@@ -7224,9 +7889,25 @@ msgstr "请修正表单中的错误"
 msgid "Please provide saved_reply_id"
 msgstr "请提供 saved_reply_id"
 
+#: desk/src/components/Settings/FieldDependency/FieldDependencyValueSelection.vue:123
+msgid "Please select a child field first"
+msgstr "请先选择子字段"
+
+#: desk/src/components/Settings/FieldDependency/FieldDependencyValueSelection.vue:61
+msgid "Please select a parent field first"
+msgstr "请先选择父字段"
+
+#: desk/src/components/Settings/FieldDependency/FieldDependencyValueSelection.vue:130
+msgid "Please select a parent value first"
+msgstr "请先选择父字段值"
+
 #: desk/src/components/Settings/General/General.vue:170
 msgid "Please select at least one restriction option for teams in the settings."
 msgstr "请在设置中为团队至少选择一项限制选项。"
+
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:69
+msgid "Please select start and end date first"
+msgstr "请先选择开始和结束日期"
 
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.py:43
 msgid "Please select weekly off day"
@@ -7349,6 +8030,8 @@ msgstr "优先级"
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRulesListView.vue⁩:30
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:52
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:53
+#: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:10
+#: desk/src/components/Settings/Sla/SlaPriorityList.vue:142
 #: desk/src/components/customer/TicketsTab.vue:220
 #: desk/src/components/customer/TicketsTab.vue:253
 #: desk/src/pages/SearchAgent.vue:68 desk/src/pages/SearchAgent.vue:69
@@ -7382,7 +8065,7 @@ msgstr "优先级{0}已重复。"
 msgid "Private"
 msgstr "私有"
 
-#: desk/src/components/layouts/AppSidebar.vue:257
+#: desk/src/components/layouts/AppSidebar.vue:267
 #: desk/src/pages/ticket/Tickets.vue:336
 msgid "Private Views"
 msgstr "私有视图"
@@ -7447,7 +8130,7 @@ msgstr "项目"
 msgid "Public"
 msgstr "公开"
 
-#: desk/src/components/layouts/AppSidebar.vue:250
+#: desk/src/components/layouts/AppSidebar.vue:260
 #: desk/src/pages/ticket/Tickets.vue:351
 msgid "Public Views"
 msgstr "公开视图"
@@ -7529,6 +8212,7 @@ msgstr "已评分工单"
 
 #. Label of the feedback_rating (Rating) field in DocType 'HD Ticket'
 #. Label of the rating (Rating) field in DocType 'HD Ticket Feedback Option'
+#: desk/src/components/ticket/TicketFeedback.vue:4
 #: desk/src/pages/home/components/RecentFeedback.vue:313
 #: helpdesk/api/dashboard.py:429
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:406
@@ -7582,6 +8266,7 @@ msgstr "近期控制台错误"
 msgid "Recent Console Warnings"
 msgstr "近期控制台警告"
 
+#: desk/src/components/ticket-agent/TicketContactTab.vue:170
 #: desk/src/components/ticket-agent/TicketDetailsTab.vue:289
 #: desk/src/pages/home/components/PendingTickets.vue:228
 #: desk/src/pages/setup/SetupPreviewDesk.vue:586
@@ -7597,13 +8282,13 @@ msgstr "最近查看"
 msgid "Record Calls"
 msgstr "录制通话"
 
-#: desk/src/components/Settings/Holiday/HolidayView.vue:114
+#: desk/src/components/Settings/Holiday/HolidayView.vue:113
 msgid "Recurring Holidays"
 msgstr "周期性节假日"
 
 #. Label of the recurring_holidays (JSON) field in DocType 'HD Service Holiday
 #. List'
-#: desk/src/components/Settings/Holiday/HolidayView.vue:180
+#: desk/src/components/Settings/Holiday/HolidayView.vue:179
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:121
 msgid "Recurring holidays"
 msgstr "重复假日"
@@ -7633,6 +8318,7 @@ msgstr "参考工单"
 msgid "References"
 msgstr "参考"
 
+#: desk/src/components/view-controls/Reload.vue:2
 #: desk/src/pages/home/Home.vue:11
 msgid "Refresh"
 msgstr "刷新"
@@ -7661,6 +8347,7 @@ msgstr "远程提交标识"
 #: desk/src/components/Settings/General/components/LogoUpload.vue:51
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:79
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:80
+#: desk/src/components/conditions-filter/CFCondition.vue:192
 #: desk/src/components/contact/ContactInputRow.vue:45
 #: desk/src/components/contact/ContactInputRow.vue:50
 #: desk/src/pages/setup/SetupTeamStep.vue:79
@@ -7703,6 +8390,10 @@ msgstr "移除筛选条件"
 #: studio/helpdesk/components/settings/PortalMemberList.vue:301
 msgid "Remove from organization"
 msgstr "从组织中移除"
+
+#: desk/src/components/conditions-filter/CFCondition.vue:202
+msgid "Remove group"
+msgstr "移除条件组"
 
 #: desk/src/components/ImageAvatar.vue:25
 #: shared/src/settings/BannerPicker.vue:65
@@ -7762,6 +8453,10 @@ msgstr "重命名 (Ctrl + ⏎)"
 msgid "Rename (⌘ + ⏎)"
 msgstr "重命名 (⌘ + ⏎)"
 
+#: desk/src/components/ticket-agent/TicketSubjectModal.vue:2
+msgid "Rename Subject"
+msgstr "重命名主题"
+
 #: desk/src/components/Settings/Teams/RenameTeamModal.vue:63
 msgid "Rename team"
 msgstr "重命名团队"
@@ -7778,6 +8473,11 @@ msgstr "由 {0} 重新开启"
 #: desk/src/components/notifications/NotificationFilters.vue:35
 msgid "Reopened tickets"
 msgstr "重新开启的工单"
+
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:82
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:187
+msgid "Repetition"
+msgstr "重复频率"
 
 #: desk/src/components/EmailEditor.vue:446
 msgid "Replace"
@@ -7807,6 +8507,7 @@ msgstr "替换为图标..."
 msgid "Replied"
 msgstr "已回复"
 
+#: desk/src/components/CommunicationArea.vue:10
 #: desk/src/components/ticket-agent/BulkReplyModal.vue:2
 #: desk/src/components/ticket-agent/timeline/TicketTimeline.vue:49
 #: desk/src/pages/setup/SetupPreviewDesk.vue:396
@@ -7876,6 +8577,10 @@ msgstr "重新发送邀请"
 msgid "Reset"
 msgstr "重置"
 
+#: desk/src/components/view-controls/ColumnSettings.vue:80
+msgid "Reset Changes"
+msgstr "重置更改"
+
 #: desk/src/components/Settings/EmailNotifications/Notification.vue:75
 #: desk/src/components/Settings/General/components/TicketSettings.vue:252
 msgid "Reset Content"
@@ -7912,9 +8617,11 @@ msgstr "调整编辑器大小"
 
 #. Label of the resolution_tab (Tab Break) field in DocType 'HD Ticket'
 #: desk/src/components/customer/TicketsTab.vue:229
+#: desk/src/components/ticket-agent/TicketSLA.vue:78
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:608
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:645
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:727
+#: desk/src/components/ticket/TicketAgentDetails.vue:154
 #: desk/src/pages/setup/SetupPreviewDesk.vue:502
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:422
 #: studio/helpdesk/composables/useTicketDetails.ts:117
@@ -7965,6 +8672,12 @@ msgstr "即将达到解决期限"
 msgid "Resolution overdue"
 msgstr "已超解决期限"
 
+#: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:39
+#: desk/src/components/Settings/Sla/SlaPriorityList.vue:157
+#: desk/src/components/Settings/Sla/SlaPriorityList.vue:162
+msgid "Resolution time"
+msgstr "解决时限"
+
 #. Option for the 'Category' (Select) field in DocType 'HD Ticket Status'
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:726
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.json:61
@@ -7975,9 +8688,17 @@ msgstr "已解决"
 msgid "Resolved late"
 msgstr "逾期解决"
 
+#: desk/src/components/ticket-agent/TicketSLA.vue:81
+msgid "Resolved on"
+msgstr "解决时间"
+
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:303
 msgid "Responded late"
 msgstr "逾期响应"
+
+#: desk/src/components/ticket-agent/TicketSLA.vue:75
+msgid "Responded on"
+msgstr "响应时间"
 
 #. Label of the response_tab (Tab Break) field in DocType 'HD Ticket'
 #: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:89
@@ -7999,7 +8720,7 @@ msgstr "第{1}行优先级{0}的响应时间不能超过解决时间"
 
 #. Label of the response_and_resolution_time_section (Section Break) field in
 #. DocType 'HD Service Level Agreement'
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:206
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:205
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.json:80
 msgid "Response and Resolution"
 msgstr "响应与解决方案"
@@ -8007,6 +8728,10 @@ msgstr "响应与解决方案"
 #: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:428
 msgid "Response is required"
 msgstr "请填写回复内容"
+
+#: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:16
+msgid "Response time"
+msgstr "响应时限"
 
 #: desk/src/pages/knowledge-base/Article.vue:24
 #: desk/src/pages/knowledge-base/Article.vue:250
@@ -8201,7 +8926,7 @@ msgstr "SLA 已逾期 / 最长等待"
 msgid "SLA paused"
 msgstr "SLA 已暂停"
 
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:454
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:453
 msgid "SLA policy created successfully."
 msgstr "SLA 策略创建成功。"
 
@@ -8221,7 +8946,7 @@ msgstr "SLA 策略名称为必填项。"
 msgid "SLA policy status updated successfully."
 msgstr "SLA 策略状态更新成功。"
 
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:489
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:488
 msgid "SLA policy updated successfully."
 msgstr "SLA 策略更新成功。"
 
@@ -8238,6 +8963,9 @@ msgstr "SSO 登录循环跳回登录页面"
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:214
+#: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:39
+#: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:111
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:74
 msgid "Saturday"
@@ -8253,6 +8981,7 @@ msgstr "星期六"
 #: desk/src/components/Settings/KnowledgeBase/KnowledgeBase.vue:25
 #: desk/src/components/Settings/Preferences/Preferences.vue:16
 #: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:22
+#: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:85
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:143
 #: desk/src/components/Settings/Sla/SlaPolicyView.vue:25
 #: desk/src/components/Settings/Teams/NewTeam.vue:16
@@ -8344,7 +9073,7 @@ msgstr "脚本"
 #: desk/src/components/Settings/SavedReplies/SavedRepliesList.vue:26
 #: desk/src/components/Settings/Sla/SlaPolicies.vue:41
 #: desk/src/components/Settings/Teams/TeamsList.vue:26
-#: desk/src/components/layouts/AppSidebar.vue:209
+#: desk/src/components/layouts/AppSidebar.vue:219
 #: desk/src/pages/SearchAgent.vue:7
 #: desk/src/pages/setup/SetupPreviewDesk.vue:44
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:327
@@ -8406,7 +9135,7 @@ msgstr "搜索与 {0} 相关的命令"
 msgid "Search country"
 msgstr "搜索国家/地区"
 
-#: shared/src/filter/Filter.vue:120
+#: shared/src/filter/Filter.vue:120 shared/src/filter/FilterFieldList.vue:8
 msgid "Search fields..."
 msgstr "搜索字段..."
 
@@ -8480,6 +9209,10 @@ msgstr "搜索中…"
 msgid "Search…"
 msgstr "搜索…"
 
+#: desk/src/components/frappe-ui/DurationPicker.vue:134
+msgid "Sec"
+msgstr "秒"
+
 #: studio/helpdesk/components/ui/PortalSkeleton.vue:325
 msgid "Security"
 msgstr "安全"
@@ -8508,8 +9241,8 @@ msgstr "单选"
 msgid "Select Category"
 msgstr "选择分类"
 
-#: desk/src/components/Settings/FieldDependency/FieldDependencyCriteria.vue:29
-#: desk/src/components/Settings/FieldDependency/FieldDependencyCriteria.vue:54
+#: desk/src/components/Settings/FieldDependency/FieldDependencyCriteria.vue:35
+#: desk/src/components/Settings/FieldDependency/FieldDependencyCriteria.vue:61
 msgid "Select Child Field values"
 msgstr "选择子字段值"
 
@@ -8522,7 +9255,12 @@ msgstr "选择国家/地区"
 msgid "Select Customer"
 msgstr "选择客户"
 
+#: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:9
+msgid "Select Priority"
+msgstr "选择优先级"
+
 #: desk/src/components/ticket/TicketMergeModal.vue:59
+#: desk/src/components/ticket/TicketMergeModal.vue:93
 msgid "Select Ticket"
 msgstr "选择工单"
 
@@ -8534,7 +9272,7 @@ msgstr "选择“受信任”，点击“继续”，然后在审核界面点击
 msgid "Select a Default Priority."
 msgstr "选择默认优先级。"
 
-#: desk/src/components/view-controls/Filter.vue:423
+#: desk/src/components/view-controls/Filter.vue:424
 msgid "Select a Value"
 msgstr "选择一个值"
 
@@ -8551,7 +9289,7 @@ msgstr "选择操作"
 msgid "Select agents"
 msgstr "选择客服"
 
-#: desk/src/components/view-controls/Filter.vue:424
+#: desk/src/components/view-controls/Filter.vue:425
 msgid "Select an Option"
 msgstr "选择一个选项"
 
@@ -8573,6 +9311,10 @@ msgstr "选择图标..."
 msgid "Select an option"
 msgstr "选择一个选项"
 
+#: desk/src/components/Settings/FieldDependency/FieldDependencyValueSelection.vue:69
+msgid "Select child field value"
+msgstr "选择子字段值"
+
 #: desk/src/components/frappe-ui/PhoneControl/PhoneControl.vue:22
 msgid "Select country"
 msgstr "选择国家/地区"
@@ -8581,9 +9323,17 @@ msgstr "选择国家/地区"
 msgid "Select language"
 msgstr "选择语言"
 
+#: desk/src/components/SearchMultiSelect.vue:40
+msgid "Select options..."
+msgstr "选择选项…"
+
 #: studio/helpdesk/components/settings/PortalOrganizationSwitcher.vue:9
 msgid "Select organizations"
 msgstr "选择组织"
+
+#: desk/src/components/Settings/FieldDependency/FieldDependencyValueSelection.vue:8
+msgid "Select parent field value"
+msgstr "选择父字段值"
 
 #: desk/src/pages/home/components/AvgTimeMetrics.vue:36
 #: desk/src/pages/home/components/RecentFeedback.vue:149
@@ -8602,6 +9352,11 @@ msgstr "选择团队"
 #: desk/src/components/Settings/SavedReplies/components/PreviewDialog.vue:17
 msgid "Select ticket to preview"
 msgstr "选择要预览的工单"
+
+#: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:25
+#: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:48
+msgid "Select time"
+msgstr "选择时间"
 
 #: desk/src/components/TimezoneControl.vue:9
 msgid "Select timezone"
@@ -8715,7 +9470,9 @@ msgstr "服务级别协议 (SLA)"
 msgid "Service Level Name"
 msgstr "服务水平协议名"
 
-#: desk/src/components/view-controls/Filter.vue:418
+#: desk/src/components/conditions-filter/CFCondition.vue:246
+#: desk/src/components/view-controls/Filter.vue:354
+#: desk/src/components/view-controls/Filter.vue:419
 #: shared/src/filter/FilterValueEditor.vue:256
 msgid "Set"
 msgstr "设置"
@@ -8781,6 +9538,10 @@ msgstr "请在第 <u>{0}</u> 行同时设置休息开始和休息结束时间，
 msgid "Set both break start and break end, or neither."
 msgstr "请同时设置休息开始和休息结束时间，或两者都不设置。"
 
+#: desk/src/components/Settings/Sla/Modals/EditResponseResolutionModal.vue:63
+msgid "Set default priority"
+msgstr "设为默认优先级"
+
 #. Label of the knowledge_base_home_page_for_guests (Check) field in DocType
 #. 'HD Settings'
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:257
@@ -8803,7 +9564,7 @@ msgstr "设置状态"
 msgid "Set team"
 msgstr "设置团队"
 
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:258
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:257
 msgid ""
 "Set the default status assigned when a ticket is created, and the status "
 "to apply when a ticket is reopened. If not specified, the default status "
@@ -8830,6 +9591,15 @@ msgstr "手动设置"
 #: desk/src/pages/setup/SetupPreview.vue:663
 msgid "Set up your workspace in a few minutes."
 msgstr "几分钟内完成工作区配置。"
+
+#: desk/src/components/Settings/FieldDependency/FieldDependencyCriteria.vue:8
+msgid "Set visibility and mandatory criteria for the child field"
+msgstr "设置子字段的显示和必填条件"
+
+#: desk/src/components/Settings/FieldDependency/FieldDependencyCriteria.vue:7
+#, python-brace-format
+msgid "Set visibility and mandatory criteria for {0}"
+msgstr "设置 {0} 的显示和必填条件"
 
 #: desk/src/components/knowledge-base/ArticleWeightModal.vue:44
 #: desk/src/pages/knowledge-base/Article.vue:896
@@ -8983,6 +9753,11 @@ msgstr "显示分派给我的工单"
 msgid "Show what your admin needs"
 msgstr "查看管理员所需的操作"
 
+#: desk/src/components/Settings/FieldDependency/FieldDependencyCriteria.vue:20
+#, python-brace-format
+msgid "Show {0} if {1} is set to"
+msgstr "将 {1} 设为以下值时显示 {0}"
+
 #: studio/helpdesk/components/knowledge_base/PortalArticleSidebar.vue:150
 #, python-brace-format
 msgid "Show {0} more"
@@ -9018,6 +9793,7 @@ msgstr "使用 {0} 登录"
 msgid "Signature"
 msgstr "签名"
 
+#: desk/src/components/ticket-agent/TicketContactTab.vue:179
 #: desk/src/components/ticket-agent/TicketDetailsTab.vue:298
 msgid "Similar Tickets"
 msgstr "相似工单"
@@ -9065,11 +9841,11 @@ msgstr "已跳过 {0} 个不再有效的常用回复操作"
 msgid "Skipped {0}: outside working hours."
 msgstr "已跳过 {0}：不在工作时间内。"
 
-#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:619
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:613
 msgid "Some error occurred while renaming assignment rule"
 msgstr "重命名分配规则时发生错误"
 
-#: desk/src/components/Settings/Holiday/HolidayView.vue:401
+#: desk/src/components/Settings/Holiday/HolidayView.vue:400
 msgid "Some error occurred while renaming holiday list"
 msgstr "重命名节假日列表时发生错误"
 
@@ -9077,11 +9853,11 @@ msgstr "重命名节假日列表时发生错误"
 msgid "Some error occurred while renaming saved reply"
 msgstr "重命名常用回复时发生错误"
 
-#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:603
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:597
 msgid "Some error occurred while updating assignment rule"
 msgstr "更新分配规则时发生错误"
 
-#: desk/src/components/Settings/Holiday/HolidayView.vue:391
+#: desk/src/components/Settings/Holiday/HolidayView.vue:390
 msgid "Some error occurred while updating holiday list"
 msgstr "更新节假日列表时发生错误"
 
@@ -9100,6 +9876,7 @@ msgstr "出错了"
 msgid "Sort"
 msgstr "排序"
 
+#: desk/src/components/ticket/TicketAgentDetails.vue:163
 #: desk/src/pages/setup/SetupPreviewDesk.vue:161
 #: desk/src/pages/ticket/MobileTicketAgent.vue:150
 msgid "Source"
@@ -9145,6 +9922,14 @@ msgstr "拆分工单"
 msgid "Split and Merge"
 msgstr "拆分与合并"
 
+#: desk/src/components/ticket/TicketSplitModal.vue:33
+msgid "Split into new ticket"
+msgstr "拆分为新工单"
+
+#: desk/src/components/ticket/TicketSplitModal.vue:2
+msgid "Split ticket"
+msgstr "拆分工单"
+
 #: desk/src/pages/setup/SetupWorkspaceStep.vue:80
 msgid "Square, at least 128 × 128 px. PNG, JPG or SVG."
 msgstr "正方形，至少 128 × 128 px。支持 PNG、JPG 或 SVG 格式。"
@@ -9152,6 +9937,10 @@ msgstr "正方形，至少 128 × 128 px。支持 PNG、JPG 或 SVG 格式。"
 #: helpdesk/api/doc.py:667
 msgid "Sr"
 msgstr "序号"
+
+#: desk/src/components/ViewBreadcrumbs.vue:49
+msgid "Standard"
+msgstr "标准"
 
 #: helpdesk/helpdesk/doctype/hd_form_script/hd_form_script.js:9
 msgid "Standard Form Scripts can't be modified, duplicate the script instead."
@@ -9181,6 +9970,7 @@ msgid "Start now"
 msgstr "立即开始"
 
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:58
+#: desk/src/components/Settings/Sla/SlaWorkDaysList.vue:101
 msgid "Start time"
 msgstr "开始时间"
 
@@ -9228,7 +10018,7 @@ msgstr "状态类别"
 
 #. Label of the status_details (Section Break) field in DocType 'HD Service
 #. Level Agreement'
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:254
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:253
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.json:132
 msgid "Status Details"
 msgstr "状态信息"
@@ -9302,6 +10092,11 @@ msgstr "强度："
 msgid "Subcategory name"
 msgstr "子分类名称"
 
+#: desk/src/components/Settings/Telephony/ExotelSettings.vue:100
+#: desk/src/components/Settings/Telephony/ExotelSettings.vue:103
+msgid "Subdomain"
+msgstr "子域名"
+
 #. Label of the subject (Data) field in DocType 'HD Ticket'
 #. Label of a field in the tickets Web Form
 #: desk/src/components/customer/TicketsTab.vue:218
@@ -9339,6 +10134,9 @@ msgstr "概要"
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:218
+#: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:43
+#: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:112
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:74
 msgid "Sunday"
@@ -9435,6 +10233,7 @@ msgid "Synonyms"
 msgstr "同义词"
 
 #. Label of the is_system (Check) field in DocType 'HD Ticket Type'
+#: desk/src/components/Settings/Preferences/components/ThemeSwitcher.vue:160
 #: helpdesk/helpdesk/doctype/hd_ticket_type/hd_ticket_type.json:35
 #: studio/helpdesk/stores/settings/index.ts:41
 msgid "System"
@@ -9484,7 +10283,7 @@ msgstr "无法删除系统类型"
 msgid "Tag"
 msgstr "标签"
 
-#: helpdesk/api/dashboard_tags.py:74
+#: desk/src/pages/dashboard/Dashboard.vue:318 helpdesk/api/dashboard_tags.py:74
 msgid "Tag Trend"
 msgstr "标签趋势"
 
@@ -9503,6 +10302,7 @@ msgstr "不能同时添加和移除标签 {0}"
 
 #: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:118
 #: desk/src/components/command-palette/ticketCommands.ts:103
+#: desk/src/components/ticket-agent/TicketDetailsTab.vue:63
 #: desk/src/pages/setup/SetupPreviewDesk.vue:575
 msgid "Tags"
 msgstr "标签"
@@ -9611,7 +10411,7 @@ msgstr "电话系统"
 
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:274
 #: desk/src/components/Settings/Telephony/Telephony.vue:245
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:234
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:235
 msgid "Telephony settings updated successfully."
 msgstr "电话集成设置更新成功。"
 
@@ -9717,6 +10517,10 @@ msgstr "在{0}这个节日之间不在开始日期和结束日期之间"
 #, python-brace-format
 msgid "The invitation sent to {0} will no longer be usable."
 msgstr "发送给 {0} 的邀请将不再有效。"
+
+#: desk/src/pages/dashboard/Dashboard.vue:315
+msgid "The most used tags will be ranked here once tickets are tagged."
+msgstr "为工单添加标签后，此处将按使用次数排列标签。"
 
 #: desk/src/components/Settings/General/components/TicketSettings.vue:187
 msgid "The number of days must be 1 or more"
@@ -9830,6 +10634,26 @@ msgstr "此分派规则关联到团队 {0}。</br>用户 {1} 已添加到该分�
 msgid "This Helpdesk link is unavailable. Open a new link from My Feedback."
 msgstr "此 Helpdesk 链接已失效。请从「我的反馈」重新打开工单。"
 
+#: desk/src/components/view-controls/Filter.vue:653
+#: shared/src/filter/filter.ts:403
+msgid "This Month"
+msgstr "本月"
+
+#: desk/src/components/view-controls/Filter.vue:654
+#: shared/src/filter/filter.ts:404
+msgid "This Quarter"
+msgstr "本季度"
+
+#: desk/src/components/view-controls/Filter.vue:652
+#: shared/src/filter/filter.ts:402
+msgid "This Week"
+msgstr "本周"
+
+#: desk/src/components/view-controls/Filter.vue:655
+#: shared/src/filter/filter.ts:405
+msgid "This Year"
+msgstr "今年"
+
 #: desk/src/components/ticket/TicketMergeModal.vue:83
 #: desk/src/components/ticket/TicketSplitModal.vue:24
 msgid "This action is irreversible."
@@ -9900,6 +10724,19 @@ msgid ""
 "ticket creation, status updates, or notifications."
 msgstr "此字段用于跳过工单的邮件相关工作流。若勾选此字段，将不会发送与工单相关的邮件，如新工单创建、状态更新或通知。"
 
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:136
+msgid ""
+"This interface cannot use the conditions created in Desk for this SLA. "
+"Recreate them here to manage or add conditions."
+msgstr "此界面无法使用在工作台中为此 SLA 创建的条件。如需管理或添加条件，请在此处重新创建。"
+
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:168
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:246
+msgid ""
+"This interface cannot use the conditions created in Desk for this rule. "
+"Recreate them here to manage or add conditions."
+msgstr "此界面无法使用在工作台中为此规则创建的条件。如需管理或添加条件，请在此处重新创建。"
+
 #: helpdesk/api/customer.py:323
 msgid "This invitation does not belong to your organization"
 msgstr "此邀请不属于您的组织"
@@ -9962,6 +10799,9 @@ msgstr "此工作日已存在"
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:206
+#: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:31
+#: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:109
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:74
 msgid "Thursday"
@@ -10086,7 +10926,7 @@ msgstr "工单摘要"
 msgid "Ticket Timeline"
 msgstr "工单时间线"
 
-#: helpdesk/api/dashboard.py:341
+#: desk/src/pages/dashboard/Dashboard.vue:283 helpdesk/api/dashboard.py:341
 msgid "Ticket Trend"
 msgstr "工单趋势"
 
@@ -10161,11 +11001,19 @@ msgstr "工单未找到"
 msgid "Ticket not found for the provided key."
 msgstr "未找到对应提供密钥的工单。"
 
+#: desk/src/pages/dashboard/Dashboard.vue:305
+msgid "Ticket priorities will be reflected here once assigned."
+msgstr "给工单设置优先级后，此处将显示优先级分布。"
+
 #. Label of the raised_outside_working_hours (Check) field in DocType 'HD
 #. Ticket'
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:558
 msgid "Ticket raised outside working hours"
 msgstr "在工作时间之外提交的工单"
+
+#: desk/src/components/Settings/Sla/SlaStatusList.vue:12
+msgid "Ticket reopen status"
+msgstr "工单重开状态"
 
 #: desk/src/components/ticket/TicketSplitModal.vue:79
 msgid "Ticket split successfully."
@@ -10178,6 +11026,10 @@ msgstr "工单状态"
 #: desk/src/components/ticket/TicketMergeModal.vue:195
 msgid "Ticket to merged with is required"
 msgstr "必须选择要合并到的目标工单"
+
+#: desk/src/pages/dashboard/Dashboard.vue:285
+msgid "Ticket trends will appear here once tickets are created."
+msgstr "创建工单后，此处将显示工单趋势。"
 
 #: desk/src/composables/useTicket.ts:57
 #: studio/helpdesk/studio_page/ticket/ticket.ts:54
@@ -10205,6 +11057,7 @@ msgstr "工单搜索分析"
 #: desk/src/pages/setup/SetupPreviewDesk.vue:336
 #: desk/src/pages/setup/SetupPreviewDesk.vue:629
 #: desk/src/pages/ticket/MobileTicketAgent.vue:493
+#: desk/src/pages/ticket/TicketBreadcrumbs.vue:7
 #: desk/src/pages/ticket/TicketNew.vue:61 desk/src/pages/ticket/Tickets.vue:6
 #: desk/src/pages/ticket/Tickets.vue:417 helpdesk/api/dashboard.py:176
 #: helpdesk/api/dashboard.py:345 helpdesk/api/dashboard_tags.py:50
@@ -10223,19 +11076,22 @@ msgstr "即将超时或已违反 SLA 的工单"
 msgid "Tickets assigned to you in the last 7 days"
 msgstr "最近 7 天分配给您的工单"
 
-#: helpdesk/api/dashboard.py:578
+#: desk/src/pages/dashboard/Dashboard.vue:308 helpdesk/api/dashboard.py:578
 msgid "Tickets by Channel"
 msgstr "按渠道统计工单"
 
-#: helpdesk/api/dashboard.py:544 helpdesk/api/dashboard.py:553
+#: desk/src/pages/dashboard/Dashboard.vue:303 helpdesk/api/dashboard.py:544
+#: helpdesk/api/dashboard.py:553
 msgid "Tickets by Priority"
 msgstr "按优先级统计工单"
 
-#: helpdesk/api/dashboard.py:484 helpdesk/api/dashboard.py:493
+#: desk/src/pages/dashboard/Dashboard.vue:293 helpdesk/api/dashboard.py:484
+#: helpdesk/api/dashboard.py:493
 msgid "Tickets by Team"
 msgstr "按团队统计工单"
 
-#: helpdesk/api/dashboard.py:514 helpdesk/api/dashboard.py:523
+#: desk/src/pages/dashboard/Dashboard.vue:298 helpdesk/api/dashboard.py:514
+#: helpdesk/api/dashboard.py:523
 msgid "Tickets by Type"
 msgstr "按类型统计工单"
 
@@ -10259,6 +11115,18 @@ msgstr "等待您回复的工单"
 msgid "Tickets will arrive shortly. You can proceed with the setup."
 msgstr "工单即将送达，您可以继续进行设置。"
 
+#: desk/src/pages/dashboard/Dashboard.vue:300
+msgid "Tickets will be categorized by type once created."
+msgstr "创建工单后，此处将按工单类型分组。"
+
+#: desk/src/pages/dashboard/Dashboard.vue:310
+msgid "Tickets will be grouped by channel once received."
+msgstr "收到工单后，此处将按渠道分组。"
+
+#: desk/src/pages/dashboard/Dashboard.vue:295
+msgid "Tickets will be grouped by team once available."
+msgstr "分派工单后，此处将按团队分组。"
+
 #: desk/src/components/ticket-agent/TicketDetailsTab.vue:299
 msgid "Tickets with similar queries"
 msgstr "相似问题的工单"
@@ -10278,6 +11146,11 @@ msgstr "SLA 计时暂停期间的挂起时长"
 #: studio/helpdesk/stores/settings/index.ts:47
 msgid "Timeline"
 msgstr "时间线"
+
+#: desk/src/components/view-controls/Filter.vue:326
+#: shared/src/filter/filter.ts:271
+msgid "Timespan"
+msgstr "时间范围"
 
 #: desk/src/components/Settings/Preferences/components/LanguageTimezoneSetting.vue:26
 #: desk/src/components/contact/EditContactDialog.vue:109
@@ -10327,8 +11200,8 @@ msgstr "结束日期"
 msgid "To Date cannot be before From Date"
 msgstr "到日期不能早于日期"
 
-#: desk/src/components/Settings/Holiday/HolidayView.vue:92
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:184
+#: desk/src/components/Settings/Holiday/HolidayView.vue:91
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:183
 msgid "To date"
 msgstr "结束日期"
 
@@ -10336,10 +11209,13 @@ msgstr "结束日期"
 msgid "To is required"
 msgstr "必须填写被叫号码"
 
+#: desk/src/components/Settings/Holiday/HolidaysCalendarView.vue:45
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:398
+#: desk/src/components/view-controls/Filter.vue:649
 #: desk/src/pages/dashboard/Dashboard.vue:537
 #: desk/src/pages/dashboard/Dashboard.vue:539
 #: desk/src/stores/statusExpiry.ts:28 desk/src/stores/statusExpiry.ts:29
+#: shared/src/filter/filter.ts:390
 #: studio/helpdesk/composables/useChatRows.ts:42
 msgid "Today"
 msgstr "今天"
@@ -10353,7 +11229,9 @@ msgstr "今天 10:42"
 msgid "Toggle theme"
 msgstr "切换主题"
 
-#: desk/src/stores/statusExpiry.ts:52 shared/src/utils.ts:101
+#: desk/src/components/view-controls/Filter.vue:650
+#: desk/src/stores/statusExpiry.ts:52 shared/src/filter/filter.ts:392
+#: shared/src/utils.ts:101
 msgid "Tomorrow"
 msgstr "明天"
 
@@ -10369,7 +11247,7 @@ msgstr "置顶文章数量过多"
 msgid "Top Result"
 msgstr "置顶结果"
 
-#: helpdesk/api/dashboard_tags.py:45
+#: desk/src/pages/dashboard/Dashboard.vue:313 helpdesk/api/dashboard_tags.py:45
 msgid "Top Tags"
 msgstr "热门标签"
 
@@ -10411,6 +11289,11 @@ msgstr "按团队统计的工单总数"
 msgid "Total tickets by type"
 msgstr "按类型统计的工单总数"
 
+#: desk/src/components/Settings/Agents.vue:93
+msgid "Try a different search or filter."
+msgstr "请尝试其他搜索词或筛选条件。"
+
+#: desk/src/components/Settings/Teams/TeamsList.vue:113
 #: studio/helpdesk/components/settings/PortalOrganizationList.vue:141
 msgid "Try a different search."
 msgstr "请尝试其他搜索条件。"
@@ -10426,10 +11309,17 @@ msgstr "请尝试其他关键词，或向我们的团队提问。"
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:198
+#: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:23
+#: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:107
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:74
 msgid "Tuesday"
 msgstr "星期二"
+
+#: desk/src/components/conditions-filter/CFCondition.vue:173
+msgid "Turn into a group"
+msgstr "转换为条件组"
 
 #: desk/src/pages/setup/SetupProviderPicker.vue:349
 msgid ""
@@ -10441,10 +11331,22 @@ msgstr "请在您的 Google 账户中开启两步验证，然后创建一个 16 
 msgid "Turning emails into tickets…"
 msgstr "正在将邮件转换为工单…"
 
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:69
+msgid "TwiML App Name"
+msgstr "TwiML 应用名称"
+
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:88
+msgid "TwiML App SID"
+msgstr "TwiML 应用 SID"
+
 #: desk/src/components/Settings/Telephony/Telephony.vue:72
 #: desk/src/components/Settings/Telephony/TwilioSettings.vue:4
 msgid "Twilio"
 msgstr "Twilio"
+
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:97
+msgid "Twilio number"
+msgstr "Twilio 号码"
 
 #. Label of the type (Select) field in DocType 'HD Field Layout'
 #. Label of the notification_type (Select) field in DocType 'HD Notification'
@@ -10458,6 +11360,10 @@ msgstr "Twilio"
 #: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:28
 msgid "Type"
 msgstr "类型"
+
+#: desk/src/components/Settings/Teams/components/AgentSelector.vue:38
+msgid "Type agent name or email"
+msgstr "输入客服人员姓名或电子邮箱"
 
 #: desk/src/components/customer/InviteContactDialog.vue:19
 msgid "Type an email address"
@@ -10489,7 +11395,7 @@ msgstr "UTM 来源"
 msgid "Unable to send email. Please setup default outgoing email account."
 msgstr "无法发送邮件，请先设置默认发件邮件账户。"
 
-#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:197
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:194
 msgid "Unassignment Condition"
 msgstr "取消分派条件"
 
@@ -10509,6 +11415,10 @@ msgstr "不可用"
 #: desk/src/components/layouts/Sidebar.vue:355
 msgid "Understanding ticket view"
 msgstr "了解工单视图"
+
+#: desk/src/components/conditions-filter/CFCondition.vue:183
+msgid "Ungroup conditions"
+msgstr "取消条件分组"
 
 #: helpdesk/api/banners.py:47
 #, python-brace-format
@@ -10555,17 +11465,17 @@ msgid "Unsaved"
 msgstr "未保存"
 
 #: ⁨desk/src/components/Settings/Assignment Rules/AssigneeSearch.vue⁩:164
-#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:451
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:445
 #: desk/src/components/Settings/EmailNotifications/Notification.vue:87
 #: desk/src/components/Settings/FieldDependency/FieldDependency.vue:70
-#: desk/src/components/Settings/Holiday/HolidayView.vue:192
+#: desk/src/components/Settings/Holiday/HolidayView.vue:191
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:263
 #: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:300
 #: desk/src/components/Settings/SettingsModal.vue:77
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:382
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:381
 #: desk/src/components/Settings/Teams/NewTeam.vue:108
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:207
-#: desk/src/components/Settings/Telephony/TwilioSettings.vue:184
+#: desk/src/components/Settings/Telephony/TwilioSettings.vue:185
 #: shared/src/settings/PinnedListDialog.vue:352
 #: studio/helpdesk/stores/settings/index.ts:62
 msgid "Unsaved changes"
@@ -10593,9 +11503,14 @@ msgid ""
 msgstr "最多可将 {0} 篇置顶文章按此顺序作为精选文章显示在您的知识库首页。"
 
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:12
+#: desk/src/components/view-controls/ColumnSettings.vue:132
 #: shared/src/ChangePasswordModal.vue:59
 msgid "Update"
 msgstr "更新"
+
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:130
+msgid "Update Holiday"
+msgstr "更新节假日"
 
 #: desk/src/pages/knowledge-base/Article.vue:270
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:67
@@ -10680,6 +11595,10 @@ msgstr "紧急"
 msgid "Use knowledge base as customer home"
 msgstr "将知识库设为客户首页"
 
+#: desk/src/components/EmptyState.vue:117
+msgid "Use the Create button to add an item."
+msgstr "点击“创建”添加项目。"
+
 #: desk/src/pages/setup/SetupPasswordStep.vue:10
 msgid "Use this password to log in to"
 msgstr "使用此密码登录到"
@@ -10725,8 +11644,8 @@ msgstr "用户"
 
 #. Label of the agreement_details_section (Section Break) field in DocType 'HD
 #. Service Level Agreement'
-#: desk/src/components/Settings/Holiday/HolidayView.vue:63
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:159
+#: desk/src/components/Settings/Holiday/HolidayView.vue:62
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:158
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.json:61
 msgid "Valid From"
 msgstr "生效日期"
@@ -10775,6 +11694,10 @@ msgstr "视图已创建"
 #: studio/helpdesk/stores/views.ts:211
 msgid "View deleted"
 msgstr "视图已删除"
+
+#: desk/src/components/DocumentationButton.vue:2
+msgid "View documentation"
+msgstr "查看文档"
 
 #: studio/helpdesk/stores/settings/organization.ts:50
 msgid "View the organizations you belong to and their members."
@@ -10850,6 +11773,11 @@ msgstr "这篇文章对您有帮助吗？"
 msgid "We have changed how customer portal permissions work"
 msgstr "我们调整了客户门户权限的工作方式"
 
+#: desk/src/components/Settings/Telephony/ExotelSettings.vue:72
+#: desk/src/components/Settings/Telephony/ExotelSettings.vue:75
+msgid "Webhook Verify Token"
+msgstr "Webhook 验证令牌"
+
 #: desk/src/pages/setup/SetupPreviewDesk.vue:708
 msgid "Webhook retries keep failing"
 msgstr "Webhook 重试持续失败"
@@ -10857,6 +11785,9 @@ msgstr "Webhook 重试持续失败"
 #. Option for the 'Workday' (Select) field in DocType 'HD Service Day'
 #. Option for the 'Weekly Off' (Select) field in DocType 'HD Service Holiday
 #. List'
+#: desk/src/components/Settings/Holiday/RecurringHolidaysList.vue:202
+#: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:27
+#: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:108
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:74
 msgid "Wednesday"
@@ -10944,6 +11875,10 @@ msgid ""
 "means unranked, and is applied last."
 msgstr "当匹配多条策略时，优先应用序号较小的策略。0 表示未排序，将最后应用。"
 
+#: desk/src/components/conditions-filter/CFCondition.vue:20
+msgid "Where"
+msgstr "条件"
+
 #. Description of the 'Entry Point' (Select) field in DocType 'HD Ticket'
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:446
 msgid ""
@@ -10957,6 +11892,10 @@ msgid ""
 msgstr ""
 "客户在门户提交此工单时的入口来源；非门户提交的工单此项为空。\n"
 "<ul><li><b>文章</b>：文章页面</li><li><b>搜索</b>：知识库搜索</li><li><b>工单列表</b>：其工单列表</li><li><b>已关闭工单</b>：无法回复的已关闭工单</li><li><b>直接访问</b>：无来源的新建工单页面</li><li><b>外部链接</b>：来自其他网站的链接</li></ul>"
+
+#: desk/src/components/view-controls/ColumnSettings.vue:115
+msgid "Width"
+msgstr "宽度"
 
 #: desk/src/pages/setup/SetupEmailStep.vue:222
 msgid ""
@@ -11039,7 +11978,8 @@ msgstr "每年"
 msgid "Yellow"
 msgstr "黄色"
 
-#: desk/src/components/view-controls/Filter.vue:422
+#: desk/src/components/TicketField.vue:207 desk/src/components/UniInput.vue:111
+#: desk/src/components/view-controls/Filter.vue:423
 #: desk/src/pages/project/Projects.vue:49
 msgid "Yes"
 msgstr "是"
@@ -11048,7 +11988,9 @@ msgstr "是"
 msgid "Yes, it was helpful"
 msgstr "是的，很有帮助"
 
-#: shared/src/utils.ts:115 studio/helpdesk/composables/useChatRows.ts:43
+#: desk/src/components/view-controls/Filter.vue:648
+#: shared/src/filter/filter.ts:391 shared/src/utils.ts:115
+#: studio/helpdesk/composables/useChatRows.ts:43
 msgid "Yesterday"
 msgstr "昨天"
 
@@ -11246,7 +12188,7 @@ msgstr "您的邮箱已连接，并且已邀请 {0} 位客服。"
 msgid "Your mailbox is connected. New emails will arrive as tickets."
 msgstr "您的邮箱已连接。新邮件将自动生成工单。"
 
-#: desk/src/components/Settings/Sla/SlaPolicyView.vue:422
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:421
 msgid "Your old conditions will be overwritten. Are you sure you want to save?"
 msgstr "原有条件将被覆盖，确定要保存吗？"
 
@@ -11300,6 +12242,10 @@ msgstr "负责人列表"
 msgid "average"
 msgstr "平均值"
 
+#: shared/src/filter/filter.ts:329
+msgid "between"
+msgstr "介于"
+
 #: desk/src/components/banners/CustomerPortalPermissionBanner.vue:24
 msgid "can see every ticket of their company and manage its contacts."
 msgstr "可查看其公司下的所有工单并管理联系人。"
@@ -11311,6 +12257,10 @@ msgstr "工单重新开启时恢复计时"
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:621
 msgid "clock stopped"
 msgstr "计时已停止"
+
+#: shared/src/filter/filter.ts:324
+msgid "contains"
+msgstr "包含"
 
 #: desk/src/composables/useView.ts:416
 msgid "created"
@@ -11332,6 +12282,10 @@ msgstr "已删除"
 #: desk/src/components/banners/CustomerPortalPermissionBanner.vue:30
 msgid "documentation"
 msgstr "文档"
+
+#: shared/src/filter/filter.ts:325
+msgid "doesn't contain"
+msgstr "不包含"
 
 #: studio/helpdesk/components/ticket/PortalAttachments.vue:103
 msgid "drop, browse or"
@@ -11357,6 +12311,14 @@ msgstr "（从本封邮件起）都将移至新工单。"
 #: desk/src/pages/home/components/RecentFeedback.vue:479
 msgid "good"
 msgstr "良好"
+
+#: shared/src/filter/filter.ts:331
+msgid "greater than"
+msgstr "大于"
+
+#: shared/src/filter/filter.ts:333
+msgid "greater than or equal to"
+msgstr "大于或等于"
 
 #. Option for the 'Type' (Select) field in DocType 'HD View'
 #: helpdesk/helpdesk/doctype/hd_view/hd_view.json:69
@@ -11393,8 +12355,17 @@ msgstr "https://example.com/contact"
 
 #: desk/src/components/ticket-agent/TicketSLA.vue:89
 #: desk/src/pages/knowledge-base/NewArticle.vue:15
+#: shared/src/filter/filter.ts:326 shared/src/filter/filter.ts:330
 msgid "in"
 msgstr "包括"
+
+#: shared/src/filter/filter.ts:322 shared/src/filter/filter.ts:328
+msgid "is"
+msgstr "等于"
+
+#: shared/src/filter/filter.ts:323
+msgid "is not"
+msgstr "不等于"
 
 #: desk/src/components/ticket/TicketMergeModal.vue:39
 msgid "is_merged === 0"
@@ -11414,6 +12385,14 @@ msgstr "刚刚"
 msgid "kanban"
 msgstr "看板"
 
+#: shared/src/filter/filter.ts:332
+msgid "less than"
+msgstr "小于"
+
+#: shared/src/filter/filter.ts:334
+msgid "less than or equal to"
+msgstr "小于或等于"
+
 #. Option for the 'Type' (Select) field in DocType 'HD View'
 #: helpdesk/helpdesk/doctype/hd_view/hd_view.json:69
 msgid "list"
@@ -11423,6 +12402,10 @@ msgstr "列表"
 msgid "next day"
 msgstr "次日"
 
+#: shared/src/filter/filter.ts:327
+msgid "not in"
+msgstr "不属于"
+
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:312
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:645
 msgid "pending"
@@ -11431,6 +12414,10 @@ msgstr "待处理"
 #: desk/src/pages/home/components/RecentFeedback.vue:483
 msgid "poor"
 msgstr "较差"
+
+#: desk/src/pages/knowledge-base/Article.vue:207
+msgid "published by"
+msgstr "发布者："
 
 #. Option for the 'Color' (Select) field in DocType 'HD Agent Status'
 #: helpdesk/helpdesk/doctype/hd_agent_status/hd_agent_status.json:47
@@ -11482,6 +12469,11 @@ msgstr "通过邮件"
 #: desk/src/components/ticket-agent/TicketContact.vue:33
 msgid "via Portal"
 msgstr "通过门户"
+
+#: desk/src/components/ChartCardBase.vue:37
+#: desk/src/components/ChartCardBase.vue:94
+msgid "vs"
+msgstr "对比"
 
 #: helpdesk/api/dashboard.py:168
 msgid "vs prev. day"
@@ -11562,7 +12554,7 @@ msgstr "已在工单表单中成功向客户隐藏 {0}。如需在 API 层一并
 msgid "{0} articles"
 msgstr "{0} 篇文章"
 
-#: desk/src/utils.ts:572
+#: desk/src/utils.ts:574
 #, python-brace-format
 msgid ""
 "{0} articles are linked to tickets. Archive them to keep the links, or "

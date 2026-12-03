@@ -10160,3 +10160,23 @@ msgstr ""
 #: helpdesk/helpdesk/doctype/hd_project/hd_project.py:15 helpdesk/helpdesk/doctype/hd_project/hd_project.py:35
 msgid "This customer already has a project with that name."
 msgstr ""
+
+#: desk/src/pages/project/ProjectDialog.vue:68
+msgid "New Project"
+msgstr ""
+
+#: desk/src/pages/project/ProjectDialog.vue:69
+msgid "Edit Project"
+msgstr ""
+
+#: desk/src/pages/project/Projects.vue:56
+msgid "No projects found"
+msgstr ""
+
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:31
+msgid "Last Modified"
+msgstr ""
+
+#: desk/src/pages/project/Projects.vue:49
+msgid "No"
+msgstr ""

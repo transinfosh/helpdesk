@@ -95,6 +95,11 @@ const portalRoutes = [
     props: true,
   },
   {
+    path: "/projects",
+    name: "ProjectList",
+    component: () => import("@/pages/project/Projects.vue"),
+  },
+  {
     path: "/contacts",
     name: "ContactList",
     component: () => import("@/pages/contact/Contacts.vue"),

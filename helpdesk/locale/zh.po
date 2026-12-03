@@ -6903,3 +6903,27 @@ msgstr "项目编号和旧版项目名称只能填写一项。"
 
 msgid "The default project changed. Reload and try again."
 msgstr "默认项目已更改，请刷新后重试。"
+
+#: desk/src/pages/project/ProjectDialog.vue:68
+msgid "New Project"
+msgstr "新建项目"
+
+#: desk/src/pages/project/ProjectDialog.vue:69
+msgid "Edit Project"
+msgstr "编辑项目"
+
+#: desk/src/pages/project/Projects.vue:56
+msgid "No projects found"
+msgstr "未找到项目"
+
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:31
+msgid "Last Modified"
+msgstr "最后修改时间"
+
+#: desk/src/pages/project/Projects.vue:49
+msgid "Yes"
+msgstr "是"
+
+#: desk/src/pages/project/Projects.vue:49
+msgid "No"
+msgstr "否"

@@ -5,6 +5,37 @@ from frappe.utils import cint
 
 
 class HDProject(Document):
+    @staticmethod
+    def default_list_data():
+        columns = [
+            {
+                "label": _("Project Name"),
+                "key": "title",
+                "type": "Data",
+                "width": "16rem",
+            },
+            {
+                "label": _("Customer"),
+                "key": "customer",
+                "type": "Link",
+                "width": "14rem",
+            },
+            {"label": _("Enabled"), "key": "enabled", "type": "Check", "width": "7rem"},
+            {
+                "label": _("Default"),
+                "key": "is_default",
+                "type": "Check",
+                "width": "7rem",
+            },
+            {
+                "label": _("Last Modified"),
+                "key": "modified",
+                "type": "Datetime",
+                "width": "9rem",
+            },
+        ]
+        return {"columns": columns, "rows": [column["key"] for column in columns]}
+
     def validate(self):
         self.title = (self.title or "").strip()
         if not self.title:

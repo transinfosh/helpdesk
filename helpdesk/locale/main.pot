@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Helpdesk VERSION\n"
 "Report-Msgid-Bugs-To: hello@frappe.io\n"
-"POT-Creation-Date: 2026-11-22 17:56+0000\n"
-"PO-Revision-Date: 2026-11-22 17:56+0000\n"
+"POT-Creation-Date: 2026-12-03 21:59+0806\n"
+"PO-Revision-Date: 2026-12-03 21:59+0806\n"
 "Last-Translator: hello@frappe.io\n"
 "Language-Team: hello@frappe.io\n"
 "MIME-Version: 1.0\n"
@@ -26,17 +26,21 @@ msgstr ""
 msgid "#{0} via Email"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:213
+#: helpdesk/api/dashboard.py:207
 msgid "% SLA Fulfilled"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:218
+#: helpdesk/api/dashboard.py:212
 #, python-format
 msgid "% of tickets created that were resolved within SLA"
 msgstr ""
 
 #: desk/src/components/view-controls/Filter.vue:416
 msgid "%John%"
+msgstr ""
+
+#: desk/src/components/command-palette/commands.ts:189
+msgid "(advanced search)"
 msgstr ""
 
 #: desk/src/pages/SearchAgent.vue:120
@@ -100,7 +104,24 @@ msgid "1 archived article is linked to a ticket. Deleting it removes it from the
 msgstr ""
 
 #: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue:230
+#: studio/helpdesk/studio_page/category/category.ts:22
 msgid "1 article"
+msgstr ""
+
+#: desk/src/utils.ts:569
+msgid "1 article is linked to a ticket. Archive it to keep the link, or delete it and remove it from the ticket."
+msgstr ""
+
+#: shared/src/utils.ts:257
+msgid "1 day"
+msgstr ""
+
+#: desk/src/stores/statusExpiry.ts:25
+msgid "1 hour"
+msgstr ""
+
+#: shared/src/utils.ts:90
+msgid "1 hour ago"
 msgstr ""
 
 #: desk/src/pages/setup/SetupTeamStep.vue:17
@@ -109,6 +130,26 @@ msgstr ""
 
 #: studio/helpdesk/components/settings/PortalOrganizationList.vue:95
 msgid "1 member"
+msgstr ""
+
+#: shared/src/utils.ts:471
+msgid "1 min read"
+msgstr ""
+
+#: shared/src/utils.ts:87
+msgid "1 minute ago"
+msgstr ""
+
+#: studio/helpdesk/studio_page/article/article.ts:33
+msgid "1 minute to read"
+msgstr ""
+
+#: shared/src/utils.ts:252
+msgid "1 month"
+msgstr ""
+
+#: shared/src/utils.ts:123
+msgid "1 month ago"
 msgstr ""
 
 #: helpdesk/notifications.py:49
@@ -127,6 +168,22 @@ msgstr ""
 msgid "1 view"
 msgstr ""
 
+#: shared/src/utils.ts:119
+msgid "1 week ago"
+msgstr ""
+
+#: shared/src/utils.ts:248
+msgid "1 year"
+msgstr ""
+
+#: shared/src/utils.ts:127
+msgid "1 year ago"
+msgstr ""
+
+#: desk/src/composables/contact.ts:455
+msgid "123-456-7890"
+msgstr ""
+
 #: desk/src/pages/setup/SetupPreviewDesk.vue:378
 msgid "2 minutes ago"
 msgstr ""
@@ -136,10 +193,22 @@ msgstr ""
 msgid "3 Months"
 msgstr ""
 
+#: desk/src/stores/statusExpiry.ts:24
+msgid "30 minutes"
+msgstr ""
+
+#: desk/src/stores/statusExpiry.ts:26
+msgid "4 hours"
+msgstr ""
+
 #: desk/src/pages/home/components/AvgTimeMetrics.vue:171
 #: desk/src/pages/home/components/AvgTimeMetrics.vue:177
 #: desk/src/pages/home/components/AvgTimeMetrics.vue:186
 msgid "6 Months"
+msgstr ""
+
+#: desk/src/stores/statusExpiry.ts:66
+msgid "<1m"
 msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.py:118
@@ -171,6 +240,14 @@ msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:48
 msgid "A category with subcategories cannot have a parent"
+msgstr ""
+
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:47
+msgid "A default project must be enabled."
+msgstr ""
+
+#: shared/src/formScripts.ts:98
+msgid "A form script on this page failed to run"
 msgstr ""
 
 #: desk/src/components/knowledge-base/ArticleWeightModal.vue:14
@@ -288,7 +365,7 @@ msgid ""
 msgstr ""
 
 #: desk/src/pages/setup/SetupPreviewDesk.vue:651
-#: desk/src/pages/ticket/MobileTicketAgent.vue:524
+#: desk/src/pages/ticket/MobileTicketAgent.vue:525
 msgid "Activity"
 msgstr ""
 
@@ -383,6 +460,11 @@ msgstr ""
 msgid "Add charts to get started"
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:100
+#: desk/src/components/command-palette/ticketCommands.ts:113
+msgid "Add comment"
+msgstr ""
+
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRulesSection.vue⁩:29
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRulesSection.vue⁩:67
 #: desk/src/components/Settings/Sla/SlaAssignmentConditions.vue:25
@@ -428,6 +510,7 @@ msgstr ""
 msgid "Add recurring holidays such as weekends."
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:88
 #: desk/src/components/modals/ShortcutsModal.vue:91
 msgid "Add tags"
 msgstr ""
@@ -462,27 +545,33 @@ msgid "Additional Information"
 msgstr ""
 
 #. Name of a role
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:131
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:137
 #: helpdesk/helpdesk/doctype/hd_team/hd_team.json:101
 #: helpdesk/helpdesk/doctype/hd_view/hd_view.json:188
 msgid "Administrator"
 msgstr ""
 
+#: desk/src/components/Settings/settingsModal.ts:209
+msgid "Advanced"
+msgstr ""
+
 #. Name of a role
 #. Label of a Link in the Helpdesk Workspace
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:76
 #: desk/src/components/layouts/Sidebar.vue:380
 #: desk/src/pages/dashboard/Dashboard.vue:71
 #: helpdesk/helpdesk/doctype/hd_agent/hd_agent.json:98
 #: helpdesk/helpdesk/doctype/hd_agent_status/hd_agent_status.json:98
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:167
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.json:127
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:167
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:173
 #: helpdesk/helpdesk/doctype/hd_field_layout/hd_field_layout.json:104
 #: helpdesk/helpdesk/doctype/hd_notification/hd_notification.json:111
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:56
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:94
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:664
 #: helpdesk/helpdesk/doctype/hd_team/hd_team.json:89
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:598
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:619
 #: helpdesk/helpdesk/doctype/hd_ticket_activity/hd_ticket_activity.json:56
 #: helpdesk/helpdesk/doctype/hd_ticket_comment/hd_ticket_comment.json:89
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:65
@@ -507,14 +596,15 @@ msgstr ""
 #. Name of a role
 #: helpdesk/helpdesk/doctype/erpnext_hd_settings/erpnext_hd_settings.json:43
 #: helpdesk/helpdesk/doctype/hd_agent_status/hd_agent_status.json:90
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:156
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:162
 #: helpdesk/helpdesk/doctype/hd_field_layout/hd_field_layout.json:91
 #: helpdesk/helpdesk/doctype/hd_form_script/hd_form_script.json:122
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:61
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:106
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:165
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.json:220
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:673
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:610
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:631
 #: helpdesk/helpdesk/doctype/hd_ticket_priority/hd_ticket_priority.json:64
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.json:117
 #: helpdesk/helpdesk/doctype/hd_ticket_template/hd_ticket_template.json:103
@@ -539,6 +629,10 @@ msgstr ""
 msgid "Agent name"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/index.ts:106
+msgid "Agent portal"
+msgstr ""
+
 #: desk/src/components/ticket-agent/analytics/ConversationSummary.vue:58
 msgid "Agent replies"
 msgstr ""
@@ -550,6 +644,7 @@ msgstr ""
 #. Option for the 'Visible to' (Select) field in DocType 'HD Ticket Template
 #. Field'
 #: desk/src/components/Settings/Agents.vue:3
+#: desk/src/components/Settings/settingsModal.ts:109
 #: helpdesk/helpdesk/doctype/hd_ticket_template_field/hd_ticket_template_field.json:38
 msgid "Agents"
 msgstr ""
@@ -653,6 +748,11 @@ msgstr ""
 msgid "Allow users to react to comments with emojis."
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:362
+#, python-brace-format
+msgid "Already assigned to {0}"
+msgstr ""
+
 #: desk/src/pages/setup/SetupTeamStep.vue:23
 msgid "Already sent invites will not be sent again."
 msgstr ""
@@ -694,6 +794,10 @@ msgstr ""
 
 #: desk/src/pages/setup/SetupDoneDialog.vue:158
 msgid "Anything we could improve? (optional)"
+msgstr ""
+
+#: desk/src/components/Settings/settingsModal.ts:100
+msgid "App Settings"
 msgstr ""
 
 #: desk/src/pages/setup/SetupProviderPicker.vue:397
@@ -804,13 +908,18 @@ msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'HD Article'
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:965
-#: helpdesk/api/knowledge_base.py:967
+#: helpdesk/api/knowledge_base.py:966
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:88
 msgid "Archived"
 msgstr ""
 
 #: desk/src/components/Settings/SettingsModal.vue:79
+#: studio/helpdesk/stores/settings/index.ts:63
 msgid "Are you sure you want to change tabs? Unsaved changes will be lost."
+msgstr ""
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:184
+msgid "Are you sure you want to close this ticket?"
 msgstr ""
 
 #: shared/src/settings/PinnedListDialog.vue:353
@@ -830,12 +939,16 @@ msgstr ""
 msgid "Are you sure you want to delete this contact? The contact will be permanently deleted and unlinked from any associated customers and tickets."
 msgstr ""
 
-#: desk/src/pages/customer/Customer.vue:93
+#: desk/src/pages/customer/Customer.vue:98
 msgid "Are you sure you want to delete this customer? The reference to this customer will be removed from all the related tickets."
 msgstr ""
 
 #: desk/src/components/ticket-agent/TicketHeader.vue:197
 msgid "Are you sure you want to delete this ticket? This is an irreversible action and cannot be undone."
+msgstr ""
+
+#: desk/src/composables/useView.ts:297 studio/helpdesk/stores/views.ts:218
+msgid "Are you sure you want to delete this view?"
 msgstr ""
 
 #: desk/src/pages/knowledge-base/Article.vue:153
@@ -879,7 +992,7 @@ msgstr ""
 #. Option for the 'Entry Point' (Select) field in DocType 'HD Ticket'
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:184
 #: helpdesk/helpdesk/doctype/hd_article_feedback/hd_article_feedback.json:32
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:449
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:451
 msgid "Article"
 msgstr ""
 
@@ -973,6 +1086,7 @@ msgstr ""
 msgid "Articles with a higher weight are listed first in their category."
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:75
 #: desk/src/components/ticket-agent/BulkAssignModal.vue:2
 #: desk/src/pages/ticket/Tickets.vue:136
 msgid "Assign"
@@ -982,8 +1096,22 @@ msgstr ""
 msgid "Assign a ticket to an agent"
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:74
+msgid "Assign agent"
+msgstr ""
+
 #: desk/src/components/modals/ShortcutsModal.vue:89
 msgid "Assign ticket"
+msgstr ""
+
+#: desk/src/components/command-palette/ticketCommands.ts:73
+msgid "Assign to"
+msgstr ""
+
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:81
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:82
+#: desk/src/components/command-palette/ticketCommands.ts:167
+msgid "Assign to me"
 msgstr ""
 
 #: desk/src/components/ticket-agent/BulkAssignModal.vue:13
@@ -1000,6 +1128,10 @@ msgstr ""
 #: helpdesk/helpdesk/report/ticket_analytics/ticket_analytics.js:62
 #: helpdesk/helpdesk/report/ticket_summary/ticket_summary.js:49
 msgid "Assigned To"
+msgstr ""
+
+#: studio/helpdesk/composables/useTicketDetails.ts:86
+msgid "Assigned to agent"
 msgstr ""
 
 #: desk/src/components/ticket-agent/BulkAssignModal.vue:53
@@ -1020,11 +1152,13 @@ msgstr ""
 msgid "Assignees"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:374
 #: desk/src/components/ticket-agent/AssignTo.vue:617
 msgid "Assignees updated successfully."
 msgstr ""
 
 #. Option for the 'Type' (Select) field in DocType 'HD Notification'
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:117
 #: helpdesk/helpdesk/doctype/hd_notification/hd_notification.json:43
 msgid "Assignment"
 msgstr ""
@@ -1050,6 +1184,7 @@ msgstr ""
 #. Label of the assignment_rules_section (Section Break) field in DocType 'HD
 #. Settings'
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRulesList.vue⁩:5
+#: desk/src/components/Settings/settingsModal.ts:139
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:105
 msgid "Assignment Rules"
 msgstr ""
@@ -1095,6 +1230,14 @@ msgstr ""
 msgid "At least 8 characters. Mixing in numbers and symbols makes it stronger."
 msgstr ""
 
+#: desk/src/composables/contact.ts:227
+msgid "At least one email address is required"
+msgstr ""
+
+#: desk/src/composables/contact.ts:236
+msgid "At least one email address must be marked as primary"
+msgstr ""
+
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.py:74
 #, python-brace-format
 msgid "At least one enabled status for <u>{0}</u> category must be enabled."
@@ -1103,6 +1246,10 @@ msgstr ""
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.py:38
 #, python-brace-format
 msgid "At least one feedback option must be enabled for rating {0}"
+msgstr ""
+
+#: desk/src/stores/sla.ts:123
+msgid "At least one priority is required."
 msgstr ""
 
 #: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:439
@@ -1157,7 +1304,7 @@ msgstr ""
 msgid "Auto-generated from the portal view — do not edit directly unless you know what you're doing! "
 msgstr ""
 
-#: helpdesk/overrides/email_account.py:150
+#: helpdesk/overrides/email_account.py:175
 #, python-brace-format
 msgid "Auto-reply received from {0}."
 msgstr ""
@@ -1214,11 +1361,11 @@ msgid "Average"
 msgstr ""
 
 #. Label of the avg_response_time (Duration) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:271
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:273
 msgid "Average Response Time"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:415
+#: helpdesk/api/dashboard.py:412
 #, python-brace-format
 msgid "Average feedback rating per day is around {0} stars"
 msgstr ""
@@ -1227,7 +1374,7 @@ msgstr ""
 msgid "Average response and resolution metrics not available"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:337
+#: helpdesk/api/dashboard.py:334
 #, python-brace-format
 msgid "Average tickets per day is around {0}"
 msgstr ""
@@ -1240,7 +1387,7 @@ msgstr ""
 msgid "Average time to reply after a customer message"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:269
+#: helpdesk/api/dashboard.py:263
 msgid "Avg. Feedback Rating"
 msgstr ""
 
@@ -1248,7 +1395,7 @@ msgstr ""
 msgid "Avg. Feedback Received"
 msgstr ""
 
-#: desk/src/pages/home/components/ChartItem.vue:6 helpdesk/api/dashboard.py:230
+#: desk/src/pages/home/components/ChartItem.vue:6 helpdesk/api/dashboard.py:224
 #: helpdesk/tests/api/test_dashboard.py:137
 msgid "Avg. First Response"
 msgstr ""
@@ -1259,7 +1406,7 @@ msgid "Avg. First Response Time"
 msgstr ""
 
 #: desk/src/pages/home/components/ChartItem.vue:16
-#: helpdesk/api/dashboard.py:247
+#: helpdesk/api/dashboard.py:241
 msgid "Avg. Resolution"
 msgstr ""
 
@@ -1281,7 +1428,7 @@ msgstr ""
 msgid "Avg. customer response gap"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:274
+#: helpdesk/api/dashboard.py:268
 msgid "Avg. feedback rating for tickets resolved in this period"
 msgstr ""
 
@@ -1295,16 +1442,21 @@ msgstr ""
 msgid "Avg. resolution time"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:236
+#: helpdesk/api/dashboard.py:230
 msgid "Avg. time taken to first respond to a ticket"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:253
+#: helpdesk/api/dashboard.py:247
 msgid "Avg. time taken to resolve a ticket"
 msgstr ""
 
 #: desk/src/pages/setup/SetupPreview.vue:423
 msgid "Awaiting Response"
+msgstr ""
+
+#: studio/helpdesk/composables/useTicketDetails.ts:89
+#: studio/helpdesk/composables/useTicketDetails.ts:93
+msgid "Awaiting assignment"
 msgstr ""
 
 #. Option for the 'Category' (Select) field in DocType 'HD Agent Status'
@@ -1368,8 +1520,13 @@ msgstr ""
 msgid "Bcc:"
 msgstr ""
 
+#: desk/src/components/Settings/settingsModal.ts:194
 #: desk/src/pages/setup/SetupPreview.vue:657
 msgid "Billing"
+msgstr ""
+
+#: desk/src/components/Settings/SavedReplies/savedReplies.ts:92
+msgid "Bio"
 msgstr ""
 
 #. Option for the 'Color' (Select) field in DocType 'HD Ticket Status'
@@ -1428,6 +1585,14 @@ msgstr ""
 msgid "Break end"
 msgstr ""
 
+#: desk/src/stores/sla.ts:317
+msgid "Break end must be after break start."
+msgstr ""
+
+#: desk/src/stores/sla.ts:319
+msgid "Break must be within working hours."
+msgstr ""
+
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.py:159
 #, python-brace-format
 msgid "Break must start after Start Time, end after it starts and end before End Time in row <u>{0}</u>."
@@ -1441,11 +1606,11 @@ msgstr ""
 msgid "Browse articles"
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:423
+#: desk/src/components/ListViewBuilder.vue:425
 msgid "Bulk Operation Failed"
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:426
+#: desk/src/components/ListViewBuilder.vue:428
 msgid "Bulk Operation Successful"
 msgstr ""
 
@@ -1459,6 +1624,7 @@ msgid "Bulk reply sent successfully to {0} tickets."
 msgstr ""
 
 #: desk/src/components/Settings/Holiday/Holidays.vue:3
+#: desk/src/components/Settings/settingsModal.ts:133
 msgid "Business Holidays"
 msgstr ""
 
@@ -1481,7 +1647,7 @@ msgstr ""
 msgid "By {0} and {1} others"
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:841 shared/src/ExportModal.vue:15
+#: desk/src/components/ListViewBuilder.vue:844 shared/src/ExportModal.vue:15
 msgid "CSV"
 msgstr ""
 
@@ -1493,7 +1659,9 @@ msgstr ""
 msgid "Call Details"
 msgstr ""
 
+#: desk/src/components/command-palette/commands.ts:86
 #: desk/src/components/layouts/AppSidebar.vue:196
+#: desk/src/components/layouts/layoutSettings.ts:55
 msgid "Call Logs"
 msgstr ""
 
@@ -1513,7 +1681,7 @@ msgstr ""
 msgid "Caller"
 msgstr ""
 
-#: desk/src/pages/ticket/MobileTicketAgent.vue:542
+#: desk/src/pages/ticket/MobileTicketAgent.vue:543
 msgid "Calls"
 msgstr ""
 
@@ -1525,8 +1693,16 @@ msgstr ""
 msgid "Can manage all aspects of Helpdesk."
 msgstr ""
 
+#: studio/helpdesk/stores/settings/organization.ts:71
+msgid "Can raise tickets and see their own tickets."
+msgstr ""
+
 #: desk/src/components/customer/InviteContactDialog.vue:135
 msgid "Can raise tickets on behalf of the org and manage the tickets they raised."
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:70
+msgid "Can see tickets raised by everyone in the organization."
 msgstr ""
 
 #: desk/src/components/customer/InviteContactDialog.vue:138
@@ -1545,12 +1721,17 @@ msgstr ""
 msgid "Can't export reports to CSV"
 msgstr ""
 
+#: desk/src/pages/setup/preview.ts:6
+msgid "Can't reset my password"
+msgstr ""
+
 #: desk/src/components/EmailEditor.vue:444
-#: desk/src/components/ListViewBuilder.vue:951
+#: desk/src/components/ListViewBuilder.vue:954
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:141
 #: desk/src/components/ticket-agent/BulkAssignModal.vue:8
 #: desk/src/components/ticket-agent/BulkEditModal.vue:23
 #: desk/src/pages/home/Home.vue:44 desk/src/pages/setup/Setup.vue:85
+#: shared/src/utils.ts:454
 msgid "Cancel"
 msgstr ""
 
@@ -1560,6 +1741,8 @@ msgstr ""
 
 #: studio/helpdesk/components/settings/PortalMemberList.vue:139
 #: studio/helpdesk/components/settings/PortalMemberList.vue:143
+#: studio/helpdesk/stores/settings/organization.ts:204
+#: studio/helpdesk/stores/settings/organization.ts:206
 msgid "Cancel invitation"
 msgstr ""
 
@@ -1587,7 +1770,7 @@ msgstr ""
 msgid "Cannot enable rule without adding users in it"
 msgstr ""
 
-#: helpdesk/api/knowledge_base.py:812
+#: helpdesk/api/knowledge_base.py:811
 msgid "Cannot merge General category"
 msgstr ""
 
@@ -1714,6 +1897,7 @@ msgstr ""
 msgid "Change password"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:63
 #: desk/src/components/modals/ShortcutsModal.vue:87
 msgid "Change priority"
 msgstr ""
@@ -1722,10 +1906,12 @@ msgstr ""
 msgid "Change role"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:52
 #: desk/src/components/modals/ShortcutsModal.vue:90
 msgid "Change status"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:84
 #: desk/src/components/modals/ShortcutsModal.vue:88
 msgid "Change team"
 msgstr ""
@@ -1738,6 +1924,10 @@ msgstr ""
 msgid "Change timezone of the application."
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:94
+msgid "Change type"
+msgstr ""
+
 #: desk/src/components/Settings/Profile/Profile.vue:79
 msgid "Change your account password for security."
 msgstr ""
@@ -1745,6 +1935,10 @@ msgstr ""
 #. Label of a Card Break in the Helpdesk Workspace
 #: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:72
 msgid "Channels"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/index.ts:48
+msgid "Chat"
 msgstr ""
 
 #: desk/src/components/banners/TicketFieldPermissionBanner.vue:25
@@ -1868,8 +2062,13 @@ msgstr ""
 msgid "Clear all filters"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketListCommands.ts:69
+msgid "Clear filters"
+msgstr ""
+
 #: desk/src/components/AvailabilityPanel.vue:87
 #: desk/src/components/AvailabilityPanel.vue:88
+#: desk/src/components/command-palette/availabilityCommands.ts:75
 msgid "Clear now"
 msgstr ""
 
@@ -1879,6 +2078,12 @@ msgstr ""
 
 #: desk/src/components/AvailabilityPanel.vue:98
 msgid "Clear status"
+msgstr ""
+
+#: desk/src/components/command-palette/availabilityCommands.ts:54
+#: desk/src/components/command-palette/availabilityCommands.ts:69
+#: desk/src/components/command-palette/availabilityCommands.ts:76
+msgid "Clear status after"
 msgstr ""
 
 #: desk/src/pages/setup/SetupProviderPicker.vue:359
@@ -1908,18 +2113,30 @@ msgstr ""
 #: desk/src/pages/ticket/MobileTicketAgent.vue:234
 #: shared/src/settings/PinnedListDialog.vue:21
 #: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue:151
+#: studio/helpdesk/studio_page/ticket/ticket.ts:211
 msgid "Close"
+msgstr ""
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:183
+#: studio/helpdesk/studio_page/ticket/ticket.ts:186
+msgid "Close ticket"
 msgstr ""
 
 #. Option in a Select field in the tickets Web Form
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:726
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:59
+#: studio/helpdesk/composables/useTicketDetails.ts:148
 msgid "Closed"
 msgstr ""
 
 #. Option for the 'Entry Point' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:449
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:451
 msgid "Closed Ticket"
+msgstr ""
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:145
+#, python-brace-format
+msgid "Closed by {0}"
 msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:64
@@ -1966,6 +2183,9 @@ msgstr ""
 #. Label of the reference_comment (Link) field in DocType 'HD Notification'
 #: desk/src/components/SavedReplyActions/SavedReplyActionComment.vue:7
 #: desk/src/components/SavedReplyActions/SavedReplyActionComment.vue:20
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:101
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:102
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:119
 #: desk/src/pages/setup/SetupPreviewDesk.vue:403
 #: helpdesk/helpdesk/doctype/hd_notification/hd_notification.json:55
 msgid "Comment"
@@ -1995,7 +2215,7 @@ msgstr ""
 #. Label of the comments_section (Section Break) field in DocType 'HD Settings'
 #: desk/src/pages/SearchAgent.vue:353
 #: desk/src/pages/setup/SetupPreviewDesk.vue:653
-#: desk/src/pages/ticket/MobileTicketAgent.vue:534
+#: desk/src/pages/ticket/MobileTicketAgent.vue:535
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:417
 msgid "Comments"
 msgstr ""
@@ -2009,6 +2229,7 @@ msgid "Communication ID is required"
 msgstr ""
 
 #. Option for the 'Customer Type' (Select) field in DocType 'HD Customer'
+#: desk/src/composables/customer.ts:154
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:42
 msgid "Company"
 msgstr ""
@@ -2057,19 +2278,23 @@ msgstr ""
 #: desk/src/components/customer/ContactCard.vue:263
 #: desk/src/components/customer/ContactCard.vue:292
 #: desk/src/components/customer/RevokeInviteButton.vue:11
+#: desk/src/composables/useView.ts:303 desk/src/composables/useView.ts:330
 #: desk/src/pages/knowledge-base/NewArticle.vue:159
 #: desk/src/pages/setup/SetupPasswordStep.vue:110
 #: desk/src/pages/ticket/MobileTicketAgent.vue:231
 #: helpdesk/helpdesk/doctype/erpnext_hd_settings/erpnext_hd_settings.js:27
 #: shared/src/settings/PinnedListDialog.vue:356
+#: studio/helpdesk/stores/settings/index.ts:64
+#: studio/helpdesk/stores/settings/organization.ts:181
 msgid "Confirm"
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:935
+#: desk/src/components/ListViewBuilder.vue:938
 msgid "Confirm Changes"
 msgstr ""
 
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:131
+#: shared/src/utils.ts:44
 msgid "Confirm Delete"
 msgstr ""
 
@@ -2106,18 +2331,31 @@ msgstr ""
 #: desk/src/components/contact/EditContactDialog.vue:26
 #: desk/src/components/contact/NewContactDialog.vue:42
 #: desk/src/components/layouts/Sidebar.vue:382
-#: desk/src/pages/customer/Customer.vue:166
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:353
+#: desk/src/pages/customer/Customer.vue:190
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:355
 #: helpdesk/helpdesk/report/ticket_analytics/ticket_analytics.js:56
 #: helpdesk/helpdesk/report/ticket_analytics/ticket_analytics.py:44
 #: helpdesk/helpdesk/report/ticket_summary/ticket_summary.js:43
 #: helpdesk/helpdesk/report/ticket_summary/ticket_summary.py:73
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:30
 msgid "Contact"
 msgstr ""
 
 #. Label of the contact_html (HTML) field in DocType 'HD Customer'
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:59
 msgid "Contact HTML"
+msgstr ""
+
+#: desk/src/composables/contact.ts:295
+msgid "Contact created"
+msgstr ""
+
+#: desk/src/composables/contact.ts:295
+msgid "Contact created and invited"
+msgstr ""
+
+#: desk/src/composables/contact.ts:516
+msgid "Contact has no email address to invite"
 msgstr ""
 
 #: desk/src/components/customer/ContactCard.vue:305
@@ -2132,6 +2370,10 @@ msgstr ""
 msgid "Contact support"
 msgstr ""
 
+#: desk/src/composables/contact.ts:242
+msgid "Contact updated"
+msgstr ""
+
 #: desk/src/components/ticket/SetContactPhoneModal.vue:84
 msgid "Contact updated successfully."
 msgstr ""
@@ -2143,9 +2385,10 @@ msgstr ""
 
 #. Label of the contacts (Table) field in DocType 'HD Customer'
 #: desk/src/components/customer/CustomerContactTab.vue:4
+#: desk/src/components/layouts/layoutSettings.ts:50
 #: desk/src/pages/contact/Contact.vue:326 desk/src/pages/contact/Contacts.vue:6
 #: desk/src/pages/customer/Customer.vue:74
-#: desk/src/pages/customer/Customer.vue:150
+#: desk/src/pages/customer/Customer.vue:168
 #: desk/src/pages/setup/SetupPreviewDesk.vue:632
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:71
 msgid "Contacts"
@@ -2196,6 +2439,10 @@ msgstr ""
 msgid "Copied as Markdown"
 msgstr ""
 
+#: shared/src/utils.ts:480
+msgid "Copied to clipboard."
+msgstr ""
+
 #: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue:148
 msgid "Copy as Markdown"
 msgstr ""
@@ -2228,6 +2475,10 @@ msgstr ""
 msgid "Copy steps for your admin"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:137
+msgid "Copy ticket ID"
+msgstr ""
+
 #: desk/src/components/modals/ShortcutsModal.vue:93
 msgid "Copy ticket URL"
 msgstr ""
@@ -2236,17 +2487,25 @@ msgstr ""
 msgid "Copy ticket id"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:147
+msgid "Copy ticket link"
+msgstr ""
+
 #: desk/src/components/CommentTextEditor.vue:238
 msgid "Could not add the comment"
 msgstr ""
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:811
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:864
 #, python-brace-format
 msgid "Could not an email due to: {0}"
 msgstr ""
 
 #: desk/src/components/SavedReplyActions/SavedReplyActions.vue:230
 msgid "Could not apply actions from the saved reply."
+msgstr ""
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:193
+msgid "Could not close this ticket"
 msgstr ""
 
 #: desk/src/components/ticket/TicketMergeModal.vue:214
@@ -2257,16 +2516,34 @@ msgstr ""
 msgid "Could not copy the article"
 msgstr ""
 
-#: studio/helpdesk/components/ticket/NewTicketForm.vue:451
+#: studio/helpdesk/components/ticket/NewTicketForm.vue:453
 msgid "Could not create the ticket"
+msgstr ""
+
+#: studio/helpdesk/stores/views.ts:285
+msgid "Could not create the view"
 msgstr ""
 
 #: desk/src/components/ticket-agent/timeline/TimelineCommentRow.vue:160
 msgid "Could not delete the comment"
 msgstr ""
 
-#: helpdesk/patches/set_hd_ticket_naming_series.py:37
-msgid "Could not find the `name` column in tabHD Ticket"
+#: studio/helpdesk/stores/views.ts:211
+msgid "Could not delete the view"
+msgstr ""
+
+#: desk/src/pages/setup/setup.ts:251
+msgid "Could not finish setup. Please try again."
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:152
+#, python-brace-format
+msgid "Could not invite {0}. Their account is disabled."
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:150
+#, python-brace-format
+msgid "Could not invite {0}. They may already be a member or have a pending invite."
 msgstr ""
 
 #: desk/src/pages/setup/SetupTeamStep.vue:21
@@ -2278,8 +2555,18 @@ msgstr ""
 msgid "Could not load more articles"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/core.ts:36
+msgid "Could not load settings"
+msgstr ""
+
 #: studio/helpdesk/components/ticket/ApiOptionsField.vue:14
 msgid "Could not load the options"
+msgstr ""
+
+#: desk/src/components/command-palette/savedReplyCommands.ts:117
+#: desk/src/components/command-palette/useCommandPalette.ts:111
+#, python-brace-format
+msgid "Could not load {0}"
 msgstr ""
 
 #: helpdesk/patches/move_contact_dynamic_link_to_hd_customer.py:75
@@ -2287,7 +2574,7 @@ msgstr ""
 msgid "Could not migrate contacts for {0} customer(s): {1}. Fix the underlying data and re-run the patch."
 msgstr ""
 
-#: helpdesk/overrides/email_account.py:198
+#: helpdesk/overrides/email_account.py:223
 msgid "Could not note parked mail on ticket"
 msgstr ""
 
@@ -2295,8 +2582,28 @@ msgstr ""
 msgid "Could not open Cloud Settings"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/organization.ts:93
+msgid "Could not open organization"
+msgstr ""
+
+#: shared/src/settings/knowledgeBaseDraft.ts:355
+msgid "Could not open the preview"
+msgstr ""
+
+#: desk/src/components/command-palette/savedReplyCommands.ts:127
+msgid "Could not open the reply box"
+msgstr ""
+
 #: desk/src/components/ticket-agent/timeline/TimelineCommentRow.vue:224
 msgid "Could not pin the comment"
+msgstr ""
+
+#: studio/helpdesk/stores/views.ts:285
+msgid "Could not rename the view"
+msgstr ""
+
+#: studio/helpdesk/composables/useTicketFeedback.ts:60
+msgid "Could not save the feedback"
 msgstr ""
 
 #: desk/src/pages/setup/Setup.vue:71
@@ -2311,12 +2618,12 @@ msgstr ""
 msgid "Could not save your password"
 msgstr ""
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:1002
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:1055
 #, python-brace-format
 msgid "Could not send an acknowledgement email due to: {0}"
 msgstr ""
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:206
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:223
 #, python-brace-format
 msgid "Could not send feedback email,due to: {0}"
 msgstr ""
@@ -2325,8 +2632,16 @@ msgstr ""
 msgid "Could not send invites"
 msgstr ""
 
+#: studio/helpdesk/composables/useReplyComposer.ts:57
+msgid "Could not send the message"
+msgstr ""
+
 #: desk/src/components/EmailEditor.vue:500
 msgid "Could not send the reply"
+msgstr ""
+
+#: studio/helpdesk/components/knowledge_base/articleFeedback.ts:21
+msgid "Could not submit feedback"
 msgstr ""
 
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:435
@@ -2337,12 +2652,28 @@ msgstr ""
 msgid "Could not update access for some articles."
 msgstr ""
 
+#: desk/src/stores/agentStatus.ts:333
+msgid "Could not update status."
+msgstr ""
+
+#: shared/src/settings/knowledgeBaseDraft.ts:265
+msgid "Could not update the pinned categories"
+msgstr ""
+
+#: studio/helpdesk/stores/views.ts:200
+msgid "Could not update the view"
+msgstr ""
+
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:707
 msgid "Could not update the weight"
 msgstr ""
 
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:708
 msgid "Could not update the weight for some articles."
+msgstr ""
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:54
+msgid "Could not update this ticket"
 msgstr ""
 
 #: shared/src/AvatarRow.vue:166
@@ -2363,12 +2694,14 @@ msgstr ""
 
 #. Label of the country (Link) field in DocType 'HD Customer'
 #: desk/src/components/customer/NewCustomerDialog.vue:35
+#: desk/src/composables/customer.ts:186
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:109
 msgid "Country"
 msgstr ""
 
 #: desk/src/components/Settings/NewTeamModal.vue:7
 #: desk/src/components/contact/NewContactDialog.vue:102
+#: desk/src/components/customer/CustomerProjectsTab.vue:7
 #: desk/src/components/customer/NewCustomerDialog.vue:99
 #: desk/src/components/layouts/Sidebar.vue:312
 #: desk/src/components/tag/Tags.vue:187 desk/src/components/tag/Tags.vue:202
@@ -2377,10 +2710,13 @@ msgstr ""
 #: desk/src/pages/customer/Customers.vue:11
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:12
 #: desk/src/pages/knowledge-base/NewArticle.vue:29
+#: desk/src/pages/project/ProjectDialog.vue:48
+#: desk/src/pages/project/Projects.vue:10
 #: desk/src/pages/setup/SetupPreviewDesk.vue:147
 #: desk/src/pages/setup/SetupProviderPicker.vue:291
 #: desk/src/pages/ticket/Tickets.vue:17
 #: studio/helpdesk/components/list/PortalViewModal.vue:7
+#: studio/helpdesk/stores/session.ts:49
 msgid "Create"
 msgstr ""
 
@@ -2401,8 +2737,9 @@ msgstr ""
 msgid "Create New"
 msgstr ""
 
-#: desk/src/pages/ticket/Tickets.vue:353 desk/src/pages/ticket/Tickets.vue:357
+#: desk/src/pages/ticket/Tickets.vue:356 desk/src/pages/ticket/Tickets.vue:360
 #: studio/helpdesk/components/list/PortalViewModal.vue:4
+#: studio/helpdesk/stores/views.ts:262
 msgid "Create View"
 msgstr ""
 
@@ -2438,9 +2775,15 @@ msgstr ""
 msgid "Create ticket"
 msgstr ""
 
+#: desk/src/components/command-palette/commands.ts:199
+#, python-brace-format
+msgid "Create ticket \"{0}\""
+msgstr ""
+
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:226
 #: desk/src/pages/setup/SetupPreviewDesk.vue:199
 #: studio/helpdesk/components/settings/PortalOrganizationTickets.vue:22
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:32
 msgid "Created"
 msgstr ""
 
@@ -2484,6 +2827,7 @@ msgstr ""
 msgid "Custom image"
 msgstr ""
 
+#. Label of the customer (Link) field in DocType 'HD Project'
 #. Label of the customer (Link) field in DocType 'HD Ticket'
 #: desk/src/components/contact/EditContactDialog.vue:120
 #: desk/src/components/customer/ContactCard.vue:161
@@ -2491,10 +2835,16 @@ msgstr ""
 #: desk/src/components/customer/InviteContactDialog.vue:130
 #: desk/src/components/customer/NewCustomerDialog.vue:14
 #: desk/src/components/layouts/Sidebar.vue:383
-#: desk/src/pages/contact/Contact.vue:78
+#: desk/src/composables/contact.ts:467 desk/src/pages/contact/Contact.vue:78
+#: desk/src/pages/project/ProjectDialog.vue:17
+#: desk/src/pages/project/ProjectDialog.vue:24
 #: desk/src/pages/setup/SetupPreviewDesk.vue:161
 #: desk/src/pages/setup/SetupPreviewDesk.vue:559
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:361
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:31
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:18
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:363
+#: studio/helpdesk/composables/useTicketDetails.ts:39
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:26
 msgid "Customer"
 msgstr ""
 
@@ -2515,12 +2865,14 @@ msgstr ""
 msgid "Customer Name"
 msgstr ""
 
+#: desk/src/components/Settings/settingsModal.ts:158
 #: desk/src/components/layouts/Sidebar.vue:371
 msgid "Customer Portal"
 msgstr ""
 
 #. Label of the customer_type (Select) field in DocType 'HD Customer'
 #: desk/src/components/customer/NewCustomerDialog.vue:30
+#: desk/src/composables/customer.ts:180
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:41
 msgid "Customer Type"
 msgstr ""
@@ -2570,10 +2922,12 @@ msgid "Customer updated"
 msgstr ""
 
 #. Option for the 'Visibility' (Select) field in DocType 'HD Article'
-#: desk/src/pages/customer/Customer.vue:190
+#: desk/src/components/layouts/layoutSettings.ts:40
+#: desk/src/pages/customer/Customer.vue:214
 #: desk/src/pages/customer/Customers.vue:6
 #: desk/src/pages/setup/SetupPreviewDesk.vue:631
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:95
+#: shared/src/settings/categoryAccess.ts:9
 msgid "Customers"
 msgstr ""
 
@@ -2617,6 +2971,14 @@ msgstr ""
 msgid "Customize home page"
 msgstr ""
 
+#: shared/src/settings/pinnedListText.ts:23
+msgid "Customize pinned articles"
+msgstr ""
+
+#: shared/src/settings/pinnedListText.ts:9
+msgid "Customize pinned categories"
+msgstr ""
+
 #: desk/src/components/Settings/EmailNotifications/NotificationList.vue:5
 msgid "Customize your email notification preferences to stay informed about important updates and activities."
 msgstr ""
@@ -2636,10 +2998,19 @@ msgstr ""
 #: desk/src/components/ListRows.vue:143
 #: desk/src/components/layouts/Sidebar.vue:180
 #: desk/src/pages/contact/Contact.vue:308
-#: desk/src/pages/customer/Customer.vue:203
+#: desk/src/pages/customer/Customer.vue:227 shared/src/utils.ts:29
 msgid "Danger"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/index.ts:40
+msgid "Dark"
+msgstr ""
+
+#: shared/src/themeMenu.ts:25
+msgid "Dark Mode"
+msgstr ""
+
+#: desk/src/components/layouts/layoutSettings.ts:25
 #: desk/src/pages/dashboard/Dashboard.vue:634
 #: desk/src/pages/setup/SetupPreviewDesk.vue:628
 msgid "Dashboard"
@@ -2662,6 +3033,14 @@ msgstr ""
 
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentSchedule.vue⁩:38
 msgid "Days"
+msgstr ""
+
+#. Label of the is_default (Check) field in DocType 'HD Project'
+#: desk/src/components/customer/CustomerProjectsTab.vue:43
+#: desk/src/pages/project/ProjectDialog.vue:37
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:49
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:25
+msgid "Default"
 msgstr ""
 
 #. Label of the default_priority (Link) field in DocType 'HD Service Level
@@ -2689,7 +3068,7 @@ msgstr ""
 msgid "Default Ticket Status"
 msgstr ""
 
-#: desk/src/pages/ticket/Tickets.vue:310
+#: desk/src/composables/useView.ts:199 desk/src/pages/ticket/Tickets.vue:313
 msgid "Default Views"
 msgstr ""
 
@@ -2737,25 +3116,31 @@ msgstr ""
 
 #: desk/src/components/DeleteWithTicketsDialog.vue:20
 #: desk/src/components/DeleteWithTicketsDialog.vue:65
-#: desk/src/components/ListViewBuilder.vue:386
-#: desk/src/components/ListViewBuilder.vue:390
-#: desk/src/components/ListViewBuilder.vue:396
+#: desk/src/components/ListViewBuilder.vue:388
+#: desk/src/components/ListViewBuilder.vue:392
+#: desk/src/components/ListViewBuilder.vue:398
 #: desk/src/components/Settings/SavedReplies/components/ActionsEditor.vue:57
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:131
 #: desk/src/components/ticket-agent/TicketHeader.vue:202
 #: desk/src/components/ticket-agent/TicketHeader.vue:271
-#: desk/src/pages/contact/Contact.vue:312
-#: desk/src/pages/customer/Customer.vue:207
+#: desk/src/composables/useView.ts:281 desk/src/pages/contact/Contact.vue:312
+#: desk/src/pages/customer/Customer.vue:231
 #: desk/src/pages/knowledge-base/Article.vue:680
 #: desk/src/pages/knowledge-base/Article.vue:707
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:308
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:502
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:606
+#: shared/src/utils.ts:33 studio/helpdesk/stores/views.ts:219
+#: studio/helpdesk/stores/views.ts:271
 msgid "Delete"
 msgstr ""
 
-#: desk/src/pages/customer/Customer.vue:91
+#: desk/src/pages/customer/Customer.vue:96
 msgid "Delete Customer"
+msgstr ""
+
+#: desk/src/composables/useView.ts:277
+msgid "Delete View"
 msgstr ""
 
 #: desk/src/pages/knowledge-base/Article.vue:674
@@ -2800,9 +3185,14 @@ msgstr ""
 msgid "Delete everything"
 msgstr ""
 
-#: helpdesk/api/knowledge_base.py:895
+#: helpdesk/api/knowledge_base.py:894
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:126
 msgid "Delete the parent category instead"
+msgstr ""
+
+#: desk/src/composables/useView.ts:295 studio/helpdesk/stores/views.ts:217
+#, python-brace-format
+msgid "Delete {0}"
 msgstr ""
 
 #: desk/src/components/DeleteWithTicketsDialog.vue:10
@@ -2827,12 +3217,12 @@ msgstr ""
 msgid "Deleting comment"
 msgstr ""
 
-#: helpdesk/overrides/email_account.py:157
+#: helpdesk/overrides/email_account.py:182
 #, python-brace-format
 msgid "Delivery failed: the reply to this ticket could not be delivered to {0}."
 msgstr ""
 
-#: helpdesk/overrides/email_account.py:161
+#: helpdesk/overrides/email_account.py:186
 msgid "Delivery failed: the reply to this ticket could not be delivered."
 msgstr ""
 
@@ -2860,7 +3250,7 @@ msgstr ""
 #: helpdesk/helpdesk/doctype/hd_holiday/hd_holiday.json:29
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:116
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.json:161
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:165
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:167
 #: helpdesk/helpdesk/doctype/hd_ticket_priority/hd_ticket_priority.json:17
 #: helpdesk/helpdesk/doctype/hd_ticket_type/hd_ticket_type.json:22
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:69
@@ -2884,14 +3274,18 @@ msgstr ""
 #. Notification'
 #. Label of the sb_details (Section Break) field in DocType 'HD Ticket'
 #: desk/src/pages/ticket/MobileTicketAgent.vue:162
-#: desk/src/pages/ticket/MobileTicketAgent.vue:518
+#: desk/src/pages/ticket/MobileTicketAgent.vue:519
 #: helpdesk/helpdesk/doctype/hd_notification/hd_notification.json:70
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:158
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:160
 msgid "Details"
 msgstr ""
 
+#: helpdesk/api/remote_intake.py:758
+msgid "Diagnostics"
+msgstr ""
+
 #. Option for the 'Entry Point' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:449
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:451
 msgid "Direct"
 msgstr ""
 
@@ -2910,6 +3304,7 @@ msgstr ""
 #. Label of the disabled (Check) field in DocType 'HD Ticket Priority'
 #. Label of the disabled (Check) field in DocType 'HD Ticket Type'
 #: desk/src/components/Settings/Teams/TeamsList.vue:65
+#: desk/src/components/customer/CustomerProjectsTab.vue:49
 #: helpdesk/helpdesk/doctype/hd_team/hd_team.json:57
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:33
 #: helpdesk/helpdesk/doctype/hd_ticket_priority/hd_ticket_priority.json:32
@@ -2977,13 +3372,19 @@ msgid "Documentation"
 msgstr ""
 
 #: desk/src/components/contact/EditContactDialog.vue:43
+#: desk/src/composables/contact.ts:431
 msgid "Doe"
 msgstr ""
 
 #. Label of the domain (Data) field in DocType 'HD Customer'
 #: desk/src/components/customer/NewCustomerDialog.vue:48
+#: desk/src/composables/customer.ts:194
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:49
 msgid "Domain"
+msgstr ""
+
+#: desk/src/components/Settings/settingsModal.ts:204
+msgid "Domains"
 msgstr ""
 
 #: shared/src/ExportModal.vue:32
@@ -3016,6 +3417,11 @@ msgstr ""
 msgid "Due in 23h 58m"
 msgstr ""
 
+#: studio/helpdesk/composables/useTicketDetails.ts:157
+#, python-brace-format
+msgid "Due {0}"
+msgstr ""
+
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleListItem.vue⁩:72
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleListItem.vue⁩:138
 #: desk/src/components/Settings/Holiday/HolidayListItem.vue:50
@@ -3024,6 +3430,7 @@ msgstr ""
 #: desk/src/components/Settings/SavedReplies/SavedRepliesList.vue:245
 #: desk/src/components/Settings/Sla/SlaPolicyListItem.vue:59
 #: desk/src/components/Settings/Sla/SlaPolicyListItem.vue:100
+#: desk/src/composables/useView.ts:203
 msgid "Duplicate"
 msgstr ""
 
@@ -3061,6 +3468,7 @@ msgstr ""
 msgid "Duration is required"
 msgstr ""
 
+#: desk/src/components/Settings/settingsModal.ts:182
 #: desk/src/components/erpnext-integration/ERPNextIntegrationSettings.vue:8
 msgid "ERPNext"
 msgstr ""
@@ -3096,6 +3504,10 @@ msgstr ""
 msgid "ERPNext is not installed on your site. Please install ERPNext to enable this setting"
 msgstr ""
 
+#: shared/src/settings/knowledgeBaseDraft.ts:201
+msgid "Each link needs a label and a URL"
+msgstr ""
+
 #: desk/src/components/banners/CustomerPortalPermissionBanner.vue:14
 msgid "Earlier, every contact could see all the tickets of their company. Now, contacts only see the tickets they raised themselves."
 msgstr ""
@@ -3106,7 +3518,7 @@ msgstr ""
 
 #: desk/src/components/ticket-agent/BulkEditModal.vue:2
 #: desk/src/components/ticket-agent/timeline/TimelineCommentRow.vue:148
-#: desk/src/pages/contact/Contact.vue:33
+#: desk/src/composables/useView.ts:266 desk/src/pages/contact/Contact.vue:33
 #: desk/src/pages/customer/Customer.vue:28 desk/src/pages/home/Home.vue:36
 #: desk/src/pages/knowledge-base/Article.vue:816
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:264
@@ -3124,6 +3536,10 @@ msgstr ""
 
 #: desk/src/components/customer/EditCustomerDialog.vue:14
 msgid "Edit Customer"
+msgstr ""
+
+#: desk/src/pages/project/ProjectDialog.vue:73
+msgid "Edit Project"
 msgstr ""
 
 #: desk/src/components/knowledge-base/CategoryModal.vue:244
@@ -3145,9 +3561,11 @@ msgid "Editable after creation"
 msgstr ""
 
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:61
+#: desk/src/components/Settings/SavedReplies/savedReplies.ts:56
 #: desk/src/components/contact/EditContactDialog.vue:50
 #: desk/src/components/customer/NewCustomerDialog.vue:80
-#: desk/src/pages/SearchAgent.vue:184 desk/src/pages/setup/SetupPreview.vue:165
+#: desk/src/composables/contact.ts:440 desk/src/pages/SearchAgent.vue:184
+#: desk/src/pages/setup/SetupPreview.vue:165
 #: desk/src/pages/setup/SetupTeamStep.vue:32
 msgid "Email"
 msgstr ""
@@ -3155,9 +3573,13 @@ msgstr ""
 #. Label of the email_account (Link) field in DocType 'HD Ticket'
 #. Label of a Link in the Helpdesk Workspace
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:60
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:369
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:371
 #: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:80
 msgid "Email Account"
+msgstr ""
+
+#: desk/src/components/Settings/settingsModal.ts:88
+msgid "Email Accounts"
 msgstr ""
 
 #. Label of the feedback_email_content (Text) field in DocType 'HD Settings'
@@ -3180,16 +3602,22 @@ msgstr ""
 #. Label of the email_customisations_tab (Tab Break) field in DocType 'HD
 #. Settings'
 #: desk/src/components/Settings/EmailNotifications/NotificationList.vue:3
+#: desk/src/components/Settings/settingsModal.ts:93
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:452
 msgid "Email Notifications"
 msgstr ""
 
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:3
+#: desk/src/components/Settings/settingsModal.ts:84
 msgid "Email Settings"
 msgstr ""
 
 #: desk/src/pages/setup/SetupProviderPicker.vue:85
 msgid "Email address"
+msgstr ""
+
+#: desk/src/composables/contact.ts:285
+msgid "Email address is required"
 msgstr ""
 
 #. Description of the 'Email ID' (Data) field in DocType 'HD Customer'
@@ -3211,9 +3639,9 @@ msgid "Email {0}"
 msgstr ""
 
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:42
-#: desk/src/pages/SearchAgent.vue:352
+#: desk/src/composables/contact.ts:447 desk/src/pages/SearchAgent.vue:352
 #: desk/src/pages/setup/SetupPreviewDesk.vue:652
-#: desk/src/pages/ticket/MobileTicketAgent.vue:529
+#: desk/src/pages/ticket/MobileTicketAgent.vue:530
 msgid "Emails"
 msgstr ""
 
@@ -3260,6 +3688,7 @@ msgstr ""
 #. Label of the enabled (Check) field in DocType 'ERPNext HD Settings'
 #. Label of the enabled (Check) field in DocType 'HD Agent Status'
 #. Label of the enabled (Check) field in DocType 'HD Form Script'
+#. Label of the enabled (Check) field in DocType 'HD Project'
 #. Label of the enabled (Check) field in DocType 'HD Service Level Agreement'
 #. Label of the enable_email_ticket_feedback (Check) field in DocType 'HD
 #. Settings'
@@ -3282,9 +3711,13 @@ msgstr ""
 #: desk/src/components/Settings/Teams/TeamEdit.vue:11
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:25
 #: desk/src/components/Settings/Telephony/TwilioSettings.vue:24
+#: desk/src/components/customer/CustomerProjectsTab.vue:49
+#: desk/src/pages/project/ProjectDialog.vue:30
 #: helpdesk/helpdesk/doctype/erpnext_hd_settings/erpnext_hd_settings.json:16
 #: helpdesk/helpdesk/doctype/hd_agent_status/hd_agent_status.json:57
 #: helpdesk/helpdesk/doctype/hd_form_script/hd_form_script.json:48
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:41
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:23
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.json:127
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:440
 #: helpdesk/helpdesk/doctype/hd_stopword/hd_stopword.json:24
@@ -3314,8 +3747,16 @@ msgstr ""
 msgid "End time must be after start time"
 msgstr ""
 
+#: helpdesk/api/remote_intake.py:123
+msgid "Enter a feedback subject of 140 characters or fewer."
+msgstr ""
+
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.js:22
 msgid "Enter a name for this HD Service Holiday List."
+msgstr ""
+
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:42
+msgid "Enter a project name."
 msgstr ""
 
 #: desk/src/pages/setup/SetupProviderPicker.vue:90
@@ -3348,16 +3789,16 @@ msgid "Enter the primary contact's first name"
 msgstr ""
 
 #. Label of the entry_point (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:447
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:449
 msgid "Entry Point"
 msgstr ""
 
-#: helpdesk/overrides/email_account.py:217
+#: helpdesk/overrides/email_account.py:242
 #, python-brace-format
 msgid "Error processing email at index {0}, message: {1}"
 msgstr ""
 
-#: helpdesk/overrides/email_account.py:265
+#: helpdesk/overrides/email_account.py:290
 #, python-brace-format
 msgid "Error while connecting to email account {0}"
 msgstr ""
@@ -3372,6 +3813,14 @@ msgstr ""
 
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:352
 msgid "Every article in this category will be readable only by logged-in customers and agents."
+msgstr ""
+
+#: shared/src/settings/pinnedListText.ts:31
+msgid "Every article is pinned"
+msgstr ""
+
+#: shared/src/settings/pinnedListText.ts:18
+msgid "Every category is pinned"
 msgstr ""
 
 #. Option for the 'Visible to' (Select) field in DocType 'HD Ticket Template
@@ -3391,7 +3840,7 @@ msgstr ""
 msgid "Everyone or Agents: who sees this field. It also needs the field's permission level to permit them, or it stays hidden regardless. Editable after creation lets customers change the field after they create the ticket. Agents can always change it. Read more about permission levels <a href=\"https://docs.frappe.io/helpdesk/customization/perm-levels-in-helpdesk\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>."
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:840 shared/src/ExportModal.vue:11
+#: desk/src/components/ListViewBuilder.vue:843 shared/src/ExportModal.vue:11
 #: shared/src/ExportModal.vue:19
 msgid "Excel"
 msgstr ""
@@ -3445,13 +3894,14 @@ msgid "Export all {0} tickets"
 msgstr ""
 
 #. Option for the 'Entry Point' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:449
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:451
 msgid "External"
 msgstr ""
 
 #. Option for the 'SLA Status' (Select) field in DocType 'HD Ticket'
 #: desk/src/pages/call-logs/CallLogModal.vue:212
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:209
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
+#: shared/src/ticketCells.ts:70
 msgid "Failed"
 msgstr ""
 
@@ -3493,6 +3943,7 @@ msgstr ""
 msgid "Failed to save workday: {0}"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:378
 #: desk/src/components/ticket-agent/AssignTo.vue:622
 msgid "Failed to update Assignees."
 msgstr ""
@@ -3511,6 +3962,7 @@ msgstr ""
 msgid "Failed to update field dependency."
 msgstr ""
 
+#: desk/src/components/command-palette/tagCommands.ts:52
 #: desk/src/components/tag/Tags.vue:296
 msgid "Failed to update tags"
 msgstr ""
@@ -3519,6 +3971,10 @@ msgstr ""
 #: desk/src/components/Settings/General/components/Branding.vue:27
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:571
 msgid "Favicon"
+msgstr ""
+
+#: studio/helpdesk/studio_page/public_kb/public_kb.ts:85
+msgid "Featured"
 msgstr ""
 
 #. Label of the feedback (Select) field in DocType 'HD Article Feedback'
@@ -3530,7 +3986,7 @@ msgstr ""
 #: desk/src/pages/home/components/RecentFeedback.vue:314
 #: helpdesk/helpdesk/doctype/hd_article_feedback/hd_article_feedback.json:26
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:408
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:430
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:432
 msgid "Feedback"
 msgstr ""
 
@@ -3543,12 +3999,12 @@ msgid "Feedback "
 msgstr ""
 
 #. Label of the feedback_extra (Long Text) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:391
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:393
 msgid "Feedback (Extra)"
 msgstr ""
 
 #. Label of the feedback (Link) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:397
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:399
 msgid "Feedback (Option)"
 msgstr ""
 
@@ -3563,8 +4019,12 @@ msgstr ""
 msgid "Feedback Rating"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:422
+#: helpdesk/api/dashboard.py:419
 msgid "Feedback Trend"
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:663
+msgid "Feedback attachments must be 20 MiB or smaller in total."
 msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:71
@@ -3575,12 +4035,20 @@ msgstr ""
 msgid "Feedback cannot be given while raising a ticket"
 msgstr ""
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:204
+#: helpdesk/api/remote_intake.py:700
+msgid "Feedback description must be 12,000 characters or shorter."
+msgstr ""
+
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:221
 msgid "Feedback email has been sent to the customer"
 msgstr ""
 
 #: desk/src/components/contact/ContactFeedback.vue:20
 msgid "Feedback from this contact will appear here once available."
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:213 helpdesk/api/remote_intake.py:234
+msgid "Feedback ticket is unavailable."
 msgstr ""
 
 #: desk/src/components/conditions-filter/CFCondition.vue:40
@@ -3594,6 +4062,7 @@ msgid "Field (fieldname)"
 msgstr ""
 
 #: desk/src/components/Settings/FieldDependency/FieldDependencyList.vue:6
+#: desk/src/components/Settings/settingsModal.ts:145
 msgid "Field Dependencies"
 msgstr ""
 
@@ -3643,6 +4112,7 @@ msgid "Field dependency updated successfully."
 msgstr ""
 
 #. Label of the fields (Table) field in DocType 'HD Ticket Template'
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:114
 #: helpdesk/helpdesk/doctype/hd_ticket_template/hd_ticket_template.json:34
 #: shared/src/filter/FilterFieldList.vue:24
 msgid "Fields"
@@ -3663,6 +4133,14 @@ msgstr ""
 msgid "Filter"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketListCommands.ts:41
+msgid "Filter by priority"
+msgstr ""
+
+#: desk/src/components/command-palette/ticketListCommands.ts:31
+msgid "Filter by status"
+msgstr ""
+
 #. Label of the filters_tab (Tab Break) field in DocType 'HD View'
 #. Label of the filters (Code) field in DocType 'HD View'
 #: helpdesk/helpdesk/doctype/hd_view/hd_view.json:99
@@ -3670,35 +4148,43 @@ msgstr ""
 msgid "Filters"
 msgstr ""
 
+#: studio/helpdesk/studio_page/category/category.ts:19
+#, python-brace-format
+msgid "Find answers to common {0} questions."
+msgstr ""
+
 #: desk/src/components/Settings/EmailNotifications/Notification.vue:56
 #: desk/src/components/Settings/General/components/TicketSettings.vue:229
 msgid "Find out all of the variables that can be used in the content"
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/savedReplies.ts:60
 #: desk/src/components/contact/EditContactDialog.vue:34
 #: desk/src/components/customer/NewCustomerDialog.vue:67
+#: desk/src/composables/contact.ts:423
 msgid "First Name"
 msgstr ""
 
 #. Label of the first_responded_on (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:259
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:261
 msgid "First Responded On"
 msgstr ""
 
 #: desk/src/components/customer/TicketsTab.vue:223
 #: desk/src/pages/setup/SetupPreviewDesk.vue:197
 #: desk/src/pages/setup/SetupPreviewDesk.vue:491
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:24
 msgid "First Response"
 msgstr ""
 
 #. Option for the 'SLA Status' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:209
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
 msgid "First Response Due"
 msgstr ""
 
 #. Label of the first_response_failed_by (Duration) field in DocType 'HD
 #. Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:555
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:567
 msgid "First Response Failed By"
 msgstr ""
 
@@ -3706,7 +4192,7 @@ msgstr ""
 #. Priority'
 #. Label of the first_response_time (Duration) field in DocType 'HD Ticket'
 #: helpdesk/helpdesk/doctype/hd_service_level_priority/hd_service_level_priority.json:61
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:252
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:254
 msgid "First Response Time"
 msgstr ""
 
@@ -3715,7 +4201,14 @@ msgstr ""
 msgid "First Response Time for Tickets"
 msgstr ""
 
+#: desk/src/composables/contact.ts:224 desk/src/composables/contact.ts:282
+msgid "First name is required"
+msgstr ""
+
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:303
+#: studio/helpdesk/composables/useTicketDetails.ts:106
+#: studio/helpdesk/composables/useTicketDetails.ts:108
+#: studio/helpdesk/composables/useTicketDetails.ts:110
 msgid "First response"
 msgstr ""
 
@@ -3738,6 +4231,10 @@ msgstr ""
 #. Option for the 'Apply To' (Select) field in DocType 'HD Form Script'
 #: helpdesk/helpdesk/doctype/hd_form_script/hd_form_script.json:38
 msgid "Form"
+msgstr ""
+
+#: desk/src/components/Settings/settingsModal.ts:190
+msgid "Frappe Cloud"
 msgstr ""
 
 #: desk/src/components/layouts/Sidebar.vue:405
@@ -3779,11 +4276,17 @@ msgstr ""
 
 #. Option for the 'SLA Status' (Select) field in DocType 'HD Ticket'
 #: desk/src/pages/setup/SetupPreviewDesk.vue:497
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:209
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
+#: shared/src/ticketCells.ts:70
 msgid "Fulfilled"
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/savedReplies.ts:72
+msgid "Full Name"
+msgstr ""
+
 #: desk/src/components/Settings/General/General.vue:6
+#: desk/src/components/Settings/settingsModal.ts:103
 #: desk/src/components/command-palette/CommandPalette.vue:419
 #: desk/src/components/layouts/Sidebar.vue:296
 #: desk/src/components/modals/ShortcutsModal.vue:75
@@ -3791,7 +4294,7 @@ msgid "General"
 msgstr ""
 
 #. Label of a Link in the Helpdesk Workspace
-#: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:118
+#: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:128
 msgid "General Settings"
 msgstr ""
 
@@ -3803,7 +4306,7 @@ msgstr ""
 msgid "General cannot be a subcategory"
 msgstr ""
 
-#: helpdesk/api/knowledge_base.py:886
+#: helpdesk/api/knowledge_base.py:885
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:135
 msgid "General category can't be deleted"
 msgstr ""
@@ -3844,6 +4347,11 @@ msgstr ""
 msgid "Go to pinned comment {0}"
 msgstr ""
 
+#: desk/src/components/command-palette/commands.ts:55
+#, python-brace-format
+msgid "Go to ticket #{0}"
+msgstr ""
+
 #: desk/src/pages/setup/SetupPasswordStep.vue:154
 msgid "Good"
 msgstr ""
@@ -3854,6 +4362,10 @@ msgstr ""
 
 #: desk/src/components/customer/ContactCard.vue:212
 msgid "Grant Manager Access"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:177
+msgid "Grant manager access"
 msgstr ""
 
 #. Option for the 'Color' (Select) field in DocType 'HD Agent Status'
@@ -3932,10 +4444,10 @@ msgstr ""
 #. Name of a DocType
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:177
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.json:133
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:119
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:187
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:125
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:193
 #: helpdesk/helpdesk/doctype/hd_team/hd_team.json:106
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:620
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:641
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:75
 #: helpdesk/helpdesk/doctype/hd_ticket_priority/hd_ticket_priority.json:85
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.json:123
@@ -3948,9 +4460,9 @@ msgstr ""
 #. Name of a role
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:186
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.json:137
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:177
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:183
 #: helpdesk/helpdesk/doctype/hd_team/hd_team.json:110
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:629
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:650
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:84
 #: helpdesk/helpdesk/doctype/hd_ticket_priority/hd_ticket_priority.json:95
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.json:128
@@ -3988,6 +4500,11 @@ msgstr ""
 #. Name of a DocType
 #: helpdesk/helpdesk/doctype/hd_notification/hd_notification.json:89
 msgid "HD Notification"
+msgstr ""
+
+#. Name of a DocType
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:3
+msgid "HD Project"
 msgstr ""
 
 #. Name of a DocType
@@ -4054,7 +4571,7 @@ msgstr ""
 #. Name of a DocType
 #. Label of the ticket (Link) field in DocType 'HD Ticket Activity'
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement_dashboard.py:7
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:575
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:596
 #: helpdesk/helpdesk/doctype/hd_ticket_activity/hd_ticket_activity.json:17
 msgid "HD Ticket"
 msgstr ""
@@ -4138,8 +4655,20 @@ msgid "Helpdesk"
 msgstr ""
 
 #. Label of a Card Break in the Helpdesk Workspace
-#: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:128
+#: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:138
 msgid "Helpdesk Reports"
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:386
+msgid "Helpdesk is signed in to another account. Switch accounts or use a separate browser profile, then open a new link from My Feedback."
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:397
+msgid "Helpdesk link unavailable"
+msgstr ""
+
+#: desk/src/pages/setup/preview.ts:18
+msgid "Here's a fresh reset link. It stays valid for 24 hours."
 msgstr ""
 
 #: desk/src/pages/setup/SetupPreview.vue:269
@@ -4154,6 +4683,18 @@ msgstr ""
 msgid "Hey"
 msgstr ""
 
+#: desk/src/pages/setup/preview.ts:17
+msgid "Hi Daniel,"
+msgstr ""
+
+#: desk/src/pages/setup/preview.ts:20
+msgid "Hi Daniel, we are looking into this issue."
+msgstr ""
+
+#: desk/src/pages/setup/preview.ts:10
+msgid "Hi,"
+msgstr ""
+
 #. Label of the hide_raise_ticket_button (Check) field in DocType 'HD Settings'
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:278
 msgid "Hide Raise a ticket button"
@@ -4161,6 +4702,14 @@ msgstr ""
 
 #: desk/src/components/SavedReplyActions/SavedReplyActions.vue:26
 msgid "Hide actions"
+msgstr ""
+
+#: desk/src/composables/useView.ts:229
+msgid "Hide from sidebar"
+msgstr ""
+
+#: desk/src/composables/useView.ts:238
+msgid "Hide view from sidebar"
 msgstr ""
 
 #. Option for the 'Level' (Select) field in DocType 'HD Ticket Priority'
@@ -4210,7 +4759,9 @@ msgstr ""
 msgid "Holidays"
 msgstr ""
 
+#: desk/src/components/layouts/layoutSettings.ts:20
 #: desk/src/pages/home/Home.vue:5 desk/src/pages/setup/SetupPreviewDesk.vue:627
+#: studio/helpdesk/stores/settings/index.ts:92
 msgid "Home"
 msgstr ""
 
@@ -4234,6 +4785,7 @@ msgstr ""
 #: desk/src/pages/setup/SetupPreviewDesk.vue:154
 #: desk/src/pages/setup/SetupPreviewDesk.vue:193
 #: studio/helpdesk/components/settings/PortalOrganizationTickets.vue:18
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:21
 msgid "ID"
 msgstr ""
 
@@ -4348,8 +4900,50 @@ msgstr ""
 msgid "Image updated successfully."
 msgstr ""
 
+#: shared/src/utils.ts:96
+msgid "In 1 hour"
+msgstr ""
+
+#: shared/src/utils.ts:93
+msgid "In 1 minute"
+msgstr ""
+
+#: shared/src/utils.ts:109
+msgid "In 1 year"
+msgstr ""
+
 #: desk/src/pages/call-logs/CallLogModal.vue:218
 msgid "In Progress"
+msgstr ""
+
+#: shared/src/utils.ts:103
+#, python-brace-format
+msgid "In {0} days"
+msgstr ""
+
+#: shared/src/utils.ts:97
+#, python-brace-format
+msgid "In {0} hours"
+msgstr ""
+
+#: shared/src/utils.ts:95
+#, python-brace-format
+msgid "In {0} minutes"
+msgstr ""
+
+#: shared/src/utils.ts:107
+#, python-brace-format
+msgid "In {0} months"
+msgstr ""
+
+#: shared/src/utils.ts:105
+#, python-brace-format
+msgid "In {0} weeks"
+msgstr ""
+
+#: shared/src/utils.ts:111
+#, python-brace-format
+msgid "In {0} years"
 msgstr ""
 
 #: desk/src/components/Settings/Agents.vue:122
@@ -4369,6 +4963,7 @@ msgid "Incoming mail"
 msgstr ""
 
 #. Option for the 'Customer Type' (Select) field in DocType 'HD Customer'
+#: desk/src/composables/customer.ts:159
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:42
 msgid "Individual"
 msgstr ""
@@ -4386,9 +4981,13 @@ msgstr ""
 msgid "Instantly send e-mail"
 msgstr ""
 
-#: helpdesk/utils.py:29
+#: helpdesk/utils.py:41
 #, python-brace-format
 msgid "Insufficient Permission for {0}"
+msgstr ""
+
+#: desk/src/components/Settings/settingsModal.ts:174
+msgid "Integrations"
 msgstr ""
 
 #: desk/src/components/ticket-agent/analytics/ConversationSummary.vue:60
@@ -4424,12 +5023,33 @@ msgid "Invalid availability"
 msgstr ""
 
 #: desk/src/components/customer/NewCustomerDialog.vue:186
+#: desk/src/composables/contact.ts:288
 msgid "Invalid email address"
+msgstr ""
+
+#: desk/src/composables/contact.ts:231
+#, python-brace-format
+msgid "Invalid email address: {0}"
 msgstr ""
 
 #: helpdesk/api/comment.py:27
 #, python-brace-format
 msgid "Invalid emoji. Only preset emojis are allowed: {0}"
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:155 helpdesk/api/remote_intake.py:640
+#: helpdesk/api/remote_intake.py:654 helpdesk/api/remote_intake.py:658
+#: helpdesk/api/remote_intake.py:673 helpdesk/api/remote_intake.py:687
+#: helpdesk/api/remote_intake.py:729
+msgid "Invalid feedback attachments."
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:125
+msgid "Invalid feedback origin."
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:130
+msgid "Invalid feedback submission ID."
 msgstr ""
 
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:480
@@ -4459,13 +5079,37 @@ msgstr ""
 msgid "Invitation Expired"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/organization.ts:210
+msgid "Invitation cancelled"
+msgstr ""
+
 #: desk/src/components/Settings/InviteAgents.vue:248
 #: desk/src/components/customer/RevokeInviteButton.vue:40
 msgid "Invitation cancelled successfully"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/organization.ts:213
+msgid "Invitation cancelled, but the notice could not be emailed"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:161
+msgid "Invitation created, but the email could not be sent"
+msgstr ""
+
+#: desk/src/composables/contact.ts:495
+msgid "Invitation email resent successfully"
+msgstr ""
+
 #: desk/src/pages/contact/Contact.vue:253
 msgid "Invitation expired. Resend to invite again."
+msgstr ""
+
+#: desk/src/composables/contact.ts:528
+msgid "Invitation sent"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:162
+msgid "Invitations created, but the emails could not be sent"
 msgstr ""
 
 #: desk/src/components/customer/CustomerContactTab.vue:7
@@ -4474,6 +5118,7 @@ msgid "Invite"
 msgstr ""
 
 #: desk/src/components/Settings/InviteAgents.vue:3
+#: desk/src/components/Settings/settingsModal.ts:115
 msgid "Invite Agents"
 msgstr ""
 
@@ -4595,6 +5240,7 @@ msgid "Is setup complete"
 msgstr ""
 
 #: desk/src/components/contact/EditContactDialog.vue:37
+#: desk/src/composables/contact.ts:425
 msgid "John"
 msgstr ""
 
@@ -4606,6 +5252,10 @@ msgstr ""
 msgid "John, Jane, Doe"
 msgstr ""
 
+#: shared/src/utils.ts:85
+msgid "Just now"
+msgstr ""
+
 #: desk/src/pages/knowledge-base/Article.vue:912
 msgid "KB"
 msgstr ""
@@ -4614,7 +5264,7 @@ msgstr ""
 #. Label of the key (Data) field in DocType 'HD Ticket'
 #. Label of a field in the email-feedback Web Form
 #: helpdesk/helpdesk/doctype/hd_email_feedback/hd_email_feedback.json:31
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:515
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:527
 #: helpdesk/helpdesk/web_form/email_feedback/email_feedback.json:41
 msgid "Key"
 msgstr ""
@@ -4623,14 +5273,20 @@ msgstr ""
 msgid "Keyboard Shortcuts"
 msgstr ""
 
+#: desk/src/components/command-palette/commands.ts:141
+msgid "Keyboard shortcuts"
+msgstr ""
+
 #: desk/src/pages/setup/SetupEmailStep.vue:155
 msgid "Knocking on your inbox…"
 msgstr ""
 
 #. Label of the knowledge_base_tab (Tab Break) field in DocType 'HD Settings'
 #: desk/src/components/Settings/KnowledgeBase/KnowledgeBase.vue:10
+#: desk/src/components/Settings/settingsModal.ts:167
 #: desk/src/components/layouts/Sidebar.vue:367
 #: desk/src/components/layouts/Sidebar.vue:384
+#: desk/src/components/layouts/layoutSettings.ts:35
 #: desk/src/pages/knowledge-base/Article.vue:912
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:6
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:976
@@ -4710,13 +5366,17 @@ msgid "Last 90 Days"
 msgstr ""
 
 #. Label of the last_agent_response (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:531
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:543
 msgid "Last Agent Response"
 msgstr ""
 
 #. Label of the last_customer_response (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:538
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:550
 msgid "Last Customer Response"
+msgstr ""
+
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:31
+msgid "Last Modified"
 msgstr ""
 
 #: desk/src/pages/home/components/RecentFeedback.vue:363
@@ -4724,8 +5384,10 @@ msgstr ""
 msgid "Last Month"
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/savedReplies.ts:68
 #: desk/src/components/contact/EditContactDialog.vue:41
 #: desk/src/components/customer/NewCustomerDialog.vue:73
+#: desk/src/composables/contact.ts:430
 msgid "Last Name"
 msgstr ""
 
@@ -4744,11 +5406,17 @@ msgstr ""
 msgid "Last seen"
 msgstr ""
 
+#: studio/helpdesk/studio_page/category/category.ts:32
+#, python-brace-format
+msgid "Last updated on {0}"
+msgstr ""
+
 #: ⁨desk/src/components/Settings/Assignment Rules/AssigneeRules.vue⁩:95
 msgid "Last user assigned by this rule"
 msgstr ""
 
 #: desk/src/components/contact/FeedbackList.vue:119
+#: studio/helpdesk/studio_page/public_kb/public_kb.ts:90
 msgid "Latest"
 msgstr ""
 
@@ -4786,14 +5454,27 @@ msgstr ""
 msgid "Level"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/index.ts:39
+msgid "Light"
+msgstr ""
+
+#: shared/src/themeMenu.ts:24
+msgid "Light Mode"
+msgstr ""
+
 #. Option for the 'Banner preset' (Select) field in DocType 'HD Settings'
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:293
 #: shared/src/settings/BannerPicker.vue:146
 msgid "Lines"
 msgstr ""
 
+#: shared/src/utils.ts:487
 #: studio/helpdesk/components/knowledge_base/PortalArticleBody.vue:95
 msgid "Link copied"
+msgstr ""
+
+#: desk/src/utils.ts:141
+msgid "Link copied."
 msgstr ""
 
 #: studio/helpdesk/components/header/PortalHeaderLinks.vue:4
@@ -4802,13 +5483,16 @@ msgstr ""
 
 #. Option for the 'Apply To' (Select) field in DocType 'HD Form Script'
 #. Label of the list_tab (Tab Break) field in DocType 'HD View'
-#: desk/src/components/ListViewBuilder.vue:1021
-#: desk/src/components/ListViewBuilder.vue:1112
+#: desk/src/components/ListViewBuilder.vue:1024
+#: desk/src/components/ListViewBuilder.vue:1115
 #: desk/src/components/Settings/Holiday/HolidayView.vue:151
+#: desk/src/components/command-palette/ticketListCommands.ts:102
+#: desk/src/composables/useView.ts:383 desk/src/composables/useView.ts:403
 #: desk/src/pages/setup/SetupPreviewDesk.vue:140
-#: desk/src/pages/ticket/Tickets.vue:397
+#: desk/src/pages/ticket/Tickets.vue:400
 #: helpdesk/helpdesk/doctype/hd_form_script/hd_form_script.json:38
 #: helpdesk/helpdesk/doctype/hd_view/hd_view.json:119
+#: studio/helpdesk/stores/views.ts:76 studio/helpdesk/stores/views.ts:249
 msgid "List"
 msgstr ""
 
@@ -4817,7 +5501,7 @@ msgstr ""
 msgid "List Group By"
 msgstr ""
 
-#: desk/src/pages/ticket/Tickets.vue:313
+#: desk/src/pages/ticket/Tickets.vue:316
 msgid "List View"
 msgstr ""
 
@@ -4853,15 +5537,23 @@ msgid "Loading"
 msgstr ""
 
 #: desk/src/components/ticket-agent/AssignTo.vue:105
+#: desk/src/pages/project/ProjectDialog.vue:3
 msgid "Loading..."
+msgstr ""
+
+#: desk/src/components/Settings/SavedReplies/savedReplies.ts:88
+msgid "Location"
 msgstr ""
 
 #: desk/src/components/ticket/TicketCallActions.vue:48
 msgid "Log a Call"
 msgstr ""
 
+#: desk/src/components/command-palette/commands.ts:150
 #: desk/src/components/layouts/MobileSidebar.vue:122
 #: desk/src/components/layouts/Sidebar.vue:184
+#: studio/helpdesk/stores/settings/index.ts:119
+#: studio/helpdesk/stores/settings/index.ts:121
 msgid "Log out"
 msgstr ""
 
@@ -4892,6 +5584,14 @@ msgstr ""
 msgid "Logo"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/organization.ts:226
+msgid "Logo removed"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:222
+msgid "Logo updated"
+msgstr ""
+
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:275
 msgid "Longest wait"
 msgstr ""
@@ -4909,6 +5609,14 @@ msgstr ""
 
 #: desk/src/pages/ticket/MobileTicketAgent.vue:156
 msgid "Mail"
+msgstr ""
+
+#: desk/src/composables/useView.ts:249
+msgid "Make Private"
+msgstr ""
+
+#: desk/src/composables/useView.ts:249
+msgid "Make Public"
 msgstr ""
 
 #: desk/src/components/ticket/TicketCallActions.vue:43
@@ -4933,6 +5641,14 @@ msgstr ""
 msgid "Make knowledge base public"
 msgstr ""
 
+#: desk/src/composables/useView.ts:257
+msgid "Make view private"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:45
+msgid "Manage Organization"
+msgstr ""
+
 #: desk/src/components/layouts/Sidebar.vue:158
 #: desk/src/components/layouts/TrialCard.vue:74
 msgid "Manage billing"
@@ -4944,6 +5660,10 @@ msgstr ""
 
 #: desk/src/components/Settings/SavedReplies/SavedRepliesList.vue:5
 msgid "Manage pre-defined responses that can be used to respond to customer queries."
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:49
+msgid "Manage the organizations you belong to and their members."
 msgstr ""
 
 #: desk/src/components/Settings/Customers/PortalPermissions.vue:5
@@ -4962,6 +5682,10 @@ msgstr ""
 msgid "Manage your email signature."
 msgstr ""
 
+#: studio/helpdesk/stores/settings/organization.ts:54
+msgid "Manage your organization's members and tickets."
+msgstr ""
+
 #: desk/src/components/Settings/Preferences/Preferences.vue:2
 msgid "Manage your personal preferences."
 msgstr ""
@@ -4971,6 +5695,7 @@ msgid "Manage your profile information."
 msgstr ""
 
 #: desk/src/components/customer/ContactCard.vue:25
+#: studio/helpdesk/stores/settings/roles.ts:17
 msgid "Manager"
 msgstr ""
 
@@ -4979,6 +5704,10 @@ msgstr ""
 #: desk/src/pages/MobileNotifications.vue:11
 #: desk/src/pages/MobileNotifications.vue:14
 msgid "Mark all as read"
+msgstr ""
+
+#: desk/src/components/Settings/settingsModal.ts:199
+msgid "Marketplace"
 msgstr ""
 
 #: desk/src/components/layouts/Sidebar.vue:376
@@ -4992,11 +5721,20 @@ msgstr ""
 msgid "Medium"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/roles.ts:17
+msgid "Member"
+msgstr ""
+
 #: studio/helpdesk/components/settings/PortalMemberList.vue:98
 msgid "Member actions"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/organization.ts:197
+msgid "Member removed"
+msgstr ""
+
 #: desk/src/components/Settings/Teams/NewTeam.vue:38
+#: studio/helpdesk/stores/settings/organization.ts:60
 msgid "Members"
 msgstr ""
 
@@ -5023,12 +5761,16 @@ msgstr ""
 msgid "Merge Ticket"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:188
+msgid "Merge ticket"
+msgstr ""
+
 #: desk/src/components/knowledge-base/MergeCategoryModal.vue:2
 msgid "Merge with another category"
 msgstr ""
 
 #. Label of the merged_with (Link) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:507
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:519
 msgid "Merged With"
 msgstr ""
 
@@ -5039,12 +5781,17 @@ msgstr ""
 msgid "Message"
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/savedReplies.ts:64
+msgid "Middle Name"
+msgstr ""
+
 #. Label of the misc_tab (Tab Break) field in DocType 'HD Settings'
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:150
 msgid "Misc"
 msgstr ""
 
 #: desk/src/components/knowledge-base/ArticleAccessModal.vue:11
+#: shared/src/settings/categoryAccess.ts:11
 msgid "Mixed"
 msgstr ""
 
@@ -5053,6 +5800,7 @@ msgid "Mobile App Installation"
 msgstr ""
 
 #. Label of the mobile_no (Data) field in DocType 'HD Customer'
+#: desk/src/components/Settings/SavedReplies/savedReplies.ts:96
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:87
 msgid "Mobile No"
 msgstr ""
@@ -5163,8 +5911,13 @@ msgstr ""
 msgid "My open tickets"
 msgstr ""
 
+#: desk/src/components/Settings/settingsModal.ts:63
+msgid "My settings"
+msgstr ""
+
 #: desk/src/pages/setup/SetupPreview.vue:241
 #: desk/src/pages/setup/SetupPreview.vue:337
+#: studio/helpdesk/stores/settings/index.ts:103
 msgid "My tickets"
 msgstr ""
 
@@ -5183,6 +5936,7 @@ msgstr ""
 #: desk/src/components/ViewModal.vue:7
 #: desk/src/components/customer/NewCustomerDialog.vue:21
 #: desk/src/components/knowledge-base/CategoryModal.vue:106
+#: desk/src/composables/customer.ts:174
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.json:29
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category_tree.js:14
 #: helpdesk/helpdesk/doctype/hd_customer_member/hd_customer_member.json:24
@@ -5227,6 +5981,7 @@ msgid "Negative first"
 msgstr ""
 
 #: desk/src/components/customer/ContactCard.vue:129
+#: desk/src/stores/statusExpiry.ts:38 desk/src/stores/statusExpiry.ts:39
 #: studio/helpdesk/components/settings/PortalMemberList.vue:273
 msgid "Never"
 msgstr ""
@@ -5276,6 +6031,10 @@ msgstr ""
 msgid "New Password"
 msgstr ""
 
+#: desk/src/pages/project/ProjectDialog.vue:72
+msgid "New Project"
+msgstr ""
+
 #: desk/src/components/Settings/Sla/SlaPolicyView.vue:3
 msgid "New SLA Policy"
 msgstr ""
@@ -5319,6 +6078,10 @@ msgstr ""
 msgid "New and updated customers sync automatically between Helpdesk and ERPNext."
 msgstr ""
 
+#: desk/src/components/command-palette/commands.ts:109
+msgid "New article"
+msgstr ""
+
 #: desk/src/components/knowledge-base/CategoryModal.vue:245
 msgid "New category"
 msgstr ""
@@ -5340,6 +6103,10 @@ msgstr ""
 msgid "New team"
 msgstr ""
 
+#: desk/src/components/command-palette/commands.ts:101
+msgid "New ticket"
+msgstr ""
+
 #: desk/src/components/Settings/Teams/RenameTeamModal.vue:51
 msgid "New title is required"
 msgstr ""
@@ -5349,19 +6116,24 @@ msgstr ""
 msgid "New {0} account"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:207
 #: desk/src/components/modals/ShortcutsModal.vue:107
 msgid "Next ticket"
+msgstr ""
+
+#: desk/src/pages/project/Projects.vue:49
+msgid "No"
 msgstr ""
 
 #: desk/src/pages/call-logs/CallLogModal.vue:217
 msgid "No Answer"
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:498
+#: desk/src/components/ListViewBuilder.vue:500
 msgid "No Data Found"
 msgstr ""
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:567
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:620
 #, python-brace-format
 msgid "No Email Account found for {0}"
 msgstr ""
@@ -5374,7 +6146,7 @@ msgstr ""
 msgid "No SLA found"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:490
+#: helpdesk/api/dashboard.py:478
 msgid "No Team"
 msgstr ""
 
@@ -5424,6 +6196,10 @@ msgstr ""
 
 #: desk/src/pages/home/components/AvgTimeMetrics.vue:104
 msgid "No average metrics"
+msgstr ""
+
+#: shared/src/settings/pinnedListText.ts:19
+msgid "No categories found"
 msgstr ""
 
 #: desk/src/pages/home/Home.vue:88
@@ -5531,6 +6307,15 @@ msgstr ""
 msgid "No previous ticket"
 msgstr ""
 
+#: desk/src/components/customer/CustomerProjectsTab.vue:25
+#: desk/src/pages/project/Projects.vue:56
+msgid "No projects found"
+msgstr ""
+
+#: shared/src/settings/pinnedListText.ts:32
+msgid "No published articles found"
+msgstr ""
+
 #: desk/src/pages/home/components/PendingTickets.vue:89
 msgid "No reason"
 msgstr ""
@@ -5567,20 +6352,25 @@ msgstr ""
 msgid "No saved replies found"
 msgstr ""
 
+#: desk/src/composables/contact.ts:550
+msgid "No system user is linked with this contact"
+msgstr ""
+
 #: desk/src/components/tag/Tags.vue:83
 msgid "No tags yet, type to create one"
 msgstr ""
 
 #: desk/src/components/customer/TicketsTab.vue:51
-#: desk/src/pages/ticket/Tickets.vue:224
+#: desk/src/pages/ticket/Tickets.vue:227
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:151
 msgid "No tickets found"
 msgstr ""
 
-#: desk/src/pages/ticket/Tickets.vue:234
+#: desk/src/pages/ticket/Tickets.vue:237
 msgid "No tickets found for the applied filters. Try adjusting or clearing your filters."
 msgstr ""
 
-#: desk/src/pages/ticket/Tickets.vue:230
+#: desk/src/pages/ticket/Tickets.vue:233
 msgid "No tickets found for this view. Try adjusting your filters or creating a new view."
 msgstr ""
 
@@ -5590,6 +6380,10 @@ msgstr ""
 
 #: studio/helpdesk/components/settings/PortalOrganizationTickets.vue:96
 msgid "No tickets from this organization yet."
+msgstr ""
+
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:153
+msgid "No tickets match the applied filters. Try adjusting or clearing them."
 msgstr ""
 
 #: studio/helpdesk/components/settings/PortalOrganizationTickets.vue:95
@@ -5619,7 +6413,7 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: helpdesk/api/ticket.py:89 helpdesk/utils.py:191 helpdesk/utils.py:226
+#: helpdesk/api/ticket.py:89 helpdesk/utils.py:186 helpdesk/utils.py:221
 msgid "Not Allowed"
 msgstr ""
 
@@ -5658,6 +6452,14 @@ msgstr ""
 msgid "Nothing left in {0}"
 msgstr ""
 
+#: shared/src/settings/pinnedListText.ts:13
+msgid "Nothing pinned yet. The home page will list all categories alphabetically."
+msgstr ""
+
+#: shared/src/settings/pinnedListText.ts:28
+msgid "Nothing pinned yet. The home page will show no featured articles."
+msgstr ""
+
 #. Label of a Link in the Helpdesk Workspace
 #: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:52
 msgid "Notification Settings"
@@ -5686,8 +6488,12 @@ msgid "Old Parent"
 msgstr ""
 
 #. Label of the on_hold_since (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:232
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:234
 msgid "On Hold Since"
+msgstr ""
+
+#: studio/helpdesk/composables/useTicketDetails.ts:72
+msgid "On hold"
 msgstr ""
 
 #: studio/helpdesk/components/knowledge_base/PortalTableOfContents.vue:12
@@ -5719,7 +6525,7 @@ msgstr ""
 msgid "Only agents can read this article."
 msgstr ""
 
-#: helpdesk/api/ticket_stats.py:284
+#: helpdesk/api/ticket_stats.py:285
 msgid "Only an Agent Manager can compare agents."
 msgstr ""
 
@@ -5772,6 +6578,10 @@ msgstr ""
 
 #: desk/src/pages/setup/SetupProviderPicker.vue:159
 msgid "Open Google Admin console"
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:276
+msgid "Open Helpdesk ticket"
 msgstr ""
 
 #: studio/helpdesk/components/knowledge_base/PortalRelatedArticles.vue:80
@@ -5828,13 +6638,17 @@ msgid "Opened"
 msgstr ""
 
 #. Label of the opening_date (Date) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:301
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:303
 msgid "Opening Date"
 msgstr ""
 
 #. Label of the opening_time (Time) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:311
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:313
 msgid "Opening Time"
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:277
+msgid "Opening your Helpdesk ticket…"
 msgstr ""
 
 #: desk/src/pages/setup/SetupProviderPicker.vue:217
@@ -5874,6 +6688,14 @@ msgstr ""
 msgid "Organization Dashboard"
 msgstr ""
 
+#: shared/src/settings/pinnedListText.ts:30
+msgid "Other articles"
+msgstr ""
+
+#: shared/src/settings/pinnedListText.ts:17
+msgid "Other categories"
+msgstr ""
+
 #: desk/src/components/CallArea.vue:37
 msgid "Outbound Call"
 msgstr ""
@@ -5886,12 +6708,18 @@ msgstr ""
 msgid "Outside working hours notice"
 msgstr ""
 
+#: studio/helpdesk/composables/useTicketDetails.ts:155
+#, python-brace-format
+msgid "Overdue by {0}"
+msgstr ""
+
 #: desk/src/components/ticket-agent/TicketDetailsTab.vue:30
 #: desk/src/pages/setup/SetupPreviewDesk.vue:514
 msgid "Overview"
 msgstr ""
 
 #: desk/src/components/Settings/SavedReplies/SavedRepliesList.vue:88
+#: studio/helpdesk/stores/settings/roles.ts:17
 msgid "Owner"
 msgstr ""
 
@@ -5918,6 +6746,7 @@ msgid "Parent field, child field, and parent-child mapping are required."
 msgstr ""
 
 #. Option for the 'Customer Type' (Select) field in DocType 'HD Customer'
+#: desk/src/composables/customer.ts:164
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:42
 msgid "Partnership"
 msgstr ""
@@ -5953,8 +6782,9 @@ msgstr ""
 
 #. Option for the 'SLA Status' (Select) field in DocType 'HD Ticket'
 #. Option for the 'Category' (Select) field in DocType 'HD Ticket Status'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:209
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.json:61
+#: shared/src/ticketCells.ts:30
 msgid "Paused"
 msgstr ""
 
@@ -5980,19 +6810,24 @@ msgstr ""
 msgid "Pending Tickets"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:607
+#: studio/helpdesk/composables/useTicketDetails.ts:100
+#, python-brace-format
+msgid "Pending since {0}"
+msgstr ""
+
+#: helpdesk/api/dashboard.py:579
 msgid "Percentage of total tickets by channel"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:569
+#: helpdesk/api/dashboard.py:545
 msgid "Percentage of total tickets by priority"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:497
+#: helpdesk/api/dashboard.py:485
 msgid "Percentage of total tickets by team"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:533
+#: helpdesk/api/dashboard.py:515
 msgid "Percentage of total tickets by type"
 msgstr ""
 
@@ -6017,14 +6852,28 @@ msgstr ""
 msgid "Personal mobile no"
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/savedReplies.ts:84
 #: desk/src/components/contact/EditContactDialog.vue:80
 #: desk/src/components/ticket/SetContactPhoneModal.vue:25
+#: desk/src/composables/contact.ts:454
 msgid "Phone"
+msgstr ""
+
+#: desk/src/composables/contact.ts:460
+msgid "Phone Numbers"
 msgstr ""
 
 #: desk/src/components/contact/EditContactDialog.vue:24
 #: desk/src/components/contact/NewContactDialog.vue:41
 msgid "Photo"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/profile.ts:53
+msgid "Photo removed"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/profile.ts:49
+msgid "Photo updated"
 msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_agent/hd_agent.py:82
@@ -6035,6 +6884,10 @@ msgstr ""
 #: desk/src/components/ticket-agent/timeline/TimelineCommentRow.vue:208
 #: shared/src/settings/PinnedListDialog.vue:146
 msgid "Pin"
+msgstr ""
+
+#: desk/src/composables/useView.ts:220
+msgid "Pin View"
 msgstr ""
 
 #: desk/src/pages/knowledge-base/Article.vue:880
@@ -6060,6 +6913,7 @@ msgstr ""
 #. Label of the pinned (Check) field in DocType 'HD Article'
 #. Label of the pinned (Check) field in DocType 'HD Article Category'
 #. Label of the pinned (Check) field in DocType 'HD View'
+#: desk/src/components/command-palette/ticketListCommands.ts:124
 #: desk/src/components/ticket-agent/timeline/TimelineCommentRow.vue:15
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:125
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.json:57
@@ -6077,6 +6931,26 @@ msgstr ""
 
 #: desk/src/pages/knowledge-base/Article.vue:83
 msgid "Pinned article"
+msgstr ""
+
+#: shared/src/settings/pinnedListText.ts:22
+msgid "Pinned articles"
+msgstr ""
+
+#: shared/src/settings/knowledgeBaseDraft.ts:309
+msgid "Pinned articles updated"
+msgstr ""
+
+#: shared/src/settings/pinnedListText.ts:8
+msgid "Pinned categories"
+msgstr ""
+
+#: shared/src/settings/knowledgeBaseDraft.ts:303
+msgid "Pinned categories updated"
+msgstr ""
+
+#: shared/src/settings/pinnedListText.ts:10
+msgid "Pinned categories will appear first on your knowledge base home page, in this order."
 msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:70
@@ -6119,6 +6993,10 @@ msgstr ""
 #: desk/src/pages/call-logs/CallLogModal.vue:373
 #: desk/src/pages/call-logs/CallLogModal.vue:381
 msgid "Please enter a valid phone number"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:140
+msgid "Please enter an email address"
 msgstr ""
 
 #: desk/src/components/Settings/InviteAgents.vue:191
@@ -6178,6 +7056,11 @@ msgstr ""
 msgid "Poor"
 msgstr ""
 
+#: studio/helpdesk/studio_page/public_kb/public_kb.ts:86
+#: studio/helpdesk/studio_page/public_kb/public_kb.ts:89
+msgid "Popular"
+msgstr ""
+
 #. Label of the portal_tab (Tab Break) field in DocType 'HD Settings'
 #: desk/src/pages/ticket/MobileTicketAgent.vue:155
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:118
@@ -6185,6 +7068,7 @@ msgid "Portal"
 msgstr ""
 
 #: desk/src/components/Settings/Customers/PortalPermissions.vue:3
+#: desk/src/components/Settings/settingsModal.ts:162
 msgid "Portal Settings"
 msgstr ""
 
@@ -6199,8 +7083,13 @@ msgid "Positive first"
 msgstr ""
 
 #: desk/src/components/Settings/Preferences/Preferences.vue:6
+#: desk/src/components/Settings/settingsModal.ts:77
 #: studio/helpdesk/components/ui/PortalSkeleton.vue:319
 msgid "Preferences"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/profile.ts:36
+msgid "Preferences updated"
 msgstr ""
 
 #: desk/src/components/Settings/Preferences/Preferences.vue:75
@@ -6222,6 +7111,7 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:219
 #: desk/src/components/modals/ShortcutsModal.vue:108
 msgid "Previous ticket"
 msgstr ""
@@ -6259,6 +7149,8 @@ msgstr ""
 #. Label of a field in the tickets Web Form
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:59
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRulesListView.vue⁩:30
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:52
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:53
 #: desk/src/components/customer/TicketsTab.vue:220
 #: desk/src/components/customer/TicketsTab.vue:253
 #: desk/src/pages/SearchAgent.vue:68 desk/src/pages/SearchAgent.vue:69
@@ -6268,9 +7160,11 @@ msgstr ""
 #: desk/src/pages/setup/SetupPreviewDesk.vue:550
 #: helpdesk/helpdesk/doctype/hd_service_level_priority/hd_service_level_priority.json:22
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:312
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:120
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:122
 #: helpdesk/helpdesk/doctype/hd_ticket_type/hd_ticket_type.json:28
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:94
+#: studio/helpdesk/composables/useTicketDetails.ts:38
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:27
 msgid "Priority"
 msgstr ""
 
@@ -6284,12 +7178,14 @@ msgid "Priority {0} has been repeated."
 msgstr ""
 
 #. Option for the 'Visibility' (Select) field in DocType 'HD Article'
+#: desk/src/components/command-palette/ticketListCommands.ts:125
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:95
+#: shared/src/settings/categoryAccess.ts:10
 msgid "Private"
 msgstr ""
 
 #: desk/src/components/layouts/AppSidebar.vue:257
-#: desk/src/pages/ticket/Tickets.vue:333
+#: desk/src/pages/ticket/Tickets.vue:336
 msgid "Private Views"
 msgstr ""
 
@@ -6303,22 +7199,58 @@ msgid "Product experts"
 msgstr ""
 
 #: desk/src/components/Settings/Profile/Profile.vue:3
+#: desk/src/components/Settings/settingsModal.ts:68
 msgid "Profile"
+msgstr ""
+
+#: desk/src/composables/contact.ts:415
+msgid "Profile Picture"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/profile.ts:45
+msgid "Profile updated"
 msgstr ""
 
 #: desk/src/components/Settings/Profile/Profile.vue:128
 msgid "Profile updated successfully."
 msgstr ""
 
+#. Label of the project (Link) field in DocType 'HD Ticket'
+#. Label of a Link in the Helpdesk Workspace
+#: desk/src/pages/project/ProjectDialog.vue:73
+#: helpdesk/api/remote_intake.py:735
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:582
+#: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:98
+msgid "Project"
+msgstr ""
+
+#. Label of the title (Data) field in DocType 'HD Project'
+#: desk/src/pages/project/ProjectDialog.vue:10
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:22
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:12
+msgid "Project Name"
+msgstr ""
+
+#. Group in HD Customer's connections
+#: desk/src/components/customer/CustomerProjectsTab.vue:4
+#: desk/src/components/layouts/layoutSettings.ts:45
+#: desk/src/pages/customer/Customer.vue:176
+#: desk/src/pages/project/Projects.vue:5 desk/src/pages/project/Projects.vue:58
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:119
+msgid "Projects"
+msgstr ""
+
 #. Option for the 'Visibility' (Select) field in DocType 'HD Article'
 #. Label of the public (Check) field in DocType 'HD View'
+#: desk/src/components/command-palette/ticketListCommands.ts:123
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:95
 #: helpdesk/helpdesk/doctype/hd_view/hd_view.json:94
+#: shared/src/settings/categoryAccess.ts:8
 msgid "Public"
 msgstr ""
 
 #: desk/src/components/layouts/AppSidebar.vue:250
-#: desk/src/pages/ticket/Tickets.vue:348
+#: desk/src/pages/ticket/Tickets.vue:351
 msgid "Public Views"
 msgstr ""
 
@@ -6365,6 +7297,7 @@ msgstr ""
 
 #: desk/src/pages/setup/SetupPreview.vue:247
 #: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue:98
+#: studio/helpdesk/stores/session.ts:49
 msgid "Raise a ticket"
 msgstr ""
 
@@ -6373,7 +7306,7 @@ msgid "Raise the limit or choose a smaller plan to end your trial."
 msgstr ""
 
 #. Label of the raised_by (Data) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:98
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:100
 msgid "Raised By (Email)"
 msgstr ""
 
@@ -6392,16 +7325,17 @@ msgstr ""
 msgid "Rate Your Support Experience"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:426
+#: helpdesk/api/dashboard.py:423
 msgid "Rated Tickets"
 msgstr ""
 
 #. Label of the feedback_rating (Rating) field in DocType 'HD Ticket'
 #. Label of the rating (Rating) field in DocType 'HD Ticket Feedback Option'
 #: desk/src/pages/home/components/RecentFeedback.vue:313
-#: helpdesk/api/dashboard.py:432
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:404
+#: helpdesk/api/dashboard.py:429
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:406
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:20
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:31
 msgid "Rating"
 msgstr ""
 
@@ -6442,6 +7376,14 @@ msgstr ""
 msgid "Recent"
 msgstr ""
 
+#: helpdesk/api/remote_intake.py:761
+msgid "Recent Console Errors"
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:762
+msgid "Recent Console Warnings"
+msgstr ""
+
 #: desk/src/components/ticket-agent/TicketDetailsTab.vue:289
 #: desk/src/pages/home/components/PendingTickets.vue:228
 #: desk/src/pages/setup/SetupPreviewDesk.vue:586
@@ -6476,7 +7418,7 @@ msgid "Red"
 msgstr ""
 
 #. Label of the reference_tab (Tab Break) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:425
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:427
 msgid "Reference"
 msgstr ""
 
@@ -6513,6 +7455,11 @@ msgstr ""
 msgid "Related articles:"
 msgstr ""
 
+#. Label of the remote_submission_key (Data) field in DocType 'HD Ticket'
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:496
+msgid "Remote Submission Key"
+msgstr ""
+
 #: desk/src/components/Settings/General/components/LogoUpload.vue:51
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:79
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:80
@@ -6521,6 +7468,7 @@ msgstr ""
 #: desk/src/pages/setup/SetupTeamStep.vue:79
 #: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue:73
 #: studio/helpdesk/components/ticket/PortalAttachments.vue:77
+#: studio/helpdesk/stores/settings/organization.ts:193
 msgid "Remove"
 msgstr ""
 
@@ -6569,6 +7517,10 @@ msgstr ""
 msgid "Remove logo"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/organization.ts:191
+msgid "Remove member"
+msgstr ""
+
 #: desk/src/components/knowledge-base/CategoryModal.vue:33
 #: desk/src/components/knowledge-base/CategoryModal.vue:37
 msgid "Remove parent"
@@ -6583,6 +7535,14 @@ msgstr ""
 msgid "Remove row"
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:95
+msgid "Remove tag"
+msgstr ""
+
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:94
+msgid "Remove tags"
+msgstr ""
+
 #: desk/src/components/SavedReplyActions/SavedReplyActionChip.vue:45
 #, python-brace-format
 msgid "Remove {0}"
@@ -6592,6 +7552,7 @@ msgstr ""
 #: desk/src/components/Settings/Teams/TeamsList.vue:161
 #: desk/src/components/ticket-agent/TicketSubjectModal.vue:20
 #: desk/src/pages/ticket/MobileTicketAgent.vue:207
+#: studio/helpdesk/stores/views.ts:270
 msgid "Rename"
 msgstr ""
 
@@ -6609,6 +7570,11 @@ msgstr ""
 
 #: studio/helpdesk/components/list/PortalViewModal.vue:4
 msgid "Rename view"
+msgstr ""
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:145
+#, python-brace-format
+msgid "Reopened by {0}"
 msgstr ""
 
 #: desk/src/components/notifications/NotificationFilters.vue:35
@@ -6678,6 +7644,18 @@ msgstr ""
 msgid "Reply on a ticket"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:123
+msgid "Reply to ticket"
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:575
+msgid "Reporter email or username is required."
+msgstr ""
+
+#: studio/helpdesk/composables/useTicketDetails.ts:81
+msgid "Request received"
+msgstr ""
+
 #: desk/src/pages/setup/SetupPreviewDesk.vue:717
 msgid "Request: dark mode for the portal"
 msgstr ""
@@ -6713,6 +7691,10 @@ msgstr ""
 msgid "Reset content"
 msgstr ""
 
+#: desk/src/composables/contact.ts:558
+msgid "Reset password email sent successfully"
+msgstr ""
+
 #: desk/src/components/view-controls/ColumnSettings.vue:91
 msgid "Reset to Default"
 msgstr ""
@@ -6736,32 +7718,36 @@ msgstr ""
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:645
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:727
 #: desk/src/pages/setup/SetupPreviewDesk.vue:502
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:420
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:422
+#: studio/helpdesk/composables/useTicketDetails.ts:117
+#: studio/helpdesk/composables/useTicketDetails.ts:118
+#: studio/helpdesk/composables/useTicketDetails.ts:120
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:25
 msgid "Resolution"
 msgstr ""
 
 #. Label of the resolution_by (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:217
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:219
 msgid "Resolution By"
 msgstr ""
 
 #. Label of the resolution_date (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:322
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:324
 msgid "Resolution Date"
 msgstr ""
 
 #. Label of the resolution_details (Text Editor) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:284
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:286
 msgid "Resolution Details"
 msgstr ""
 
 #. Option for the 'SLA Status' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:209
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
 msgid "Resolution Due"
 msgstr ""
 
 #. Label of the resolution_failed_by (Duration) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:563
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:575
 msgid "Resolution Failed By"
 msgstr ""
 
@@ -6769,7 +7755,7 @@ msgstr ""
 #. Priority'
 #. Label of the resolution_time (Duration) field in DocType 'HD Ticket'
 #: helpdesk/helpdesk/doctype/hd_service_level_priority/hd_service_level_priority.json:36
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:332
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:334
 msgid "Resolution Time"
 msgstr ""
 
@@ -6797,12 +7783,12 @@ msgstr ""
 
 #. Label of the response_tab (Tab Break) field in DocType 'HD Ticket'
 #: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:89
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:415
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:417
 msgid "Response"
 msgstr ""
 
 #. Label of the response_by (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:193
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:195
 msgid "Response By"
 msgstr ""
 
@@ -6887,6 +7873,10 @@ msgstr ""
 msgid "Revoke Manager Access"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/organization.ts:177
+msgid "Revoke manager access"
+msgstr ""
+
 #. Label of the rgt (Int) field in DocType 'HD Article Category'
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.json:85
 msgid "Right"
@@ -6906,6 +7896,10 @@ msgstr ""
 
 #: helpdesk/api/customer.py:477
 msgid "Role of primary contact cannot be changed"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:184
+msgid "Role updated"
 msgstr ""
 
 #: desk/src/components/customer/ContactCard.vue:240
@@ -6946,7 +7940,7 @@ msgstr ""
 #. Label of the sla_tab (Tab Break) field in DocType 'HD Ticket'
 #: desk/src/pages/home/components/PendingTickets.vue:213
 #: desk/src/pages/ticket/MobileTicketAgent.vue:140
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:184
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:186
 msgid "SLA"
 msgstr ""
 
@@ -6956,7 +7950,7 @@ msgstr ""
 
 #. Label of the service_level_agreement_creation (Datetime) field in DocType
 #. 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:225
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:227
 msgid "SLA Creation"
 msgstr ""
 
@@ -6966,8 +7960,12 @@ msgstr ""
 msgid "SLA Mapping"
 msgstr ""
 
+#: desk/src/components/Settings/settingsModal.ts:127
+msgid "SLA Policies"
+msgstr ""
+
 #. Label of the agreement_status (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:208
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:210
 msgid "SLA Status"
 msgstr ""
 
@@ -6977,6 +7975,10 @@ msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.py:31
 msgid "SLA disabled"
+msgstr ""
+
+#: studio/helpdesk/composables/useTicketDetails.ts:145
+msgid "SLA failed"
 msgstr ""
 
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:259
@@ -7007,6 +8009,10 @@ msgstr ""
 msgid "SLA policy duplicated successfully."
 msgstr ""
 
+#: desk/src/stores/sla.ts:113
+msgid "SLA policy name is required."
+msgstr ""
+
 #: desk/src/components/Settings/Sla/SlaPolicyListItem.vue:178
 msgid "SLA policy status updated successfully."
 msgstr ""
@@ -7032,7 +8038,7 @@ msgid "Saturday"
 msgstr ""
 
 #. Button label of the email-feedback Web Form
-#: desk/src/components/ListViewBuilder.vue:941
+#: desk/src/components/ListViewBuilder.vue:944
 #: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRuleView.vue⁩:20
 #: desk/src/components/Settings/EmailNotifications/Notification.vue:23
 #: desk/src/components/Settings/FieldDependency/FieldDependency.vue:23
@@ -7053,6 +8059,7 @@ msgstr ""
 #: desk/src/pages/call-logs/CallLogModal.vue:230
 #: desk/src/pages/home/Home.vue:27
 #: desk/src/pages/knowledge-base/Article.vue:158
+#: desk/src/pages/project/ProjectDialog.vue:48
 #: helpdesk/helpdesk/web_form/email_feedback/email_feedback.json:10
 #: shared/src/settings/PinnedListDialog.vue:186
 #: studio/helpdesk/components/list/PortalViewModal.vue:7
@@ -7073,11 +8080,12 @@ msgstr ""
 
 #: desk/src/components/SavedRepliesSelectorModal.vue:6
 #: desk/src/components/Settings/SavedReplies/SavedRepliesList.vue:3
+#: desk/src/components/Settings/settingsModal.ts:151
 #: desk/src/components/layouts/Sidebar.vue:385
 msgid "Saved Replies"
 msgstr ""
 
-#: desk/src/pages/ticket/Tickets.vue:327
+#: desk/src/pages/ticket/Tickets.vue:330
 msgid "Saved Views"
 msgstr ""
 
@@ -7134,7 +8142,7 @@ msgstr ""
 #: desk/src/pages/SearchAgent.vue:7
 #: desk/src/pages/setup/SetupPreviewDesk.vue:44
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:327
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:449
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:451
 #: studio/helpdesk/components/settings/PortalMemberList.vue:7
 #: studio/helpdesk/components/settings/PortalOrganizationList.vue:4
 #: studio/helpdesk/components/settings/PortalOrganizationTickets.vue:7
@@ -7163,12 +8171,20 @@ msgstr ""
 msgid "Search articles (e.g. billing, integration, or general)"
 msgstr ""
 
+#: shared/src/settings/pinnedListText.ts:29
+msgid "Search articles to pin"
+msgstr ""
+
 #: shared/src/settings/BannerPicker.vue:19
 msgid "Search articles..."
 msgstr ""
 
 #: desk/src/components/customer/TicketsTab.vue:9
 msgid "Search by ID or Subject"
+msgstr ""
+
+#: shared/src/settings/pinnedListText.ts:16
+msgid "Search categories to pin"
 msgstr ""
 
 #: desk/src/components/command-palette/CommandPalette.vue:60
@@ -7186,6 +8202,11 @@ msgstr ""
 
 #: shared/src/filter/Filter.vue:120
 msgid "Search fields..."
+msgstr ""
+
+#: desk/src/components/command-palette/commands.ts:188
+#, python-brace-format
+msgid "Search for \"{0}\""
 msgstr ""
 
 #: shared/src/IconPicker.vue:43 shared/src/IconPicker.vue:44
@@ -7284,7 +8305,12 @@ msgstr ""
 msgid "Select Child Field values"
 msgstr ""
 
+#: desk/src/composables/customer.ts:187
+msgid "Select Country"
+msgstr ""
+
 #: desk/src/components/contact/EditContactDialog.vue:159
+#: desk/src/composables/contact.ts:468
 msgid "Select Customer"
 msgstr ""
 
@@ -7305,7 +8331,7 @@ msgid "Select a Value"
 msgstr ""
 
 #: desk/src/components/ticket-agent/BulkEditModal.vue:9
-#: desk/src/components/ticket-agent/BulkEditModal.vue:121
+#: desk/src/components/ticket-agent/BulkEditModal.vue:131
 msgid "Select a field"
 msgstr ""
 
@@ -7319,6 +8345,15 @@ msgstr ""
 
 #: desk/src/components/view-controls/Filter.vue:424
 msgid "Select an Option"
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:150
+msgid "Select an active ticket type."
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:146
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:148
+msgid "Select an enabled project belonging to this customer."
 msgstr ""
 
 #: shared/src/IconPicker.vue:87 shared/src/ViewIconField.vue:16
@@ -7379,7 +8414,7 @@ msgstr ""
 #: desk/src/components/SavedReplyActions/SavedReplyActionChip.vue:7
 #: desk/src/components/Settings/SavedReplies/components/ActionValue.vue:122
 #: desk/src/components/knowledge-base/CategoryRow.vue:25
-#: desk/src/components/ticket-agent/BulkEditModal.vue:115
+#: desk/src/components/ticket-agent/BulkEditModal.vue:125
 #, python-brace-format
 msgid "Select {0}"
 msgstr ""
@@ -7519,9 +8554,17 @@ msgstr ""
 msgid "Set as primary"
 msgstr ""
 
+#: desk/src/components/command-palette/availabilityCommands.ts:15
+msgid "Set availability"
+msgstr ""
+
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.py:149
 #, python-brace-format
 msgid "Set both Break Start and Break End in row <u>{0}</u>, or neither."
+msgstr ""
+
+#: desk/src/stores/sla.ts:309
+msgid "Set both break start and break end, or neither."
 msgstr ""
 
 #. Label of the knowledge_base_home_page_for_guests (Check) field in DocType
@@ -7531,14 +8574,27 @@ msgstr ""
 msgid "Set knowledge base as guest home"
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:51
+msgid "Set priority"
+msgstr ""
+
 #: desk/src/components/AvailabilityDialog.vue:8
 #: desk/src/components/AvailabilityMenu.vue:66
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:44
 #: desk/src/components/layouts/MobileSidebar.vue:77
 msgid "Set status"
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:58
+msgid "Set team"
+msgstr ""
+
 #: desk/src/components/Settings/Sla/SlaPolicyView.vue:258
 msgid "Set the default status assigned when a ticket is created, and the status to apply when a ticket is reopened. If not specified, the default status from HD Settings will be used."
+msgstr ""
+
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:66
+msgid "Set ticket type"
 msgstr ""
 
 #: desk/src/pages/setup/SetupEmailStep.vue:221
@@ -7596,15 +8652,19 @@ msgid "Setting up"
 msgstr ""
 
 #. Label of the column_break_feto (Column Break) field in DocType 'HD Team'
+#: desk/src/components/command-palette/commands.ts:132
 #: desk/src/components/layouts/Sidebar.vue:174
 #: desk/src/components/layouts/Sidebar.vue:400
 #: helpdesk/helpdesk/doctype/hd_team/hd_team.json:51
+#: studio/helpdesk/stores/settings/index.ts:112
 msgid "Settings"
 msgstr ""
 
 #: desk/src/components/Settings/General/General.vue:181
 #: desk/src/components/Settings/General/General.vue:219
 #: shared/src/settings/PortalPermissionsForm.vue:155
+#: shared/src/settings/knowledgeBaseDraft.ts:237
+#: shared/src/settings/knowledgeBaseDraft.ts:332
 msgid "Settings updated"
 msgstr ""
 
@@ -7668,6 +8728,10 @@ msgstr ""
 msgid "Show end users a different view"
 msgstr ""
 
+#: desk/src/composables/useView.ts:230
+msgid "Show in sidebar"
+msgstr ""
+
 #: desk/src/components/modals/ShortcutsModal.vue:79
 msgid "Show keyboard shortcuts"
 msgstr ""
@@ -7683,6 +8747,10 @@ msgstr ""
 
 #: studio/helpdesk/components/ticket/PortalEmailContent.vue:129
 msgid "Show quoted text"
+msgstr ""
+
+#: desk/src/components/command-palette/ticketListCommands.ts:50
+msgid "Show tickets assigned to me"
 msgstr ""
 
 #: desk/src/pages/setup/SetupProviderPicker.vue:18
@@ -7755,6 +8823,10 @@ msgstr ""
 msgid "Skip setup?"
 msgstr ""
 
+#: studio/helpdesk/composables/useTicketDetails.ts:162
+msgid "Skipped"
+msgstr ""
+
 #: desk/src/components/SavedReplyActions/SavedReplyActions.vue:215
 #, python-brace-format
 msgid "Skipped {0} saved reply action(s) that are no longer valid"
@@ -7789,6 +8861,10 @@ msgstr ""
 msgid "Some fields are now hidden from customers"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/core.ts:61
+msgid "Something went wrong"
+msgstr ""
+
 #: desk/src/components/view-controls/SortBy.vue:9
 #: desk/src/components/view-controls/SortBy.vue:21
 #: desk/src/components/view-controls/SortBy.vue:232
@@ -7802,16 +8878,16 @@ msgid "Source"
 msgstr ""
 
 #. Label of the source_article (Link) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:458
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:460
 msgid "Source Article"
 msgstr ""
 
 #. Label of the source_search (Data) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:473
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:475
 msgid "Source Search"
 msgstr ""
 
-#: helpdesk/api/knowledge_base.py:808
+#: helpdesk/api/knowledge_base.py:807
 msgid "Source and target category cannot be same"
 msgstr ""
 
@@ -7821,6 +8897,10 @@ msgstr ""
 
 #: desk/src/components/ticket/TicketMergeModal.vue:44
 msgid "Source and target tickets which are to be merged cannot be the same."
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:735
+msgid "Source site"
 msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_ticket/api.py:266
@@ -7833,12 +8913,16 @@ msgstr ""
 
 #. Label of the split_and_merge_section (Section Break) field in DocType 'HD
 #. Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:493
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:505
 msgid "Split and Merge"
 msgstr ""
 
 #: desk/src/pages/setup/SetupWorkspaceStep.vue:80
 msgid "Square, at least 128 × 128 px. PNG, JPG or SVG."
+msgstr ""
+
+#: helpdesk/api/doc.py:667
+msgid "Sr"
 msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_form_script/hd_form_script.js:9
@@ -7884,6 +8968,8 @@ msgstr ""
 #. Label of the status_section (Section Break) field in DocType 'HD Settings'
 #. Label of the status (Link) field in DocType 'HD Ticket'
 #. Label of a field in the tickets Web Form
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:45
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:46
 #: desk/src/components/customer/TicketsTab.vue:219
 #: desk/src/components/customer/TicketsTab.vue:248
 #: desk/src/pages/SearchAgent.vue:59 desk/src/pages/SearchAgent.vue:60
@@ -7893,11 +8979,12 @@ msgstr ""
 #: desk/src/pages/setup/SetupPreviewDesk.vue:195
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:87
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:527
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:108
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:110
 #: helpdesk/helpdesk/report/ticket_analytics/ticket_analytics.js:44
 #: helpdesk/helpdesk/report/ticket_summary/ticket_summary.js:31
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:56
 #: studio/helpdesk/components/settings/PortalOrganizationTickets.vue:20
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:23
 msgid "Status"
 msgstr ""
 
@@ -7907,7 +8994,7 @@ msgid "Status "
 msgstr ""
 
 #. Label of the status_category (Data) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:524
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:536
 msgid "Status Category"
 msgstr ""
 
@@ -7956,6 +9043,10 @@ msgstr ""
 msgid "Status of the ticket, when it is created in the system."
 msgstr ""
 
+#: desk/src/stores/agentStatus.ts:319
+msgid "Status updated successfully."
+msgstr ""
+
 #: desk/src/pages/setup/SetupEmailStep.vue:226
 msgid "Stay here"
 msgstr ""
@@ -7983,12 +9074,13 @@ msgstr ""
 #: desk/src/pages/home/components/PendingTickets.vue:27
 #: desk/src/pages/setup/SetupPreviewDesk.vue:154
 #: desk/src/pages/setup/SetupPreviewDesk.vue:194
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:89
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:91
 #: helpdesk/helpdesk/report/ticket_search_analysis/ticket_search_analysis.py:30
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:43
 #: studio/helpdesk/components/settings/PortalOrganizationTickets.vue:19
 #: studio/helpdesk/components/ticket/NewTicketForm.vue:21
 #: studio/helpdesk/components/ticket/NewTicketForm.vue:311
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:22
 msgid "Subject"
 msgstr ""
 
@@ -8006,7 +9098,7 @@ msgid "Submit"
 msgstr ""
 
 #. Label of the summary (Text Editor) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:435
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:437
 msgid "Summary"
 msgstr ""
 
@@ -8016,6 +9108,10 @@ msgstr ""
 #: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:24
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:74
 msgid "Sunday"
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:142
+msgid "Supply either a project ID or a legacy project name."
 msgstr ""
 
 #: desk/src/components/layouts/MobileSidebar.vue:112
@@ -8029,7 +9125,7 @@ msgid "Support Hour Distribution"
 msgstr ""
 
 #. Label of a Link in the Helpdesk Workspace
-#: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:108
+#: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:118
 msgid "Support Policy"
 msgstr ""
 
@@ -8045,6 +9141,10 @@ msgstr ""
 
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:46
 msgid "Switch between outgoing email accounts when sending emails from your configured accounts."
+msgstr ""
+
+#: desk/src/components/command-palette/ticketListCommands.ts:60
+msgid "Switch view"
 msgstr ""
 
 #: helpdesk/helpdesk/doctype/erpnext_hd_settings/erpnext_hd_settings.js:16
@@ -8097,7 +9197,12 @@ msgstr ""
 
 #. Label of the is_system (Check) field in DocType 'HD Ticket Type'
 #: helpdesk/helpdesk/doctype/hd_ticket_type/hd_ticket_type.json:35
+#: studio/helpdesk/stores/settings/index.ts:41
 msgid "System"
+msgstr ""
+
+#: shared/src/themeMenu.ts:26
+msgid "System Default"
 msgstr ""
 
 #. Name of a role
@@ -8107,11 +9212,12 @@ msgstr ""
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:155
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.json:115
 #: helpdesk/helpdesk/doctype/hd_article_feedback/hd_article_feedback.json:60
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:143
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:149
 #: helpdesk/helpdesk/doctype/hd_email_feedback/hd_email_feedback.json:59
 #: helpdesk/helpdesk/doctype/hd_field_layout/hd_field_layout.json:78
 #: helpdesk/helpdesk/doctype/hd_form_script/hd_form_script.json:110
 #: helpdesk/helpdesk/doctype/hd_notification/hd_notification.json:100
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:70
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:82
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:153
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.json:208
@@ -8119,7 +9225,7 @@ msgstr ""
 #: helpdesk/helpdesk/doctype/hd_stopword/hd_stopword.json:48
 #: helpdesk/helpdesk/doctype/hd_synonyms/hd_synonyms.json:43
 #: helpdesk/helpdesk/doctype/hd_team/hd_team.json:77
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:587
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:608
 #: helpdesk/helpdesk/doctype/hd_ticket_activity/hd_ticket_activity.json:44
 #: helpdesk/helpdesk/doctype/hd_ticket_comment/hd_ticket_comment.json:77
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:53
@@ -8133,6 +9239,10 @@ msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_ticket_type/hd_ticket_type.py:12
 msgid "System types can not be deleted"
+msgstr ""
+
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:89
+msgid "Tag"
 msgstr ""
 
 #: helpdesk/api/dashboard_tags.py:74
@@ -8152,6 +9262,8 @@ msgstr ""
 msgid "Tag {0} cannot be both added and removed"
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:118
+#: desk/src/components/command-palette/ticketCommands.ts:103
 #: desk/src/pages/setup/SetupPreviewDesk.vue:575
 msgid "Tags"
 msgstr ""
@@ -8177,6 +9289,8 @@ msgstr ""
 #. Label of a Link in the Helpdesk Workspace
 #: desk/src/components/Settings/SavedReplies/SavedRepliesList.vue:345
 #: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:217
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:59
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:60
 #: desk/src/components/layouts/Sidebar.vue:381
 #: desk/src/pages/SearchAgent.vue:50 desk/src/pages/SearchAgent.vue:51
 #: desk/src/pages/dashboard/Dashboard.vue:55
@@ -8185,8 +9299,10 @@ msgstr ""
 #: desk/src/pages/ticket/MobileTicketAgent.vue:62
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:38
 #: helpdesk/helpdesk/doctype/hd_saved_reply_team/hd_saved_reply_team.json:15
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:140
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:142
 #: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:34
+#: studio/helpdesk/composables/useTicketDetails.ts:40
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:29
 msgid "Team"
 msgstr ""
 
@@ -8244,11 +9360,13 @@ msgstr ""
 #. Label of the teams (Table MultiSelect) field in DocType 'HD Saved Reply'
 #: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:74
 #: desk/src/components/Settings/Teams/TeamsList.vue:3
+#: desk/src/components/Settings/settingsModal.ts:121
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:45
 msgid "Teams"
 msgstr ""
 
 #: desk/src/components/Settings/Telephony/Telephony.vue:6
+#: desk/src/components/Settings/settingsModal.ts:177
 msgid "Telephony"
 msgstr ""
 
@@ -8259,7 +9377,7 @@ msgid "Telephony settings updated successfully."
 msgstr ""
 
 #. Label of the template (Link) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:173
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:175
 msgid "Template"
 msgstr ""
 
@@ -8270,6 +9388,14 @@ msgstr ""
 
 #: desk/src/pages/setup/SetupDoneDialog.vue:312
 msgid "Thanks for the feedback"
+msgstr ""
+
+#: studio/helpdesk/components/knowledge_base/articleFeedback.ts:21
+msgid "Thanks for your feedback!"
+msgstr ""
+
+#: desk/src/pages/setup/preview.ts:14
+msgid "Thanks, Daniel"
 msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.py:12
@@ -8286,12 +9412,16 @@ msgstr ""
 msgid "The Unassign Condition JSON '{0}' is invalid: </br> {1}"
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:85
+msgid "The agent who sends the reply"
+msgstr ""
+
 #: desk/src/pages/knowledge-base/Article.vue:736
 msgid "The article leaves its category and readers can't open it. Restore it later as a Draft."
 msgstr ""
 
 #. Description of the 'Source Article' (Link) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:455
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:457
 msgid "The article the customer was reading. Empty if they cannot read it or it no longer exists."
 msgstr ""
 
@@ -8305,13 +9435,26 @@ msgstr ""
 msgid "The assignment condition json '{0}' is invalid: {1}"
 msgstr ""
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:390
+#: helpdesk/api/feedback_attachment.py:69
+#: helpdesk/api/feedback_attachment.py:104
+msgid "The attachment type does not match its contents."
+msgstr ""
+
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:443
 #, python-brace-format
 msgid "The contact {0} is linked to multiple customers. Please select the customer manually."
 msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.py:68
 msgid "The default agent status must be enabled."
+msgstr ""
+
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:81
+msgid "The default project changed. Reload and try again."
+msgstr ""
+
+#: helpdesk/api/feedback_attachment.py:64
+msgid "The feedback attachment exceeds the file size limit or is empty."
 msgstr ""
 
 #: desk/src/components/Settings/General/components/TicketSettings.vue:13
@@ -8323,12 +9466,41 @@ msgstr ""
 msgid "The holiday on {0} is not between From Date and To Date"
 msgstr ""
 
+#: studio/helpdesk/stores/settings/organization.ts:205
+#, python-brace-format
+msgid "The invitation sent to {0} will no longer be usable."
+msgstr ""
+
 #: desk/src/components/Settings/General/components/TicketSettings.vue:187
 msgid "The number of days must be 1 or more"
 msgstr ""
 
 #: desk/src/pages/setup/SetupPasswordStep.vue:84
 msgid "The passwords you entered do not match."
+msgstr ""
+
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:44
+msgid "The project customer cannot be changed."
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:611
+msgid "The reporter email is already linked to another Helpdesk account."
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:593 helpdesk/api/remote_intake.py:602
+msgid "The reporter email is already used by an incompatible Helpdesk account."
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:589
+msgid "The reporter email matches multiple Helpdesk accounts."
+msgstr ""
+
+#: desk/src/pages/setup/preview.ts:11
+msgid "The reset link in your email says it has expired. Could you send me a new one? I need to get into my account before Friday's billing run."
+msgstr ""
+
+#: helpdesk/api/feedback_attachment.py:74
+msgid "The screenshot dimensions are too large."
 msgstr ""
 
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:379
@@ -8347,7 +9519,7 @@ msgstr ""
 msgid "The selected articles will be readable only by logged-in customers and agents."
 msgstr ""
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:367
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:420
 #, python-brace-format
 msgid "The selected customer {0} is not linked to the contact {1}.Please select a valid customer or update the contact's linked customers."
 msgstr ""
@@ -8361,7 +9533,7 @@ msgid "The ticket status will automatically change whenever the agent respond to
 msgstr ""
 
 #. Description of the 'UTM Source' (Data) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:481
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:483
 msgid "The utm_source tag on the link from the other site, for example frappe-cloud."
 msgstr ""
 
@@ -8390,6 +9562,10 @@ msgstr ""
 msgid "This Assignment Rule is linked to the Team {0}.</br> User {1} is added in the Assignment Rule but not in the linked Team. Please add the user in the {2} to ensure proper team structure."
 msgstr ""
 
+#: helpdesk/api/remote_intake.py:279 helpdesk/api/remote_intake.py:399
+msgid "This Helpdesk link is unavailable. Open a new link from My Feedback."
+msgstr ""
+
 #: desk/src/components/ticket/TicketMergeModal.vue:83
 #: desk/src/components/ticket/TicketSplitModal.vue:24
 msgid "This action is irreversible."
@@ -8415,6 +9591,11 @@ msgstr ""
 msgid "This contact will become the primary point of contact and will be able to view tickets raised by all other contacts in the organisation."
 msgstr ""
 
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:58
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:76
+msgid "This customer already has a project with that name."
+msgstr ""
+
 #. Description of a DocType
 #: helpdesk/helpdesk/doctype/hd_ticket_template/hd_ticket_template.json:7
 msgid "This doctype will be deprecated in the future"
@@ -8422,6 +9603,10 @@ msgstr ""
 
 #: desk/src/pages/setup/SetupTeamStep.vue:197
 msgid "This email is already in the list"
+msgstr ""
+
+#: helpdesk/api/feedback_attachment.py:57
+msgid "This feedback attachment type is not allowed."
 msgstr ""
 
 #: desk/src/components/Settings/Sla/Modals/WorkDayModal.vue:241
@@ -8471,8 +9656,16 @@ msgstr ""
 msgid "This ticket has been split to a new ticket. Please follow up on ticket <a href={0}>#{1}</a>."
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:936
+#: desk/src/composables/useView.ts:299
+msgid "This view is public, and will be removed for all users."
+msgstr ""
+
+#: desk/src/components/ListViewBuilder.vue:939
 msgid "This view is public. Changes made will be visible to everyone."
+msgstr ""
+
+#: desk/src/stores/statusExpiry.ts:33
+msgid "This week"
 msgstr ""
 
 #: desk/src/components/Settings/General/components/TicketSettings.vue:249
@@ -8508,12 +9701,18 @@ msgstr ""
 msgid "Ticket"
 msgstr ""
 
+#: desk/src/components/command-palette/ticketCommands.ts:143
+#: studio/helpdesk/studio_page/ticket/ticket.ts:220
+#, python-brace-format
+msgid "Ticket #{0} copied"
+msgstr ""
+
 #: helpdesk/helpdesk/doctype/hd_ticket/api.py:272
 #, python-brace-format
 msgid "Ticket #{0} is already merged"
 msgstr ""
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:989
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:1042
 #, python-brace-format
 msgid "Ticket #{0}: We've received your request"
 msgstr ""
@@ -8521,7 +9720,7 @@ msgstr ""
 #. Name of a report
 #. Label of a Link in the Helpdesk Workspace
 #: helpdesk/helpdesk/report/ticket_analytics/ticket_analytics.json:19
-#: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:136
+#: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:146
 msgid "Ticket Analytics"
 msgstr ""
 
@@ -8535,7 +9734,7 @@ msgid "Ticket ID"
 msgstr ""
 
 #. Option for the 'Entry Point' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:449
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:451
 msgid "Ticket List"
 msgstr ""
 
@@ -8544,7 +9743,7 @@ msgid "Ticket Management"
 msgstr ""
 
 #. Label of the is_merged (Check) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:499
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:511
 msgid "Ticket Merged"
 msgstr ""
 
@@ -8553,7 +9752,7 @@ msgid "Ticket Not Found"
 msgstr ""
 
 #. Label of the origin_section (Section Break) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:441
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:443
 msgid "Ticket Origin"
 msgstr ""
 
@@ -8585,7 +9784,7 @@ msgid "Ticket Settings"
 msgstr ""
 
 #. Label of the ticket_split_from (Link) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:148
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:150
 msgid "Ticket Split From"
 msgstr ""
 
@@ -8596,7 +9795,7 @@ msgstr ""
 #. Name of a report
 #. Label of a Link in the Helpdesk Workspace
 #: helpdesk/helpdesk/report/ticket_summary/ticket_summary.json:19
-#: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:146
+#: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:156
 msgid "Ticket Summary"
 msgstr ""
 
@@ -8604,7 +9803,7 @@ msgstr ""
 msgid "Ticket Timeline"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:344
+#: helpdesk/api/dashboard.py:341
 msgid "Ticket Trend"
 msgstr ""
 
@@ -8612,17 +9811,22 @@ msgstr ""
 #. Settings'
 #. Label of the ticket_type (Link) field in DocType 'HD Ticket'
 #. Label of a Link in the Helpdesk Workspace
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:68
 #: desk/src/components/layouts/Sidebar.vue:387
 #: desk/src/pages/setup/SetupPreviewDesk.vue:559
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:190
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:132
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:134
 #: helpdesk/helpdesk/report/ticket_analytics/ticket_analytics.py:66
 #: helpdesk/helpdesk/report/ticket_summary/ticket_summary.py:95
-#: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:98
+#: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:108
 msgid "Ticket Type"
 msgstr ""
 
-#: studio/helpdesk/components/ticket/NewTicketForm.vue:450
+#: desk/src/components/command-palette/ticketCommands.ts:153
+msgid "Ticket URL copied"
+msgstr ""
+
+#: studio/helpdesk/components/ticket/NewTicketForm.vue:452
 msgid "Ticket created"
 msgstr ""
 
@@ -8658,7 +9862,7 @@ msgstr ""
 msgid "Ticket must be Open or Paused."
 msgstr ""
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:451
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:504
 msgid "Ticket must be resolved with a feedback"
 msgstr ""
 
@@ -8676,7 +9880,7 @@ msgstr ""
 
 #. Label of the raised_outside_working_hours (Check) field in DocType 'HD
 #. Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:546
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:558
 msgid "Ticket raised outside working hours"
 msgstr ""
 
@@ -8692,6 +9896,11 @@ msgstr ""
 msgid "Ticket to merged with is required"
 msgstr ""
 
+#: desk/src/composables/useTicket.ts:57
+#: studio/helpdesk/studio_page/ticket/ticket.ts:54
+msgid "Ticket updated successfully."
+msgstr ""
+
 #: helpdesk/api/ticket_analytics.py:51
 #, python-brace-format
 msgid "Ticket {0} not found."
@@ -8702,22 +9911,24 @@ msgstr ""
 msgid "Ticket-Search Analysis"
 msgstr ""
 
+#: desk/src/components/layouts/layoutSettings.ts:30
 #: desk/src/components/ticket-agent/TicketHeader.vue:166
 #: desk/src/pages/SearchAgent.vue:351 desk/src/pages/contact/Contact.vue:70
 #: desk/src/pages/contact/Contact.vue:172
 #: desk/src/pages/customer/Customer.vue:65
-#: desk/src/pages/customer/Customer.vue:144
+#: desk/src/pages/customer/Customer.vue:162
 #: desk/src/pages/setup/SetupPreview.vue:642
 #: desk/src/pages/setup/SetupPreviewDesk.vue:137
 #: desk/src/pages/setup/SetupPreviewDesk.vue:336
 #: desk/src/pages/setup/SetupPreviewDesk.vue:629
-#: desk/src/pages/ticket/MobileTicketAgent.vue:492
+#: desk/src/pages/ticket/MobileTicketAgent.vue:493
 #: desk/src/pages/ticket/TicketNew.vue:61 desk/src/pages/ticket/Tickets.vue:6
-#: desk/src/pages/ticket/Tickets.vue:414 helpdesk/api/dashboard.py:182
-#: helpdesk/api/dashboard.py:348 helpdesk/api/dashboard_tags.py:50
+#: desk/src/pages/ticket/Tickets.vue:417 helpdesk/api/dashboard.py:176
+#: helpdesk/api/dashboard.py:345 helpdesk/api/dashboard_tags.py:50
 #: helpdesk/api/dashboard_tags.py:78 helpdesk/tests/api/test_dashboard.py:98
 #: helpdesk/tests/api/test_dashboard.py:113
 #: helpdesk/tests/api/test_dashboard.py:124
+#: studio/helpdesk/stores/settings/organization.ts:61
 msgid "Tickets"
 msgstr ""
 
@@ -8729,19 +9940,19 @@ msgstr ""
 msgid "Tickets assigned to you in the last 7 days"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:606
+#: helpdesk/api/dashboard.py:578
 msgid "Tickets by Channel"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:568 helpdesk/api/dashboard.py:577
+#: helpdesk/api/dashboard.py:544 helpdesk/api/dashboard.py:553
 msgid "Tickets by Priority"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:496 helpdesk/api/dashboard.py:505
+#: helpdesk/api/dashboard.py:484 helpdesk/api/dashboard.py:493
 msgid "Tickets by Team"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:532 helpdesk/api/dashboard.py:541
+#: helpdesk/api/dashboard.py:514 helpdesk/api/dashboard.py:523
 msgid "Tickets by Type"
 msgstr ""
 
@@ -8773,8 +9984,16 @@ msgstr ""
 msgid "Tickets you act on will show up here"
 msgstr ""
 
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:154
+msgid "Tickets you raise will show up here."
+msgstr ""
+
 #: desk/src/components/ticket-agent/analytics/AnalyticsMetricCards.vue:45
 msgid "Time on hold with the SLA clock paused"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/index.ts:47
+msgid "Timeline"
 msgstr ""
 
 #: desk/src/components/Settings/Preferences/components/LanguageTimezoneSetting.vue:26
@@ -8837,11 +10056,26 @@ msgstr ""
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:398
 #: desk/src/pages/dashboard/Dashboard.vue:537
 #: desk/src/pages/dashboard/Dashboard.vue:539
+#: desk/src/stores/statusExpiry.ts:28 desk/src/stores/statusExpiry.ts:29
+#: studio/helpdesk/composables/useChatRows.ts:42
 msgid "Today"
 msgstr ""
 
 #: desk/src/pages/setup/SetupPreview.vue:447
 msgid "Today, 10:42"
+msgstr ""
+
+#: desk/src/components/command-palette/commands.ts:123
+#: shared/src/themeMenu.ts:22
+msgid "Toggle theme"
+msgstr ""
+
+#: desk/src/stores/statusExpiry.ts:52 shared/src/utils.ts:101
+msgid "Tomorrow"
+msgstr ""
+
+#: helpdesk/api/remote_intake.py:320
+msgid "Too many attempts. Wait a moment and open a new link from My Feedback."
 msgstr ""
 
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.py:253
@@ -8861,7 +10095,7 @@ msgid "Total"
 msgstr ""
 
 #. Label of the total_hold_time (Duration) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:239
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:241
 msgid "Total Hold Time"
 msgstr ""
 
@@ -8878,19 +10112,19 @@ msgstr ""
 msgid "Total hold time"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:187
+#: helpdesk/api/dashboard.py:181
 msgid "Total number of tickets created"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:578
+#: helpdesk/api/dashboard.py:554
 msgid "Total tickets by priority"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:506
+#: helpdesk/api/dashboard.py:494
 msgid "Total tickets by team"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:542
+#: helpdesk/api/dashboard.py:524
 msgid "Total tickets by type"
 msgstr ""
 
@@ -8930,11 +10164,13 @@ msgstr ""
 #. Label of the type (Select) field in DocType 'HD Field Layout'
 #. Label of the notification_type (Select) field in DocType 'HD Notification'
 #. Label of the type (Select) field in DocType 'HD View'
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:67
 #: desk/src/pages/SearchAgent.vue:77 desk/src/pages/SearchAgent.vue:78
 #: desk/src/pages/call-logs/CallLogModal.vue:24
 #: helpdesk/helpdesk/doctype/hd_field_layout/hd_field_layout.json:39
 #: helpdesk/helpdesk/doctype/hd_notification/hd_notification.json:42
 #: helpdesk/helpdesk/doctype/hd_view/hd_view.json:68
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:28
 msgid "Type"
 msgstr ""
 
@@ -8960,11 +10196,11 @@ msgid "URL/Method"
 msgstr ""
 
 #. Label of the utm_source (Data) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:484
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:486
 msgid "UTM Source"
 msgstr ""
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:776
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:829
 msgid "Unable to send email. Please setup default outgoing email account."
 msgstr ""
 
@@ -9005,6 +10241,10 @@ msgstr ""
 msgid "Unpin"
 msgstr ""
 
+#: desk/src/composables/useView.ts:220
+msgid "Unpin View"
+msgstr ""
+
 #: desk/src/pages/knowledge-base/Article.vue:879
 msgid "Unpin from home page"
 msgstr ""
@@ -9042,10 +10282,11 @@ msgstr ""
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:207
 #: desk/src/components/Settings/Telephony/TwilioSettings.vue:184
 #: shared/src/settings/PinnedListDialog.vue:352
+#: studio/helpdesk/stores/settings/index.ts:62
 msgid "Unsaved changes"
 msgstr ""
 
-#: helpdesk/api/ticket_stats.py:27
+#: helpdesk/api/ticket_stats.py:28
 #, python-brace-format
 msgid "Unsupported doctype '{0}' for ticket stats."
 msgstr ""
@@ -9053,6 +10294,15 @@ msgstr ""
 #: desk/src/pages/call-logs/CallLogModal.vue:8
 #: desk/src/pages/home/components/RecentActivity.vue:33
 msgid "Untitled"
+msgstr ""
+
+#: studio/helpdesk/stores/views.ts:252
+msgid "Untitled view"
+msgstr ""
+
+#: shared/src/settings/pinnedListText.ts:24
+#, python-brace-format
+msgid "Up to {0} pinned articles will appear as featured articles on your knowledge base home page, in this order."
 msgstr ""
 
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:12
@@ -9080,18 +10330,18 @@ msgstr ""
 msgid "Updated on {0}"
 msgstr ""
 
-#: desk/src/components/ticket-agent/BulkEditModal.vue:155
+#: desk/src/components/ticket-agent/BulkEditModal.vue:165
 #, python-brace-format
 msgid "Updated {0} of {1} tickets"
 msgstr ""
 
-#: desk/src/components/ticket-agent/BulkEditModal.vue:158
-#: desk/src/components/ticket-agent/BulkEditModal.vue:170
+#: desk/src/components/ticket-agent/BulkEditModal.vue:168
+#: desk/src/components/ticket-agent/BulkEditModal.vue:180
 #, python-brace-format
 msgid "Updated {0} tickets"
 msgstr ""
 
-#: desk/src/components/ticket-agent/BulkEditModal.vue:148
+#: desk/src/components/ticket-agent/BulkEditModal.vue:158
 #, python-brace-format
 msgid "Updating {0} tickets…"
 msgstr ""
@@ -9115,6 +10365,10 @@ msgstr ""
 
 #: desk/src/pages/setup/SetupWorkspaceStep.vue:44
 msgid "Upload logo"
+msgstr ""
+
+#: desk/src/composables/contact.ts:417
+msgid "Upload profile picture"
 msgstr ""
 
 #: desk/src/components/Settings/General/components/LogoUpload.vue:41
@@ -9160,13 +10414,21 @@ msgstr ""
 msgid "User"
 msgstr ""
 
+#: desk/src/components/Settings/SavedReplies/savedReplies.ts:80
+msgid "User Image"
+msgstr ""
+
 #. Label of the user_resolution_time (Duration) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:339
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:341
 msgid "User Resolution Time"
 msgstr ""
 
 #: desk/src/components/contact/FeedbackList.vue:6
 msgid "User Reviews"
+msgstr ""
+
+#: desk/src/components/Settings/SavedReplies/savedReplies.ts:76
+msgid "Username"
 msgstr ""
 
 #. Label of the users (Table MultiSelect) field in DocType 'HD Team'
@@ -9183,7 +10445,7 @@ msgid "Valid From"
 msgstr ""
 
 #: desk/src/components/Settings/SavedReplies/components/ActionsEditor.vue:129
-#: desk/src/components/ticket-agent/BulkEditModal.vue:114
+#: desk/src/components/ticket-agent/BulkEditModal.vue:124
 #: shared/src/filter/FilterValueEditor.vue:134
 msgid "Value"
 msgstr ""
@@ -9194,13 +10456,17 @@ msgstr ""
 
 #. Label of the via_customer_portal (Check) field in DocType 'HD Ticket'
 #. Label of a field in the tickets Web Form
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:381
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:383
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:108
 msgid "Via Customer Portal"
 msgstr ""
 
 #: desk/src/components/Settings/Teams/TeamEdit.vue:244
 msgid "View Assignment rule"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:45
+msgid "View Organization"
 msgstr ""
 
 #: studio/helpdesk/components/list/PortalViewBreadcrumbs.vue:57
@@ -9213,6 +10479,31 @@ msgstr ""
 
 #: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue:126
 msgid "View as Markdown"
+msgstr ""
+
+#: studio/helpdesk/stores/views.ts:185
+msgid "View created"
+msgstr ""
+
+#: studio/helpdesk/stores/views.ts:211
+msgid "View deleted"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:50
+msgid "View the organizations you belong to and their members."
+msgstr ""
+
+#: studio/helpdesk/stores/views.ts:200
+msgid "View updated"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:55
+msgid "View your organization's members and tickets."
+msgstr ""
+
+#: desk/src/composables/useView.ts:314 desk/src/composables/useView.ts:418
+#, python-brace-format
+msgid "View {0}"
 msgstr ""
 
 #: desk/src/pages/home/components/RecentActivity.vue:104
@@ -9282,6 +10573,10 @@ msgstr ""
 msgid "Wednesday"
 msgstr ""
 
+#: desk/src/stores/statusExpiry.ts:34
+msgid "Week"
+msgstr ""
+
 #: helpdesk/helpdesk/report/ticket_analytics/ticket_analytics.js:34
 msgid "Weekly"
 msgstr ""
@@ -9330,7 +10625,7 @@ msgid "What should happen to the articles in {0}?"
 msgstr ""
 
 #. Description of the 'Source Search' (Data) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:470
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:472
 msgid "What the customer searched for, cut to 140 characters."
 msgstr ""
 
@@ -9357,7 +10652,7 @@ msgid "When more than one policy matches, the lower rank is applied first. 0 mea
 msgstr ""
 
 #. Description of the 'Entry Point' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:444
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:446
 msgid ""
 "Where the customer started when they raised this ticket in the portal. Empty for tickets from outside the portal.\n"
 "<ul><li><b>Article</b>: an article page</li><li><b>Search</b>: knowledge base search</li><li><b>Ticket List</b>: their ticket list</li><li><b>Closed Ticket</b>: a closed ticket they could not reply to</li><li><b>Direct</b>: the new ticket page with no source</li><li><b>External</b>: a link from another site</li></ul>"
@@ -9443,6 +10738,7 @@ msgid "Yellow"
 msgstr ""
 
 #: desk/src/components/view-controls/Filter.vue:422
+#: desk/src/pages/project/Projects.vue:49
 msgid "Yes"
 msgstr ""
 
@@ -9450,20 +10746,33 @@ msgstr ""
 msgid "Yes, it was helpful"
 msgstr ""
 
-#: helpdesk/api/ticket_stats.py:36
+#: shared/src/utils.ts:115 studio/helpdesk/composables/useChatRows.ts:43
+msgid "Yesterday"
+msgstr ""
+
+#: helpdesk/api/doc.py:652
+#, python-brace-format
+msgid "You are not allowed to export {} doctype"
+msgstr ""
+
+#: helpdesk/api/ticket_stats.py:37
 msgid "You are not allowed to view another agent's stats."
 msgstr ""
 
-#: helpdesk/api/dashboard.py:37
+#: helpdesk/api/dashboard.py:36
 msgid "You are not allowed to view this dashboard data."
 msgstr ""
 
-#: helpdesk/utils.py:190 helpdesk/utils.py:225
+#: helpdesk/api/remote_intake.py:524
+msgid "You are not permitted to access remote feedback."
+msgstr ""
+
+#: helpdesk/utils.py:185 helpdesk/utils.py:220
 msgid "You are not permitted to access this resource."
 msgstr ""
 
 #: helpdesk/extends/comment.py:21
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:656
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:709
 msgid "You are not permitted to add a comment"
 msgstr ""
 
@@ -9489,7 +10798,7 @@ msgstr ""
 msgid "You are not permitted to remove members"
 msgstr ""
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:720
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:773
 msgid "You are not permitted to reply as an agent"
 msgstr ""
 
@@ -9528,7 +10837,7 @@ msgstr ""
 msgid "You can invite up to {0} people at a time"
 msgstr ""
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:324
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:377
 msgid "You can only raise tickets for your own contact."
 msgstr ""
 
@@ -9643,6 +10952,11 @@ msgstr ""
 msgid "Your plan is over your spending limit"
 msgstr ""
 
+#: desk/src/stores/agentStatus.ts:73
+#, python-brace-format
+msgid "Your status was changed to {0}."
+msgstr ""
+
 #: desk/src/components/layouts/TrialCard.vue:90
 #, python-brace-format
 msgid "Your trial ends in {0} days"
@@ -9692,13 +11006,21 @@ msgstr ""
 msgid "clock stopped"
 msgstr ""
 
+#: desk/src/composables/useView.ts:416
+msgid "created"
+msgstr ""
+
 #: desk/src/components/Settings/EmailNotifications/NotificationList.vue:41
 #, python-brace-format
 msgid "customize {0}"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:249 helpdesk/api/dashboard.py:251
+#: helpdesk/api/dashboard.py:243 helpdesk/api/dashboard.py:245
 msgid "days"
+msgstr ""
+
+#: desk/src/composables/useView.ts:314
+msgid "deleted"
 msgstr ""
 
 #: desk/src/components/banners/CustomerPortalPermissionBanner.vue:30
@@ -9755,7 +11077,7 @@ msgstr ""
 msgid "here."
 msgstr ""
 
-#: helpdesk/api/dashboard.py:232 helpdesk/api/dashboard.py:234
+#: helpdesk/api/dashboard.py:226 helpdesk/api/dashboard.py:228
 msgid "hrs"
 msgstr ""
 
@@ -9770,6 +11092,10 @@ msgstr ""
 
 #: desk/src/components/ticket/TicketMergeModal.vue:39
 msgid "is_merged === 0"
+msgstr ""
+
+#: desk/src/composables/contact.ts:442
+msgid "john.doe@example.com"
 msgstr ""
 
 #: desk/src/components/ticket-agent/AssignTo.vue:468
@@ -9814,7 +11140,7 @@ msgstr ""
 msgid "since {0}"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:273
+#: helpdesk/api/dashboard.py:267
 msgid "stars"
 msgstr ""
 
@@ -9827,7 +11153,7 @@ msgstr ""
 msgid "synonym"
 msgstr ""
 
-#: helpdesk/overrides/email_account.py:151
+#: helpdesk/overrides/email_account.py:176
 msgid "the customer"
 msgstr ""
 
@@ -9839,6 +11165,10 @@ msgstr ""
 msgid "to enable this integration."
 msgstr ""
 
+#: desk/src/composables/useView.ts:360
+msgid "updated"
+msgstr ""
+
 #: desk/src/components/ticket-agent/TicketContact.vue:33
 msgid "via Email"
 msgstr ""
@@ -9847,16 +11177,16 @@ msgstr ""
 msgid "via Portal"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:174
+#: helpdesk/api/dashboard.py:168
 msgid "vs prev. day"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:171
+#: helpdesk/api/dashboard.py:165
 #, python-brace-format
 msgid "vs prev. {0} days"
 msgstr ""
 
-#: helpdesk/api/dashboard.py:173
+#: helpdesk/api/dashboard.py:167
 msgid "vs yesterday"
 msgstr ""
 
@@ -9880,6 +11210,31 @@ msgstr ""
 msgid "{0} actions will be applied after sending the email"
 msgstr ""
 
+#: shared/src/utils.ts:342
+#, python-brace-format
+msgid "{0} already invited"
+msgstr ""
+
+#: shared/src/utils.ts:344
+#, python-brace-format
+msgid "{0} already present"
+msgstr ""
+
+#: shared/src/utils.ts:339
+#, python-brace-format
+msgid "{0} already present and disabled"
+msgstr ""
+
+#: shared/src/filter/filter.ts:364
+#, python-brace-format
+msgid "{0} and 1 other"
+msgstr ""
+
+#: shared/src/filter/filter.ts:365
+#, python-brace-format
+msgid "{0} and {1} others"
+msgstr ""
+
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:645
 #, python-brace-format
 msgid "{0} archived articles are linked to tickets. Deleting them removes them from those tickets."
@@ -9891,8 +11246,19 @@ msgid "{0} are successfully hidden from customers in the ticket form. Raise thei
 msgstr ""
 
 #: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue:231
+#: studio/helpdesk/studio_page/category/category.ts:22
 #, python-brace-format
 msgid "{0} articles"
+msgstr ""
+
+#: desk/src/utils.ts:572
+#, python-brace-format
+msgid "{0} articles are linked to tickets. Archive them to keep the links, or delete them and remove them from those tickets."
+msgstr ""
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:144
+#, python-brace-format
+msgid "{0} closed the ticket"
 msgstr ""
 
 #: desk/src/pages/setup/SetupEmailStep.vue:214
@@ -9901,8 +11267,14 @@ msgid "{0} connected"
 msgstr ""
 
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:526
+#: shared/src/utils.ts:257
 #, python-brace-format
 msgid "{0} days"
+msgstr ""
+
+#: shared/src/utils.ts:117
+#, python-brace-format
+msgid "{0} days ago"
 msgstr ""
 
 #: desk/src/pages/setup/SetupProviderPicker.vue:543
@@ -9915,9 +11287,19 @@ msgstr ""
 msgid "{0} has no articles."
 msgstr ""
 
-#: helpdesk/api/knowledge_base.py:841
+#: helpdesk/api/knowledge_base.py:840
 #, python-brace-format
 msgid "{0} has subcategories, and {1} is a subcategory. Move its subcategories first, or merge into a top-level category."
+msgstr ""
+
+#: shared/src/utils.ts:91
+#, python-brace-format
+msgid "{0} hours ago"
+msgstr ""
+
+#: shared/src/utils.ts:336 studio/helpdesk/stores/settings/organization.ts:147
+#, python-brace-format
+msgid "{0} invited successfully"
 msgstr ""
 
 #: desk/src/pages/setup/SetupTeamStep.vue:18
@@ -9970,7 +11352,7 @@ msgstr ""
 msgid "{0} is now a subcategory and was unpinned from the knowledge base home"
 msgstr ""
 
-#: desk/src/components/ticket-agent/BulkEditModal.vue:126
+#: desk/src/components/ticket-agent/BulkEditModal.vue:136
 #, python-brace-format
 msgid "{0} is required"
 msgstr ""
@@ -9985,14 +11367,19 @@ msgstr ""
 msgid "{0} is the default agent status. Set a different default in HD Settings first."
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:460
+#: desk/src/components/ListViewBuilder.vue:462
 #, python-brace-format
 msgid "{0} item(s) deleted successfully"
 msgstr ""
 
-#: desk/src/components/ListViewBuilder.vue:474
+#: desk/src/components/ListViewBuilder.vue:476
 #, python-brace-format
 msgid "{0} item(s) queued for deletion"
+msgstr ""
+
+#: studio/helpdesk/composables/useTicketDetails.ts:175
+#, python-brace-format
+msgid "{0} late"
 msgstr ""
 
 #: desk/src/pages/setup/SetupWorkspaceStep.vue:60
@@ -10010,9 +11397,30 @@ msgstr ""
 msgid "{0} members"
 msgstr ""
 
+#: shared/src/utils.ts:471
 #: studio/helpdesk/components/knowledge_base/PortalRelatedArticles.vue:77
 #, python-brace-format
 msgid "{0} min read"
+msgstr ""
+
+#: shared/src/utils.ts:89
+#, python-brace-format
+msgid "{0} minutes ago"
+msgstr ""
+
+#: studio/helpdesk/studio_page/article/article.ts:33
+#, python-brace-format
+msgid "{0} minutes to read"
+msgstr ""
+
+#: shared/src/utils.ts:252
+#, python-brace-format
+msgid "{0} months"
+msgstr ""
+
+#: shared/src/utils.ts:125
+#, python-brace-format
+msgid "{0} months ago"
 msgstr ""
 
 #: desk/src/pages/setup/SetupPreviewDesk.vue:326
@@ -10038,6 +11446,11 @@ msgstr ""
 #: helpdesk/notifications.py:51
 #, python-brace-format
 msgid "{0} people reacted to your comment"
+msgstr ""
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:144
+#, python-brace-format
+msgid "{0} reopened the ticket"
 msgstr ""
 
 #: helpdesk/notifications.py:130
@@ -10075,6 +11488,26 @@ msgstr ""
 msgid "{0} times"
 msgstr ""
 
+#: studio/helpdesk/composables/useTicketDetails.ts:185
+#, python-brace-format
+msgid "{0} today"
+msgstr ""
+
+#: studio/helpdesk/composables/useTicketDetails.ts:186
+#, python-brace-format
+msgid "{0} tomorrow"
+msgstr ""
+
+#: desk/src/composables/useView.ts:258
+#, python-brace-format
+msgid "{0} view is currently public. Changing it to private will hide it for all the users."
+msgstr ""
+
+#: desk/src/composables/useView.ts:239
+#, python-brace-format
+msgid "{0} view is currently visible in the sidebar. Hiding it will remove it from the sidebar."
+msgstr ""
+
 #: desk/src/pages/knowledge-base/Article.vue:422
 #, python-brace-format
 msgid "{0} views"
@@ -10085,9 +11518,39 @@ msgstr ""
 msgid "{0} wait"
 msgstr ""
 
+#: shared/src/utils.ts:121
+#, python-brace-format
+msgid "{0} weeks ago"
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:179
+#, python-brace-format
+msgid "{0} will get access to tickets raised by everyone in the organization."
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:192
+#, python-brace-format
+msgid "{0} will lose access to this organization's tickets."
+msgstr ""
+
+#: studio/helpdesk/stores/settings/organization.ts:180
+#, python-brace-format
+msgid "{0} will only see their own tickets going forward."
+msgstr ""
+
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:323
 #, python-brace-format
 msgid "{0} would be left empty. Move or add an article to it first"
+msgstr ""
+
+#: shared/src/utils.ts:248
+#, python-brace-format
+msgid "{0} years"
+msgstr ""
+
+#: shared/src/utils.ts:129
+#, python-brace-format
+msgid "{0} years ago"
 msgstr ""
 
 #: desk/src/components/ticket-agent/AssignTo.vue:469
@@ -10105,78 +11568,7 @@ msgstr ""
 msgid "{0}/10 steps"
 msgstr ""
 
-#: helpdesk/api/remote_intake.py:324
-msgid "Recent Console Errors"
-msgstr ""
-
-#: helpdesk/api/remote_intake.py:325
-msgid "Recent Console Warnings"
-msgstr ""
-
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:27
-msgid "A default project must be enabled."
-msgstr ""
-
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:49
-msgid "Default"
-msgstr ""
-
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:23
-msgid "Enter a project name."
-msgstr ""
-
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:3
-msgid "HD Project"
-msgstr ""
-
-#: helpdesk/api/remote_intake.py:393 helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:582 helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:98
-msgid "Project"
-msgstr ""
-
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:22
-msgid "Project Name"
-msgstr ""
-
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:119
-msgid "Projects"
-msgstr ""
-
-#: helpdesk/api/remote_intake.py:115 helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:146
-msgid "Select an enabled project belonging to this customer."
-msgstr ""
-
-#: helpdesk/api/remote_intake.py:111
-msgid "Supply either a project ID or a legacy project name."
-msgstr ""
-
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:17
-msgid "The default project changed. Reload and try again."
-msgstr ""
-
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:25
-msgid "The project customer cannot be changed."
-msgstr ""
-
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:15 helpdesk/helpdesk/doctype/hd_project/hd_project.py:35
-msgid "This customer already has a project with that name."
-msgstr ""
-
-#: desk/src/pages/project/ProjectDialog.vue:68
-msgid "New Project"
-msgstr ""
-
-#: desk/src/pages/project/ProjectDialog.vue:69
-msgid "Edit Project"
-msgstr ""
-
-#: desk/src/pages/project/Projects.vue:56
-msgid "No projects found"
-msgstr ""
-
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:31
-msgid "Last Modified"
-msgstr ""
-
-#: desk/src/pages/project/Projects.vue:49
-msgid "No"
+#: shared/src/settings/knowledgeBaseDraft.ts:206
+#, python-brace-format
+msgid "{0}: use a web address, an email link or a path starting with /"
 msgstr ""

@@ -1,7 +1,10 @@
 import json
+from contextlib import contextmanager
 from datetime import datetime
+from io import BytesIO
 from typing import Any
 from unittest.mock import MagicMock, patch
+from uuid import uuid4
 
 import frappe
 from frappe.cache_manager import clear_doctype_map
@@ -1287,34 +1290,74 @@ def dismiss_banner_as(user: str, banner: str) -> MagicMock:
     return publish_realtime
 
 
-def make_remote_intake_agent() -> str:
-    """Provision a dedicated agent with the document permissions intake requires."""
-    from frappe.permissions import add_permission, update_permission_property
-
-    role = "Remote Intake Test"
-    if not frappe.db.exists("Role", role):
-        frappe.get_doc({"doctype": "Role", "role_name": role}).insert()
-        add_permission("Contact", role, ptype="create")
-        add_permission("Communication", role, ptype="create")
-    update_permission_property("Contact", role, 0, "write", 1)
-    user = create_agent(unique_email("feedback-agent")).reload()
-    user.add_roles(role)
-    return user.name
-
-
-def make_feedback_screenshot() -> str:
-    """Create a real private PNG using the current user as the uploader."""
-    from io import BytesIO
-
+def feedback_screenshot() -> bytes:
+    """Return a valid PNG for testing remote intake uploads."""
     from PIL import Image
 
     image = BytesIO()
     Image.new("RGB", (2, 2)).save(image, format="PNG")
+    return image.getvalue()
+
+
+def make_hd_project(customer: str, title: str, **fields):
+    """Create an HD Project using the current user's project permissions."""
     return frappe.get_doc(
-        {
-            "doctype": "File",
-            "file_name": f"{unique_name('feedback')}.png",
-            "is_private": 1,
-            "content": image.getvalue(),
-        }
-    ).insert().name
+        {"doctype": "HD Project", "customer": customer, "title": title, **fields}
+    ).insert()
+
+
+@contextmanager
+def remote_intake_request(
+    token: str,
+    endpoint: str = "get_intake_metadata",
+    method: str = "GET",
+    user: str = "Guest",
+    **request_options,
+):
+    """Run a request with the real intake authentication hook and restore its context."""
+    from frappe.app import make_form_dict
+    from werkzeug.wrappers import Request
+
+    from helpdesk.auth import INTAKE_HEADER, INTAKE_RPC_PREFIX, authenticate
+
+    path = request_options.pop("path", INTAKE_RPC_PREFIX + endpoint)
+    headers = {INTAKE_HEADER: token, **request_options.pop("headers", {})}
+    request = Request.from_values(
+        path=path, method=method, headers=headers, **request_options
+    )
+    previous_user = frappe.session.user
+    previous_form = frappe.local.form_dict
+    previous_request = getattr(frappe.local, "request", None)
+    previous_ip = frappe.local.request_ip
+    previous_headers = frappe.local.response_headers
+    try:
+        with patch.dict(frappe.flags):
+            frappe.local.request = request
+            frappe.local.request_ip = str(uuid4())
+            frappe.local.response_headers = {}
+            frappe.set_user(user)
+            make_form_dict(request)
+            authenticate()
+            yield request
+    finally:
+        frappe.set_user(previous_user)
+        frappe.local.form_dict = previous_form
+        frappe.local.request = previous_request
+        frappe.local.request_ip = previous_ip
+        frappe.local.response_headers = previous_headers
+
+
+def stage_feedback_upload(
+    token: str, submission_id: str, filename: str, content: bytes
+):
+    """Upload one multipart file through the actual authenticated v1 RPC."""
+    from frappe.handler import execute_cmd
+
+    endpoint = "upload_attachment"
+    with remote_intake_request(
+        token,
+        endpoint,
+        "POST",
+        data={"submission_id": submission_id, "file": (BytesIO(content), filename)},
+    ):
+        return execute_cmd(f"helpdesk.api.remote_intake.{endpoint}")

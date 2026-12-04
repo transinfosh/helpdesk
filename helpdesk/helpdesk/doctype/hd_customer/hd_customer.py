@@ -11,12 +11,11 @@ from helpdesk.integrations.erpnext.utils import (
     cascade_rename,
     in_cascade,
     map_source_to_target_values,
-)
-from helpdesk.integrations.erpnext.utils import should_sync as should_sync_with_erpnext
-from helpdesk.integrations.erpnext.utils import (
     sync_related_fields,
     validate_rename_conflict,
 )
+from helpdesk.integrations.erpnext.utils import should_sync as should_sync_with_erpnext
+from helpdesk.setup.remote_intake import SERVICE_USER
 from helpdesk.utils import (
     CUSTOMER_PORTAL_ROOT,
     agent_manager_only,
@@ -510,6 +509,8 @@ def permission_query(user: str) -> str:
 
 def has_permission(doc: Document, ptype: str, user: str) -> bool:
     """Members only read; managers write through `helpdesk.api.customer`."""
+    if user == SERVICE_USER:
+        return ptype == "read" and doc.name == frappe.flags.remote_intake_customer
     if is_agent(user):
         return True
     if ptype in ("write", "delete"):

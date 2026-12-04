@@ -9,6 +9,7 @@ from helpdesk.helpdesk.doctype.hd_customer.hd_customer import CUSTOMER_ROLES
 from helpdesk.helpdesk.doctype.hd_settings.helpers import clear_website_home_page
 from helpdesk.setup.comments import setup_comments_and_notifications
 from helpdesk.setup.default_views import add_default_views
+from helpdesk.setup.remote_intake import ensure_remote_intake_identity
 
 from .default_template import create_default_template
 from .file import create_helpdesk_folder
@@ -44,6 +45,7 @@ def after_install():
     add_property_setters()
     add_website_settings_permission()
     add_default_views()
+    ensure_remote_intake_identity()
     # Always keep this at last, because sql_ddl makes the db commit
     add_fts_index()
 

@@ -9,6 +9,7 @@ from zipfile import ZipFile
 import frappe
 from bs4 import BeautifulSoup
 from docx import Document as WordDocument
+from frappe.client import get, save
 from frappe.tests import IntegrationTestCase
 from frappe.tests.utils import change_settings
 from openpyxl import Workbook
@@ -19,11 +20,16 @@ from werkzeug.wrappers import Request
 from helpdesk.api import feedback_attachment as policy
 from helpdesk.api import remote_intake
 from helpdesk.api.doc import get_list_data
+from helpdesk.setup.remote_intake import SERVICE_PERMISSIONS, SERVICE_ROLE, SERVICE_USER
 from helpdesk.test_utils import (
+    create_agent,
     create_customer,
+    feedback_screenshot,
+    make_agent_manager,
     make_contact,
-    make_feedback_screenshot,
-    make_remote_intake_agent,
+    make_hd_project,
+    remote_intake_request,
+    stage_feedback_upload,
     unique_email,
     unique_name,
 )
@@ -33,17 +39,13 @@ class TestRemoteIntake(IntegrationTestCase):
     def setUp(self):
         self.addCleanup(frappe.set_user, "Administrator")
         frappe.set_user("Administrator")
-        self.agent = make_remote_intake_agent()
+        self.agent = create_agent(unique_email("feedback-agent")).name
         self.customer = create_customer(unique_name("Remote Customer")).name
         self.reporter = unique_email("reporter")
-        request = patch.object(
-            frappe.local,
-            "request",
-            Request.from_values(headers={"Authorization": "token key:secret"}),
-            create=True,
-        )
-        request.start()
-        self.addCleanup(request.stop)
+        self.project = make_hd_project(self.customer, "Remote project")
+        self.token = remote_intake.generate_project_intake_token(self.project.name)[
+            "token"
+        ]
 
     def test_compound_attachment_streams(self):
         # Tiny CFB containers with a Word FIB/table or an xlwt workbook.
@@ -141,30 +143,28 @@ class TestRemoteIntake(IntegrationTestCase):
         spreadsheet = BytesIO()
         Workbook().save(spreadsheet)
         files = [
-            ("report.pdf", pdf.getvalue()), ("notes.docx", word.getvalue()), ("log.txt", b"checked"),
-            ("table.xlsx", spreadsheet.getvalue()), ("data.csv", b"invoice,total\nA,10"),
+            ("report.pdf", pdf.getvalue()),
+            ("notes.docx", word.getvalue()),
+            ("log.txt", b"checked"),
+            ("table.xlsx", spreadsheet.getvalue()),
+            ("data.csv", b"invoice,total\nA,10"),
         ]
 
-        frappe.set_user(self.agent)
+        submission = str(uuid4())
         uploads = [
-            frappe.get_doc(
-                {"doctype": "File", "file_name": name, "content": data, "is_private": 1}
-            ).insert()
+            stage_feedback_upload(self.token, submission, name, data)["name"]
             for name, data in files
         ]
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
+        with remote_intake_request(self.token):
             ticket = remote_intake.submit_ticket(
                 "Attachments",
                 "",
-                self.customer,
                 {"email": self.reporter},
-                str(uuid4()),
-                attachments=[upload.name for upload in uploads],
+                submission,
+                attachments=uploads,
             )
-        for upload in uploads:
-            upload.reload()
+        for name in uploads:
+            upload = frappe.get_doc("File", name)
             self.assertEqual(
                 (
                     upload.is_private,
@@ -193,138 +193,137 @@ class TestRemoteIntake(IntegrationTestCase):
             ("note.txt", b"<script>"),
             ("note.log", b"bad\x00log"),
         ):
-            with self.subTest(name=name):
-                frappe.set_user(self.agent)
-                upload = frappe.get_doc(
-                    {
-                        "doctype": "File",
-                        "file_name": name,
-                        "content": data,
-                        "is_private": 1,
-                    }
-                ).insert()
-                with (
-                    patch.dict(
-                        frappe.conf,
-                        helpdesk_remote_intake_customers={self.agent: self.customer},
-                    ),
-                    self.assertRaises(frappe.ValidationError),
-                ):
-                    remote_intake.submit_ticket(
-                        "Invalid",
-                        "",
-                        self.customer,
-                        {"email": self.reporter},
-                        str(uuid4()),
-                        attachments=[upload.name],
-                    )
-                self.assertFalse(upload.reload().attached_to_name)
+            with self.subTest(name=name), self.assertRaises(frappe.ValidationError):
+                stage_feedback_upload(self.token, str(uuid4()), name, data)
 
-    def test_unbound_agent_cannot_use_remote_intake(self):
-        frappe.set_user(self.agent)
-        with self.assertRaises(frappe.PermissionError):
+    def test_regular_agent_cannot_use_remote_intake(self):
+        with self.set_user(self.agent), self.assertRaises(frappe.PermissionError):
             remote_intake.get_intake_metadata()
 
-    def test_bound_agent_cannot_use_another_customer_or_a_session_cookie(self):
-        frappe.set_user(self.agent)
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
+    def test_token_requires_a_clean_session_and_an_exact_rpc_route(self):
+        for options in (
+            {"path": "/api/method/ping"},
+            {"path": "/api/v1/method/helpdesk.api.remote_intake.get_intake_metadata"},
+            {"method": "POST"},
+            {"query_string": {"cmd": "ping"}},
+            {"headers": {"Cookie": "sid=desk-session"}},
+            {"headers": {"Authorization": "token key:secret"}},
+            {"headers": {"Frappe-Authorization-Source": "HD Project"}},
+            {
+                "method": "POST",
+                "endpoint": "submit_ticket",
+                "data": {"sid": "desk-session"},
+            },
+            {"user": self.agent},
         ):
+            with (
+                self.subTest(options=options),
+                self.assertRaises(frappe.AuthenticationError),
+                remote_intake_request(self.token, **options),
+            ):
+                self.fail("Intake request must be confined to its route and session")
+        overrides = frappe.get_hooks("override_whitelisted_methods")
+        with (
+            patch.dict(
+                overrides,
+                {"helpdesk.api.remote_intake.get_intake_metadata": ["frappe.ping"]},
+            ),
+            self.assertRaises(frappe.AuthenticationError),
+            remote_intake_request(self.token),
+        ):
+            self.fail("An overridden RPC must reject the intake token")
+        with remote_intake_request(self.token, query_string={"limit": "10"}):
+            self.assertEqual(frappe.session.user, SERVICE_USER)
+            self.assertEqual(frappe.form_dict.limit, "10")
             self.assertEqual(
                 remote_intake.get_intake_metadata()["customer_name"], self.customer
             )
-            with self.assertRaises(frappe.PermissionError):
-                remote_intake.get_intake_metadata("Another customer")
-            with (
-                patch.object(
-                    frappe.local,
-                    "request",
-                    Request.from_values(
-                        headers={
-                            "Authorization": "token key:secret",
-                            "Cookie": "sid=desk",
-                        }
-                    ),
-                ),
-                self.assertRaises(frappe.PermissionError),
-            ):
-                remote_intake.get_intake_metadata()
 
     def test_attachment_only_submission_is_retryable_and_scoped(self):
-        other_agent = make_remote_intake_agent()
-        with patch.dict(
-            frappe.conf,
-            helpdesk_remote_intake_customers={
-                self.agent: self.customer,
-                other_agent: self.customer,
-            },
-        ):
-            frappe.set_user(self.agent)
-            file = make_feedback_screenshot()
-            submission = {
-                "subject": "Screenshot only",
-                "description": "",
-                "customer_name": self.customer,
-                "reporter": {"email": self.reporter, "full_name": "Remote Reporter"},
-                "submission_id": str(uuid4()),
-                "attachments": [file],
-            }
+        sibling = make_hd_project(self.customer, "Sibling project")
+        sibling_token = remote_intake.generate_project_intake_token(sibling.name)[
+            "token"
+        ]
+        submission_id = str(uuid4())
+        upload = stage_feedback_upload(
+            self.token, submission_id, "feedback.png", feedback_screenshot()
+        )
+        submission = {
+            "subject": "Screenshot only",
+            "description": "",
+            "reporter": {"email": self.reporter, "full_name": "Remote Reporter"},
+            "submission_id": submission_id,
+            "attachments": [upload["name"]],
+        }
+        with remote_intake_request(sibling_token):
+            with self.assertRaises(frappe.ValidationError):
+                remote_intake.submit_ticket(**submission)
+            sibling_ticket = remote_intake.submit_ticket(
+                **{**submission, "attachments": []}
+            )
+        with remote_intake_request(self.token):
+            with self.assertRaises(frappe.ValidationError):
+                remote_intake.submit_ticket(
+                    **{**submission, "submission_id": str(uuid4())}
+                )
             first = remote_intake.submit_ticket(**submission)
+            stored = frappe.db.get_value(
+                "HD Ticket",
+                first["name"],
+                [
+                    "remote_intake_project",
+                    "remote_submission_key",
+                    "customer",
+                    "raised_by",
+                    "owner",
+                    "utm_source",
+                ],
+                as_dict=True,
+            )
+            self.assertEqual(stored.remote_intake_project, self.project.name)
+            self.assertTrue(stored.remote_submission_key)
+            self.assertEqual(stored.customer, self.customer)
+            self.assertEqual(stored.raised_by, self.reporter)
+            self.assertEqual(stored.owner, SERVICE_USER)
+            self.assertEqual(stored.utm_source, "remote-desk-widget")
             retry = remote_intake.submit_ticket(**submission)
             self.assertEqual(retry["name"], first["name"])
+            self.assertNotEqual(sibling_ticket["name"], first["name"])
             self.assertEqual(
                 frappe.db.get_value(
-                    "File", file, ["attached_to_doctype", "attached_to_name"]
+                    "File",
+                    upload["name"],
+                    ["owner", "is_private", "attached_to_doctype", "attached_to_name"],
                 ),
-                ("HD Ticket", str(first["name"])),
+                (SERVICE_USER, 1, "HD Ticket", str(first["name"])),
             )
-            frappe.set_user(other_agent)
             self.assertEqual(
-                remote_intake.list_my_tickets(self.customer, self.reporter), []
-            )
-            with self.assertRaises(frappe.PermissionError):
-                remote_intake.get_ticket_detail(
-                    str(first["name"]), self.customer, self.reporter
-                )
-
-            frappe.set_user(self.agent)
-            self.assertEqual(
-                [
-                    ticket.name
-                    for ticket in remote_intake.list_my_tickets(
-                        self.customer, self.reporter
-                    )
-                ],
+                [row.name for row in remote_intake.list_my_tickets(self.reporter)],
                 [first["name"]],
             )
             with self.assertRaises(frappe.PermissionError):
                 remote_intake.get_ticket_detail(
-                    str(first["name"]), self.customer, "someone@example.net"
+                    str(first["name"]), "someone@example.net"
                 )
+        with remote_intake_request(sibling_token):
+            self.assertEqual(
+                [row.name for row in remote_intake.list_my_tickets(self.reporter)],
+                [sibling_ticket["name"]],
+            )
+            with self.assertRaises(frappe.PermissionError):
+                remote_intake.get_ticket_detail(str(first["name"]), self.reporter)
 
     def test_rich_description_resolves_only_this_submissions_verified_images(self):
         token = str(uuid4())
-        with (
-            patch.dict(
-                frappe.conf,
-                helpdesk_remote_intake_customers={self.agent: self.customer},
-            ),
-            self.set_user(self.agent),
-        ):
-            file_name = make_feedback_screenshot()
-            url = frappe.db.get_value("File", file_name, "file_url")
-            document = (
-                frappe.get_doc(
-                    {
-                        "doctype": "File",
-                        "file_name": unique_name("feedback-note") + ".txt",
-                        "is_private": 1,
-                        "content": b"Note",
-                    }
-                )
-                .insert()
-                .name
-            )
+        submission = str(uuid4())
+        screenshot = stage_feedback_upload(
+            self.token, submission, "feedback.png", feedback_screenshot()
+        )
+        document = stage_feedback_upload(
+            self.token, submission, "feedback.txt", b"Note"
+        )["name"]
+        file_name, url = screenshot["name"], screenshot["file_url"]
+        with remote_intake_request(self.token):
             # The lock order is sorted; use the opposite order on the wire.
             files = sorted([file_name, document], reverse=True)
             tokens = [token if name == file_name else None for name in files]
@@ -336,9 +335,8 @@ class TestRemoteIntake(IntegrationTestCase):
             ticket = remote_intake.submit_ticket(
                 "Inline screenshot",
                 description,
-                self.customer,
                 {"email": self.reporter},
-                str(uuid4()),
+                submission,
                 attachments=files,
                 description_format="html",
                 attachment_tokens=tokens,
@@ -351,9 +349,9 @@ class TestRemoteIntake(IntegrationTestCase):
                 "content",
             )
             self.assertEqual(
-                remote_intake.get_ticket_detail(
-                    str(name), self.customer, self.reporter
-                )["description"],
+                remote_intake.get_ticket_detail(str(name), self.reporter)[
+                    "description"
+                ],
                 "Before",
             )
         for content in (html, opening):
@@ -368,21 +366,17 @@ class TestRemoteIntake(IntegrationTestCase):
         )
 
     def test_rich_description_rejects_unused_image_manifest(self):
-        with (
-            patch.dict(
-                frappe.conf,
-                helpdesk_remote_intake_customers={self.agent: self.customer},
-            ),
-            self.set_user(self.agent),
-        ):
-            file_name = make_feedback_screenshot()
+        submission = str(uuid4())
+        file_name = stage_feedback_upload(
+            self.token, submission, "feedback.png", feedback_screenshot()
+        )["name"]
+        with remote_intake_request(self.token):
             with self.assertRaises(frappe.ValidationError):
                 remote_intake.submit_ticket(
                     "Unreferenced",
                     "",
-                    self.customer,
                     {"email": self.reporter},
-                    str(uuid4()),
+                    submission,
                     attachments=[file_name],
                     description_format="html",
                     attachment_tokens=[str(uuid4())],
@@ -396,36 +390,38 @@ class TestRemoteIntake(IntegrationTestCase):
             '<a href="javascript:void(0)" onclick="unused">Invalid link</a>\n\n'
             '<img src="/hidden" onerror="unused"><script>discard_me</script>'
         )
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ), self.set_user(self.agent):
+        with remote_intake_request(self.token):
             ticket = remote_intake.submit_ticket(
-                "Markdown report", description, self.customer, {"email": self.reporter},
-                str(uuid4()), project="<em>Project</em>",
+                "Markdown report",
+                description,
+                {"email": self.reporter},
+                str(uuid4()),
+                source_site="<em>Source site</em>",
             )
-            detail = remote_intake.get_ticket_detail(str(ticket["name"]), self.customer, self.reporter)
-        stored = BeautifulSoup(frappe.db.get_value("HD Ticket", ticket["name"], "description"), "html.parser")
+            detail = remote_intake.get_ticket_detail(str(ticket["name"]), self.reporter)
+        stored = BeautifulSoup(
+            frappe.db.get_value("HD Ticket", ticket["name"], "description"),
+            "html.parser",
+        )
         self.assertEqual(stored.h1.get_text(), "Export issue")
         self.assertEqual(stored.strong.get_text(), "Expected")
         self.assertEqual(stored.em.get_text(), "actual")
         self.assertEqual(len(stored.select("ul li")), 2)
         self.assertEqual(stored.blockquote.get_text(strip=True), "Reported result")
         self.assertEqual(stored.select_one("pre code").get_text().strip(), "<sample>")
-        self.assertEqual([a["href"] for a in stored.select("a[href]")], ["https://example.org/guide"])
+        self.assertEqual(
+            [a["href"] for a in stored.select("a[href]")], ["https://example.org/guide"]
+        )
         self.assertFalse(stored.select("img, script, [onclick], [onerror]"))
         self.assertNotIn("discard_me", stored.get_text())
-        self.assertIn("<em>Project</em>", detail["description"])
+        self.assertIn("<em>Source site</em>", detail["description"])
         self.assertNotIn("<h1>", detail["description"])
 
     def test_console_diagnostics_are_redacted_and_html_escaped(self):
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            frappe.set_user(self.agent)
+        with remote_intake_request(self.token):
             ticket = remote_intake.submit_ticket(
                 "Console diagnostics",
                 "Reported a problem",
-                self.customer,
                 {"email": self.reporter},
                 str(uuid4()),
                 diagnostics={
@@ -433,7 +429,12 @@ class TestRemoteIntake(IntegrationTestCase):
                     "console_errors": [
                         "<img> https://example.net/desk#private user@example.net\nstack frame",
                     ],
-                    "console_warnings": ["token key:secret", "second", "third", "too many"],
+                    "console_warnings": [
+                        "token key:secret",
+                        "second",
+                        "third",
+                        "too many",
+                    ],
                 },
             )
         frappe.set_user("Administrator")
@@ -448,41 +449,36 @@ class TestRemoteIntake(IntegrationTestCase):
         self.assertNotIn("too many", description)
 
     def test_detail_includes_reporter_and_customer_replies_only(self):
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            frappe.set_user(self.agent)
+        with remote_intake_request(self.token):
             ticket = remote_intake.submit_ticket(
                 "Readback",
                 "Opening &lt;content&gt;",
-                self.customer,
                 {"email": self.reporter, "full_name": "Remote Reporter"},
                 str(uuid4()),
             )
             name = str(ticket["name"])
-            frappe.set_user("Administrator")
-            document = frappe.get_doc("HD Ticket", name)
-            document.add_comment("Comment", "Private agent note")
-            for content, recipients, communication_type in (
-                ("Public reply", self.reporter, "Communication"),
-                ("Private copy", "colleague@example.org", "Communication"),
-                ("Automated alert", self.reporter, "Automated Message"),
-            ):
-                frappe.get_doc(
-                    {
-                        "doctype": "Communication",
-                        "communication_type": communication_type,
-                        "sent_or_received": "Sent",
-                        "sender": "agent@example.com",
-                        "recipients": recipients,
-                        "reference_doctype": "HD Ticket",
-                        "reference_name": name,
-                        "subject": "Reply",
-                        "content": content,
-                    }
-                ).insert()
-            frappe.set_user(self.agent)
-            detail = remote_intake.get_ticket_detail(name, self.customer, self.reporter)
+            with self.set_user("Administrator"):
+                document = frappe.get_doc("HD Ticket", name)
+                document.add_comment("Comment", "Private agent note")
+                for content, recipients, communication_type in (
+                    ("Public reply", self.reporter, "Communication"),
+                    ("Private copy", "colleague@example.org", "Communication"),
+                    ("Automated alert", self.reporter, "Automated Message"),
+                ):
+                    frappe.get_doc(
+                        {
+                            "doctype": "Communication",
+                            "communication_type": communication_type,
+                            "sent_or_received": "Sent",
+                            "sender": "agent@example.com",
+                            "recipients": recipients,
+                            "reference_doctype": "HD Ticket",
+                            "reference_name": name,
+                            "subject": "Reply",
+                            "content": content,
+                        }
+                    ).insert()
+            detail = remote_intake.get_ticket_detail(name, self.reporter)
             self.assertEqual(detail["description"], "Opening <content>")
             self.assertEqual(
                 [row["content"] for row in detail["communications"]],
@@ -494,40 +490,30 @@ class TestRemoteIntake(IntegrationTestCase):
             )
 
     def test_missing_email_uses_the_same_identity_for_submit_and_read(self):
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            frappe.set_user(self.agent)
+        with remote_intake_request(self.token):
             ticket = remote_intake.submit_ticket(
                 "Synthetic reporter",
                 "",
-                self.customer,
                 {"email": "", "username": "employee-a", "full_name": "Employee A"},
                 str(UUID(int=2)),
             )
             self.assertEqual(
                 remote_intake.get_ticket_detail(
-                    str(ticket["name"]), self.customer, reporter_username="employee-a"
+                    str(ticket["name"]), reporter_username="employee-a"
                 )["name"],
                 ticket["name"],
             )
             self.assertEqual(
-                remote_intake.list_my_tickets(
-                    self.customer, reporter_username="employee-b"
-                ),
+                remote_intake.list_my_tickets(reporter_username="employee-b"),
                 [],
             )
 
     def test_list_query_count_is_constant_as_the_page_grows(self):
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            frappe.set_user(self.agent)
+        with remote_intake_request(self.token):
             for index in range(5):
                 remote_intake.submit_ticket(
                     f"Feedback {index}",
                     "",
-                    self.customer,
                     {"email": self.reporter, "full_name": "Remote Reporter"},
                     str(uuid4()),
                 )
@@ -535,21 +521,16 @@ class TestRemoteIntake(IntegrationTestCase):
             counts = []
             for limit in (1, 5):
                 with patch.object(frappe.local.db, "sql", wraps=frappe.db.sql) as sql:
-                    rows = remote_intake.list_my_tickets(
-                        self.customer, self.reporter, limit=limit
-                    )
+                    rows = remote_intake.list_my_tickets(self.reporter, limit=limit)
                 self.assertEqual(len(rows), limit)
                 counts.append(sql.call_count)
             self.assertEqual(counts[0], counts[1])
-            print(f"Remote intake list SQL (1 vs 5 rows, active Agent): {counts}")
+            print(f"Remote intake list SQL (1 vs 5 rows, HD Remote Intake): {counts}")
 
     def submit_as_reporter(self, email):
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            frappe.set_user(self.agent)
+        with remote_intake_request(self.token):
             return remote_intake.submit_ticket(
-                "Reporter contact", "", self.customer, {"email": email}, str(uuid4())
+                "Reporter contact", "", {"email": email}, str(uuid4())
             )["name"]
 
     def test_repeat_internal_reporter_with_distinct_login_and_email(self):
@@ -585,7 +566,7 @@ class TestRemoteIntake(IntegrationTestCase):
             )
 
     def test_repeat_internal_reporter_with_email_login(self):
-        reporter = make_remote_intake_agent()
+        reporter = create_agent(unique_email("internal-reporter")).name
         contact = frappe.db.get_value("Contact", {"email_id": reporter}, "name")
         for _ in range(2):
             ticket = self.submit_as_reporter(reporter)
@@ -614,71 +595,49 @@ class TestRemoteIntake(IntegrationTestCase):
 
     def test_ticket_portal_link_falls_back_without_creating_a_user(self):
         name = self.submit_as_reporter(self.reporter)
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            link = remote_intake.create_ticket_portal_link(
-                name, self.customer, self.reporter
-            )
-        self.assertEqual(link, {"path": f"/help/my-tickets/{name}", "sso": False})
+        with remote_intake_request(self.token):
+            link = remote_intake.create_ticket_portal_link(name, self.reporter)
+        self.assertEqual(link, {"path": f"/help/my-tickets/{name}"})
         self.assertFalse(frappe.db.exists("User", self.reporter))
 
     def test_ticket_portal_link_requires_customer_enrollment_and_ticket_scope(self):
         reporter = make_contact()
         ticket = self.submit_as_reporter(reporter["user"])
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            self.assertFalse(
-                remote_intake.create_ticket_portal_link(
-                    ticket, self.customer, reporter["user"]
-                )["sso"]
+        with remote_intake_request(self.token):
+            self.assertEqual(
+                remote_intake.create_ticket_portal_link(ticket, reporter["user"]),
+                {"path": f"/help/my-tickets/{ticket}"},
             )
             with self.assertRaises(frappe.PermissionError):
-                remote_intake.create_ticket_portal_link(
-                    ticket, self.customer, self.reporter
-                )
-            with self.assertRaises(frappe.PermissionError):
-                remote_intake.create_ticket_portal_link(
-                    ticket, "Other Customer", reporter["user"]
-                )
+                remote_intake.create_ticket_portal_link(ticket, self.reporter)
 
     def test_ticket_portal_link_only_grants_ordinary_website_accounts(self):
         reporter, ticket = self.make_portal_reporter()
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            frappe.set_user("Administrator")
-            frappe.get_doc("User", reporter).add_roles("Agent")
-            frappe.set_user(self.agent)
+        frappe.get_doc("User", reporter).add_roles("Agent")
+        with remote_intake_request(self.token):
             self.assertEqual(
-                remote_intake.create_ticket_portal_link(
-                    ticket, self.customer, reporter
-                ),
-                {"path": f"/helpdesk/tickets/{ticket}", "sso": False},
+                remote_intake.create_ticket_portal_link(ticket, reporter),
+                {"path": f"/helpdesk/tickets/{ticket}"},
             )
             frappe.db.set_value("User", reporter, "enabled", 0)
             with self.assertRaises(frappe.ValidationError):
-                remote_intake.create_ticket_portal_link(ticket, self.customer, reporter)
+                remote_intake.create_ticket_portal_link(ticket, reporter)
             frappe.db.set_value("User", reporter, "enabled", 1)
             frappe.db.set_value("User", "Administrator", "email", reporter)
             with self.assertRaises(frappe.ValidationError):
-                remote_intake.create_ticket_portal_link(ticket, self.customer, reporter)
+                remote_intake.create_ticket_portal_link(ticket, reporter)
 
     def test_ticket_portal_link_reuses_matching_session_and_rejects_replay(self):
         reporter, ticket = self.make_portal_reporter()
         token = self.issue_portal_token(reporter, ticket)
         frappe.set_user(reporter)
         sid = frappe.session.sid
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            first = self.redeem_portal_token(token, reporter)
-            self.assertEqual(first.status_code, 303)
-            self.assertEqual(first.location, f"/help/my-tickets/{ticket}")
-            self.assertEqual(frappe.session.sid, sid)
-            second = self.redeem_portal_token(token, reporter)
-            self.assertEqual(second.status_code, 403)
+        first = self.redeem_portal_token(token, reporter)
+        self.assertEqual(first.status_code, 303)
+        self.assertEqual(first.location, f"/help/my-tickets/{ticket}")
+        self.assertEqual(frappe.session.sid, sid)
+        second = self.redeem_portal_token(token, reporter)
+        self.assertEqual(second.status_code, 403)
         for response in (first, second):
             self.assertEqual(response.headers["Cache-Control"], "no-store")
             self.assertEqual(response.headers["Pragma"], "no-cache")
@@ -692,20 +651,13 @@ class TestRemoteIntake(IntegrationTestCase):
         rejected = self.redeem_portal_token(token, "Guest", method="GET")
         self.assertEqual(rejected.status_code, 405)
         self.assertEqual(rejected.headers["Allow"], "POST")
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            self.assertEqual(
-                self.redeem_portal_token(token, self.agent).status_code, 409
-            )
+        self.assertEqual(self.redeem_portal_token(token, self.agent).status_code, 409)
         self.assertEqual(frappe.session.user, self.agent)
         self.assertEqual(self.redeem_portal_token(token, reporter).status_code, 403)
 
     def test_ticket_portal_link_checks_fresh_membership_account_and_ticket(self):
         reporter, ticket = self.make_portal_reporter()
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
+        with remote_intake_request(self.token):
             token = self.issue_portal_token(reporter, ticket)
             member = frappe.db.get_value(
                 "HD Customer Member", {"parent": self.customer}
@@ -754,14 +706,8 @@ class TestRemoteIntake(IntegrationTestCase):
         return reporter["user"], self.submit_as_reporter(reporter["user"])
 
     def issue_portal_token(self, reporter, ticket):
-        frappe.set_user(self.agent)
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            link = remote_intake.create_ticket_portal_link(
-                ticket, self.customer, reporter
-            )
-        self.assertTrue(link["sso"])
+        with remote_intake_request(self.token):
+            link = remote_intake.create_ticket_portal_link(ticket, reporter)
         path, token = link["path"].split("#")
         self.assertEqual(
             path, "/api/method/helpdesk.api.remote_intake.ticket_portal_login"
@@ -797,15 +743,11 @@ class TestRemoteIntake(IntegrationTestCase):
             }
         ).insert()
         other_email = unique_email("feedback-contact-only")
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            frappe.set_user(self.agent)
+        with remote_intake_request(self.token):
             for email in (reporter.name, other_email):
                 remote_intake.submit_ticket(
                     "Contact attribution",
                     "",
-                    self.customer,
                     {"email": email, "full_name": "Remote Reporter"},
                     str(uuid4()),
                 )
@@ -820,14 +762,10 @@ class TestRemoteIntake(IntegrationTestCase):
     def test_links_existing_unlinked_contact_to_website_user(self):
         reporter = make_contact("unlinked-reporter")
         frappe.db.set_value("Contact", reporter["contact"], "user", None)
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            frappe.set_user(self.agent)
+        with remote_intake_request(self.token):
             ticket = remote_intake.submit_ticket(
                 "Existing contact",
                 "",
-                self.customer,
                 {"email": reporter["user"]},
                 str(uuid4()),
             )
@@ -844,14 +782,10 @@ class TestRemoteIntake(IntegrationTestCase):
         reporter = make_contact("deleted-contact-reporter")
         frappe.delete_doc("Contact", reporter["contact"])
         self.assertFalse(frappe.db.exists("Contact", {"email_id": reporter["user"]}))
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            frappe.set_user(self.agent)
+        with remote_intake_request(self.token):
             ticket = remote_intake.submit_ticket(
                 "Recreated contact",
                 "",
-                self.customer,
                 {"email": reporter["user"]},
                 str(uuid4()),
             )
@@ -861,14 +795,10 @@ class TestRemoteIntake(IntegrationTestCase):
         )
 
     def test_standalone_validation_preserves_the_stored_submission_key(self):
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            frappe.set_user(self.agent)
+        with remote_intake_request(self.token):
             ticket = remote_intake.submit_ticket(
                 "Standalone validation",
                 "",
-                self.customer,
                 {"email": self.reporter},
                 str(uuid4()),
             )
@@ -881,129 +811,297 @@ class TestRemoteIntake(IntegrationTestCase):
         doc.validate()
         self.assertEqual(doc.remote_submission_key, key)
 
-    def test_bound_inactive_agent_cannot_use_remote_intake(self):
-        agent = frappe.db.get_value("HD Agent", {"user": self.agent}, "name")
-        frappe.db.set_value("HD Agent", agent, "is_active", 0)
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            frappe.set_user(self.agent)
-            with self.assertRaises(frappe.PermissionError):
-                remote_intake.get_intake_metadata()
+    def test_disabled_or_repurposed_service_account_cannot_authenticate(self):
+        self.assertEqual(
+            set(frappe.permissions.get_roles(SERVICE_USER, with_standard=False)),
+            {SERVICE_ROLE},
+        )
+        self.assertFalse(frappe.db.exists("HD Agent", {"user": SERVICE_USER}))
+        with self.assertRaises(frappe.ValidationError):
+            frappe.get_doc("User", self.agent).add_roles(SERVICE_ROLE)
+        try:
+            frappe.db.set_value("User", SERVICE_USER, "enabled", 0)
+            with (
+                self.assertRaises(frappe.AuthenticationError),
+                remote_intake_request(self.token),
+            ):
+                self.fail("Disabled service account authenticated")
+        finally:
+            frappe.db.set_value("User", SERVICE_USER, "enabled", 1)
+        service_user = frappe.get_doc("User", SERVICE_USER)
+        service_user.add_roles("Agent")
+        try:
+            with (
+                self.assertRaises(frappe.AuthenticationError),
+                remote_intake_request(self.token),
+            ):
+                self.fail("Service account with an extra role authenticated")
+        finally:
+            service_user.remove_roles("Agent")
 
-    def project(self, title, customer=None, **fields):
-        return frappe.get_doc({
-            "doctype": "HD Project", "customer": customer or self.customer,
-            "title": title, **fields,
-        }).insert()
+    def test_service_role_has_only_the_intake_permissions(self):
+        from frappe.permissions import rights
+
+        rows = frappe.db.get_all(
+            "Custom DocPerm",
+            filters={"role": SERVICE_ROLE},
+            fields=["parent", "permlevel", "if_owner", *rights],
+        )
+        expected = {
+            (doctype, 0, 0, right)
+            for doctype, permissions in SERVICE_PERMISSIONS.items()
+            for right in permissions
+        }
+        self.assertEqual(
+            {
+                (row.parent, row.permlevel, row.if_owner, right)
+                for row in rows
+                for right in rights
+                if row[right]
+            },
+            expected,
+        )
+
+    def test_project_token_rotation_revocation_and_grant_invalidation(self):
+        reporter, ticket = self.make_portal_reporter()
+        old_grant = self.issue_portal_token(reporter, ticket)
+        old_generation = self.project.reload().intake_token_generation
+        self.project.reload()
+        with self.set_user(self.agent), self.assertRaises(frappe.PermissionError):
+            remote_intake.generate_project_intake_token(self.project.name)
+        with self.set_user(self.agent), self.assertRaises(frappe.PermissionError):
+            remote_intake.revoke_project_intake_token(self.project.name)
+        with self.set_user(make_agent_manager()):
+            result = remote_intake.generate_project_intake_token(self.project.name)
+            self.assertIsNone(
+                get("HD Project", self.project.name).get("intake_token_hash")
+            )
+        self.assertEqual(frappe.local.response_headers["Cache-Control"], "no-store")
+        self.assertRegex(result["token"], r"^hdt_[A-Za-z0-9_-]{43}$")
+        self.assertEqual(
+            self.project.reload().intake_token_hash,
+            sha256(result["token"].encode()).hexdigest(),
+        )
+        self.assertEqual(self.project.intake_token_generation, old_generation + 1)
+        with (
+            self.assertRaises(frappe.AuthenticationError),
+            remote_intake_request(self.token),
+        ):
+            self.fail("Rotated token authenticated")
+        self.assertEqual(self.redeem_portal_token(old_grant, reporter).status_code, 403)
+        self.token = result["token"]
+        grant = self.issue_portal_token(reporter, ticket)
+        frappe.set_user("Administrator")
+        remote_intake.revoke_project_intake_token(self.project.name)
+        self.project.reload()
+        self.assertIsNone(self.project.intake_token_hash)
+        self.assertIsNone(self.project.intake_token_prefix)
+        self.assertIsNone(self.project.intake_token_created_on)
+        self.assertEqual(self.project.intake_token_generation, old_generation + 2)
+        self.assertEqual(self.redeem_portal_token(grant, reporter).status_code, 403)
+        with (
+            self.assertRaises(frappe.AuthenticationError),
+            remote_intake_request(self.token),
+        ):
+            self.fail("Revoked token authenticated")
+
+    def test_project_credentials_are_protected_from_ordinary_saves(self):
+        fields = {
+            "intake_token_hash": "0" * 64,
+            "intake_token_prefix": "untrusted",
+            "intake_token_created_on": "2000-01-01 00:00:00",
+            "intake_token_generation": 500,
+        }
+        with self.set_user(make_agent_manager()):
+            new = make_hd_project(self.customer, "Credentials on insert", **fields)
+            self.assertEqual(new.intake_token_generation, 0)
+            self.assertFalse(new.intake_token_hash)
+            self.assertFalse(new.intake_token_prefix)
+            self.assertFalse(new.intake_token_created_on)
+            project = self.project.reload()
+            updated = save(
+                {**get("HD Project", project.name), **fields, "title": "Edited"}
+            )
+            self.assertEqual(updated["title"], "Edited")
+            self.assertIsNone(updated.get("intake_token_hash"))
+        stored = self.project.reload()
+        self.assertEqual(
+            stored.intake_token_hash, sha256(self.token.encode()).hexdigest()
+        )
+        self.assertEqual(stored.intake_token_prefix, self.token[:12])
+        self.assertEqual(stored.intake_token_generation, 1)
+
+    def test_disabled_project_rejects_generation_and_intake(self):
+        project = self.project.reload()
+        project.enabled = 0
+        project.save()
+        with self.assertRaises(frappe.ValidationError):
+            remote_intake.generate_project_intake_token(project.name)
+        with (
+            self.assertRaises(frappe.AuthenticationError),
+            remote_intake_request(self.token),
+        ):
+            self.fail("Disabled project authenticated")
 
     def test_managed_project_scope_and_ticket_history(self):
-        first = self.project(" Alpha ", is_default=1)
-        self.project("Unset flag", is_default="0", enabled="0")
+        first = make_hd_project(self.customer, " Alpha ", is_default=1)
+        make_hd_project(self.customer, "Unset flag", is_default="0", enabled="0")
         self.assertTrue(first.reload().is_default)
-        second = self.project("Beta", is_default=1)
+        second = make_hd_project(self.customer, "Beta", is_default=1)
         self.assertEqual(first.reload().title, "Alpha")
         self.assertFalse(first.is_default)
-        foreign = self.project("Alpha", create_customer(unique_name("Other")).name)
-        for title, fields in (("ALPHA", {}), ("   ", {}), ("Invalid", {"enabled": "0", "is_default": "1"})):
+        foreign = make_hd_project(create_customer(unique_name("Other")).name, "Alpha")
+        for title, fields in (
+            ("ALPHA", {}),
+            ("   ", {}),
+            ("Invalid", {"enabled": "0", "is_default": "1"}),
+        ):
             with self.assertRaises(frappe.ValidationError):
-                self.project(title, **fields)
+                make_hd_project(self.customer, title, **fields)
         foreign.customer = self.customer
         with self.assertRaises(frappe.ValidationError):
             foreign.save()
         with self.set_user(self.agent):
-            self.assertTrue(frappe.has_permission("HD Project", "read", doc=foreign.reload()))
-            with patch.dict(frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}):
-                self.assertFalse(frappe.has_permission("HD Project", "read", doc=foreign))
-                self.assertFalse(frappe.has_permission("HD Project", "write", doc=first))
-                self.assertNotIn(foreign.name, frappe.get_list("HD Project", pluck="name", limit=0))
-                options = remote_intake.get_intake_metadata()["projects"]
-                self.assertEqual([p.name for p in options], [second.name, first.name])
-                args = ("Project feedback", "Body", self.customer, {"email": self.reporter}, str(uuid4()))
-                for values in ({"project_id": foreign.name}, {"project_id": "unknown"},
-                               {"project_id": first.name, "project": "old"}):
-                    with self.assertRaises(frappe.ValidationError):
-                        remote_intake.submit_ticket(*args, **values)
-                name = remote_intake.submit_ticket(*args, project_id=first.name)["name"]
-                ticket = frappe.get_doc("HD Ticket", name)
-                self.assertEqual(ticket.project, first.name)
-                with self.set_user("Administrator"):
-                    first.enabled = 0
-                    first.save()
-                self.assertEqual(remote_intake.submit_ticket(*args, project_id=first.name)["name"], name)
-                with self.assertRaises(frappe.ValidationError):
-                    remote_intake.submit_ticket(*args[:-1], str(uuid4()), project_id=first.name)
-                ticket.subject = "Edited after disabling the project"
-                ticket.save()
-                with change_settings("HD Settings", {"skip_email_workflow": 1}):
-                    communication = ticket.reply_via_agent("Update on the disabled project")
-                self.assertEqual(frappe.db.get_value("Communication", communication, "reference_name"), str(name))
-                detail = remote_intake.get_ticket_detail(name, self.customer, self.reporter)
-                self.assertEqual((detail.project, detail.project_title), (first.name, "Alpha"))
-                ticket.customer = foreign.customer
-                with self.assertRaises(frappe.ValidationError):
-                    ticket.save()
+            self.assertTrue(
+                frappe.has_permission("HD Project", "read", doc=foreign.reload())
+            )
+
+        token = remote_intake.generate_project_intake_token(first.name)["token"]
+        second_token = remote_intake.generate_project_intake_token(second.name)["token"]
+        with remote_intake_request(token):
+            self.assertFalse(frappe.has_permission("HD Project", "read", doc=foreign))
+            self.assertFalse(frappe.has_permission("HD Project", "write", doc=first))
+            self.assertEqual(
+                frappe.get_list("HD Project", pluck="name", limit=0), [first.name]
+            )
+            self.assertEqual(
+                remote_intake.get_intake_metadata()["projects"],
+                [{"name": first.name, "title": "Alpha", "is_default": 1}],
+            )
+            args = ("Project feedback", "Body", {"email": self.reporter}, str(uuid4()))
+            for project in (foreign.name, second.name, "unknown", ""):
+                with self.assertRaises(frappe.PermissionError):
+                    remote_intake.submit_ticket(*args, project_id=project)
+            name = remote_intake.submit_ticket(*args, project_id=first.name)["name"]
+        ticket = frappe.get_doc("HD Ticket", name)
+        self.assertEqual(ticket.project, first.name)
+        ticket.project = second.name
+        ticket.remote_intake_project = second.name
+        ticket.save()
+        self.assertEqual(ticket.reload().remote_intake_project, first.name)
+        with (
+            remote_intake_request(second_token),
+            self.assertRaises(frappe.PermissionError),
+        ):
+            remote_intake.get_ticket_detail(str(name), self.reporter)
+        with remote_intake_request(token):
+            self.assertEqual(
+                remote_intake.get_ticket_detail(str(name), self.reporter).name, name
+            )
+
+        first.reload().update({"enabled": 0})
+        first.save()
+        ticket.project = first.name
+        with self.assertRaises(frappe.ValidationError):
+            ticket.save()
+        ticket.reload()
+        second.reload().update({"enabled": 0, "is_default": 0})
+        second.save()
+        ticket.subject = "Edited after disabling the project"
+        ticket.save()
+        with change_settings("HD Settings", {"skip_email_workflow": 1}):
+            communication = ticket.reply_via_agent("Update on the disabled project")
+        self.assertEqual(
+            frappe.db.get_value("Communication", communication, "reference_name"),
+            str(name),
+        )
+        ticket.customer = foreign.customer
+        with self.assertRaises(frappe.ValidationError):
+            ticket.save()
 
     def test_project_maintenance_roles(self):
         agent = frappe.get_doc("User", self.agent)
         with self.set_user(agent.name), self.assertRaises(frappe.PermissionError):
-            self.project("Unauthorized")
+            make_hd_project(self.customer, "Unauthorized")
         for role in ("Agent Manager", "System Manager"):
             agent.add_roles(role)
             with self.set_user(agent.name):
-                project = self.project(role)
+                project = make_hd_project(self.customer, role)
                 project.title += " updated"
                 project.save()
                 project.delete()
             agent.remove_roles(role)
-        customer_user = frappe.get_doc({
-            "doctype": "User", "email": unique_email("project-customer"),
-            "first_name": "Customer", "send_welcome_email": 0,
-        }).insert()
+        customer_user = frappe.get_doc(
+            {
+                "doctype": "User",
+                "email": unique_email("project-customer"),
+                "first_name": "Customer",
+                "send_welcome_email": 0,
+            }
+        ).insert()
         customer_user.add_roles("HD Customer")
-        project = self.project("Internal")
+        project = make_hd_project(self.customer, "Internal")
         with self.set_user(customer_user.name):
             self.assertFalse(frappe.has_permission("HD Project", "read", doc=project))
             with self.assertRaises(frappe.PermissionError):
                 frappe.get_list("HD Project", pluck="name")
 
     def test_project_metadata_query_count(self):
-        self.project("First")
         counts = []
         for length in (1, 5):
             if length == 5:
                 for index in range(4):
-                    self.project(f"Project {index}")
-            with self.set_user(self.agent), patch.dict(
-                frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-            ), patch.object(frappe.local.db, "sql", wraps=frappe.db.sql) as sql:
+                    make_hd_project(self.customer, f"Project {index}")
+            with (
+                remote_intake_request(self.token),
+                patch.object(frappe.local.db, "sql", wraps=frappe.db.sql) as sql,
+            ):
                 result = remote_intake.get_intake_metadata()
-            self.assertEqual(len(result["projects"]), length)
-            counts.append(sum("tabHD Project" in str(call.args[0]) for call in sql.call_args_list))
-        self.assertEqual(counts, [1, 1])
+            expected = {"name": self.project.name, "title": self.project.title}
+            self.assertEqual(result["bound_project"], expected)
+            self.assertEqual(result["projects"], [{**expected, "is_default": 1}])
+            counts.append(
+                sum("tabHD Project" in str(call.args[0]) for call in sql.call_args_list)
+            )
+        self.assertEqual(counts[0], counts[1])
+        print(f"Intake metadata SQL on HD Project (1 vs 5 sibling projects): {counts}")
 
     def test_ticket_columns_show_project_titles_in_one_query(self):
-        projects = [self.project(f"Column {i}") for i in range(5)]
-        with self.set_user(self.agent), patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            ids = [
-                remote_intake.submit_ticket(
-                    "Column test", "", self.customer, {"email": self.reporter},
-                    str(uuid4()), project_id=project.name,
-                )["name"]
-                for project in projects
-            ]
+        projects = [make_hd_project(self.customer, f"Column {i}") for i in range(5)]
+        ids = []
+        for project in projects:
+            token = remote_intake.generate_project_intake_token(project.name)["token"]
+            with remote_intake_request(token):
+                summary = remote_intake.submit_ticket(
+                    "Column test",
+                    "",
+                    {"email": self.reporter},
+                    str(uuid4()),
+                )
+                ids.append(summary["name"])
+        with self.set_user(self.agent):
             counts = []
             for size in (1, 5):
                 with patch.object(frappe.local.db, "sql", wraps=frappe.db.sql) as sql:
                     rows = get_list_data(
-                        "HD Ticket", filters=[["project", "in", [p.name for p in projects[:size]]]],
-                        columns=[{"label": "Project", "key": "project", "type": "Link"}],
+                        "HD Ticket",
+                        filters=[["project", "in", [p.name for p in projects[:size]]]],
+                        columns=[
+                            {"label": "Project", "key": "project", "type": "Link"}
+                        ],
                     )["data"]
-                self.assertEqual({str(row.name) for row in rows}, {str(i) for i in ids[:size]})
-                self.assertEqual({r.project_title for r in rows}, {p.title for p in projects[:size]})
-                counts.append(sum("tabHD Project" in str(call.args[0]) for call in sql.call_args_list))
+                self.assertEqual(
+                    {str(row.name) for row in rows}, {str(i) for i in ids[:size]}
+                )
+                self.assertEqual(
+                    {r.project_title for r in rows}, {p.title for p in projects[:size]}
+                )
+                counts.append(
+                    sum(
+                        "tabHD Project" in str(call.args[0])
+                        for call in sql.call_args_list
+                    )
+                )
             self.assertEqual(counts, [1, 1])
 
     def test_metadata_includes_enabled_ticket_types_only(self):
@@ -1017,24 +1115,18 @@ class TestRemoteIntake(IntegrationTestCase):
                 "disabled": 1,
             }
         ).insert()
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            frappe.set_user(self.agent)
+        with remote_intake_request(self.token):
             choices = remote_intake.get_intake_metadata()["ticket_types"]
         self.assertIn(active.name, choices)
         self.assertNotIn(disabled.name, choices)
 
-    def test_ticket_endpoints_require_customer_name(self):
-        with patch.dict(
-            frappe.conf, helpdesk_remote_intake_customers={self.agent: self.customer}
-        ):
-            frappe.set_user(self.agent)
+    def test_ticket_endpoints_require_token_context(self):
+        with self.set_user(self.agent):
             with self.assertRaises(frappe.PermissionError):
                 remote_intake.submit_ticket(
-                    "No customer", "", "", {"email": self.reporter}, str(uuid4())
+                    "No token", "", {"email": self.reporter}, str(uuid4())
                 )
             with self.assertRaises(frappe.PermissionError):
-                remote_intake.list_my_tickets("", self.reporter)
+                remote_intake.list_my_tickets(self.reporter)
             with self.assertRaises(frappe.PermissionError):
-                remote_intake.get_ticket_detail("1", "", self.reporter)
+                remote_intake.get_ticket_detail("1", self.reporter)

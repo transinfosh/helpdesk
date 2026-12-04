@@ -66,6 +66,7 @@
   "source_search",
   "utm_source",
   "remote_submission_key",
+  "remote_intake_project",
   "split_and_merge_section",
   "is_merged",
   "merged_with",
@@ -500,6 +501,16 @@
    "unique": 1
   },
   {
+   "fieldname": "remote_intake_project",
+   "fieldtype": "Link",
+   "label": "Remote Intake Project",
+   "options": "HD Project",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1
+  },
+  {
    "fieldname": "split_and_merge_section",
    "fieldtype": "Section Break",
    "label": "Split and Merge"
@@ -590,7 +601,7 @@
  "icon": "fa fa-issue",
  "idx": 61,
  "links": [],
- "modified": "2026-10-27 13:00:00.000000",
+ "modified": "2026-12-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Helpdesk",
  "name": "HD Ticket",

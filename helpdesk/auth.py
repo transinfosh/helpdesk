@@ -1,7 +1,22 @@
+import hashlib
 import json
+import re
 
 import frappe
 from frappe import _
+
+from helpdesk.setup.remote_intake import SERVICE_USER, service_user_is_enabled
+
+INTAKE_HEADER = "X-Helpdesk-Intake-Token"
+INTAKE_RPC_PREFIX = "/api/method/helpdesk.api.remote_intake."
+INTAKE_RPC_METHODS = {
+    "get_intake_metadata": "GET",
+    "upload_attachment": "POST",
+    "submit_ticket": "POST",
+    "list_my_tickets": "GET",
+    "get_ticket_detail": "GET",
+    "create_ticket_portal_link": "POST",
+}
 
 ALLOWED_PATHS = [
     "/api/method/ping",
@@ -83,6 +98,11 @@ WILDCARD_PATHS = [
 
 
 def authenticate():
+    if INTAKE_HEADER in frappe.request.headers:
+        authenticate_remote_intake()
+        return
+    if frappe.session.user == SERVICE_USER:
+        raise frappe.AuthenticationError
     if not frappe.conf.get("block_endpoints"):
         return
 
@@ -116,7 +136,55 @@ def authenticate():
 
     if path in ALLOWED_PATHS:
         return
-    frappe.throw(_("Access not allowed for this URL: {0}").format(path), frappe.PermissionError)
+    frappe.throw(
+        _("Access not allowed for this URL: {0}").format(path), frappe.PermissionError
+    )
+
+
+def authenticate_remote_intake() -> None:
+    from frappe.core.doctype.server_script.server_script_utils import (
+        get_server_script_map,
+    )
+
+    request = frappe.request
+    token = request.headers[INTAKE_HEADER]
+    endpoint = request.path.removeprefix(INTAKE_RPC_PREFIX)
+    cmd = request.path.removeprefix("/api/method/")
+    if (
+        frappe.session.user != "Guest"
+        or "Authorization" in request.headers
+        or "Frappe-Authorization-Source" in request.headers
+        or any(sid != "Guest" for sid in request.cookies.getlist("sid"))
+        or any(sid != "Guest" for sid in request.form.getlist("sid"))
+        or frappe.form_dict.get("sid", "Guest") != "Guest"
+        or frappe.form_dict.get("cmd", cmd) != cmd
+        or not request.path.startswith(INTAKE_RPC_PREFIX)
+        or INTAKE_RPC_METHODS.get(endpoint) != request.method
+        or not re.fullmatch(r"hdt_[A-Za-z0-9_-]{43}", token)
+        or frappe.override_whitelisted_method(cmd) != cmd
+        or cmd in get_server_script_map().get("_api", {})
+    ):
+        raise frappe.AuthenticationError
+
+    project = frappe.db.get_value(
+        "HD Project",
+        {"intake_token_hash": hashlib.sha256(token.encode()).hexdigest(), "enabled": 1},
+        ["name", "customer", "intake_token_generation"],
+        as_dict=True,
+    )
+    if (
+        not project
+        or not frappe.db.exists("HD Customer", project.customer)
+        or not service_user_is_enabled()
+    ):
+        raise frappe.AuthenticationError
+
+    form_dict = frappe.local.form_dict
+    frappe.set_user(SERVICE_USER)
+    frappe.local.form_dict = form_dict
+    frappe.flags.remote_intake_project = project.name
+    frappe.flags.remote_intake_customer = project.customer
+    frappe.flags.remote_intake_generation = project.intake_token_generation
 
 
 def as_v1_method_path(path: str) -> str:

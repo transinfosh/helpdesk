@@ -19,6 +19,15 @@ class CustomerEditController:
     def apply_ticket_insert_rules(self):
         """The permlevel reset after this hook wipes fields the user cannot write;
         exempt server-set fields and the ones the template lets a customer fill."""
+        if self.is_remote_intake_submission():
+            self.flags.ignore_permlevel_for_fields = [
+                "contact",
+                "customer",
+                "project",
+                "raised_by",
+                "ticket_type",
+            ]
+            return
         # a System Manager pulling emails is not the sender of the pulled tickets
         if is_agent() or "System Manager" in frappe.get_roles():
             return

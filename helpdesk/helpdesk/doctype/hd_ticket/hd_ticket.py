@@ -38,6 +38,7 @@ from helpdesk.helpdesk.utils.email import (
 )
 from helpdesk.notifications import clear as clear_notifications
 from helpdesk.notifications import notify_ticket_reopened
+from helpdesk.setup.remote_intake import SERVICE_USER
 from helpdesk.utils import (
     CUSTOMER_PORTAL_ROOT,
     capture_event,
@@ -127,7 +128,7 @@ class HDTicket(Document, CustomerEditController):
         self.set_contact()
         self.set_customer()
         self.set_ticket_origin()
-        self.set_remote_submission_key()
+        self.set_remote_intake_fields()
 
     def validate(self):
         self.validate_feedback()
@@ -244,15 +245,30 @@ class HDTicket(Document, CustomerEditController):
         ):
             self.send_acknowledgement_email()
 
-    def set_remote_submission_key(self):
+    def is_remote_intake_submission(self) -> bool:
+        return bool(
+            frappe.session.user == SERVICE_USER
+            and frappe.flags.remote_intake_project
+            and self.flags.remote_submission_key
+        )
+
+    def set_remote_intake_fields(self):
         if self.is_new():
-            self.remote_submission_key = self.flags.remote_submission_key
+            trusted = self.is_remote_intake_submission()
+            self.remote_submission_key = self.flags.remote_submission_key if trusted else None
+            self.remote_intake_project = frappe.flags.remote_intake_project if trusted else None
         else:
             before = self.get_doc_before_save()
-            self.remote_submission_key = (
-                before.remote_submission_key
-                if before is not None
-                else frappe.db.get_value("HD Ticket", self.name, "remote_submission_key")
+            if before is None:
+                before = frappe.db.get_value(
+                    "HD Ticket", self.name,
+                    ["remote_submission_key", "remote_intake_project"], as_dict=True,
+                )
+            self.update(
+                {
+                    "remote_submission_key": before.remote_submission_key,
+                    "remote_intake_project": before.remote_intake_project,
+                }
             )
 
     def save_remote_opening(self):
@@ -365,7 +381,7 @@ class HDTicket(Document, CustomerEditController):
         Agents are unrestricted, and so are system channels like email intake,
         which run as Administrator.
         """
-        if is_agent():
+        if self.is_remote_intake_submission() or is_agent():
             return
         if not self.contact:
             return
@@ -411,6 +427,11 @@ class HDTicket(Document, CustomerEditController):
         if not self.is_new() and not self.has_value_changed("customer"):
             return
 
+        if (
+            self.is_remote_intake_submission()
+            and self.customer == frappe.flags.remote_intake_customer
+        ):
+            return
         contact_customers = get_customers(contact=self.contact) if self.contact else []
 
         if self.customer:

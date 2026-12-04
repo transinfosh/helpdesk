@@ -218,7 +218,14 @@ function submit() {
   save.submit({
     doc: {
       doctype,
-      ...(props.name ? { name: props.name, modified: load.data.modified } : {}),
+      ...(props.name
+        ? {
+            name: props.name,
+            creation: load.data.creation,
+            owner: load.data.owner,
+            modified: load.data.modified,
+          }
+        : {}),
       ...form,
       enabled: Number(form.enabled),
       is_default: Number(form.is_default),

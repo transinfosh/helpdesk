@@ -21,6 +21,7 @@
 		"./IconPicker.vue": "./src/IconPicker.vue",
 		"./ViewIconField.vue": "./src/ViewIconField.vue",
 		"./filter": "./src/filter/index.ts",
+		"./image-lightbox": "./src/image-lightbox/index.ts",
 		"./shortcuts": "./src/shortcuts.ts",
 		"./device": "./src/device.ts",
 		"./ShortcutKey.vue": "./src/ShortcutKey.vue",

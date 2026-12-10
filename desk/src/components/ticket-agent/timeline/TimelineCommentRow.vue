@@ -1,5 +1,7 @@
 <template>
   <CommentItem
+    ref="row"
+    class="[&_.ProseMirror_img[role=button]]:cursor-zoom-in"
     :comment="activity"
     :editable="editing"
     @save="saveContent"
@@ -41,12 +43,7 @@
     </template>
     <template #footer>
       <div v-if="extras.attachments.length" class="flex flex-wrap gap-2 mt-2">
-        <AttachmentChip
-          v-for="file in extras.attachments"
-          :key="file.file_url"
-          :label="file.file_name"
-          :url="file.file_url"
-        />
+        <ImageAttachmentChips :files="extras.attachments" />
       </div>
       <TimelineReactions
         v-if="reactionsEnabled"
@@ -65,7 +62,6 @@ import { useUserStore } from "@/stores/user";
 import { __ } from "@/translation";
 import { ConfirmDelete, copyActivityLink, isContentEmpty } from "@/utils";
 import {
-  AttachmentChip,
   CommentItem,
   type CommentActivity,
 } from "@framework/ui/ActivityTimeline";
@@ -78,8 +74,9 @@ import {
   dayjsLocal,
   toast,
 } from "frappe-ui";
+import { bindInlineImages, ImageAttachmentChips, injectImageLightbox } from "@helpdesk/shared/image-lightbox";
 import { storeToRefs } from "pinia";
-import { computed, h, ref } from "vue";
+import { computed, h, ref, watchPostEffect } from "vue";
 import TimelineReactions from "./TimelineReactions.vue";
 
 export interface CommentExtras {
@@ -107,6 +104,12 @@ const { enableCommentReactions: reactionsEnabled } = storeToRefs(
 );
 
 const editing = ref(false);
+const row = ref<InstanceType<typeof CommentItem>>();
+const lightbox = injectImageLightbox();
+watchPostEffect((onCleanup) => {
+  if (editing.value || !row.value) return;
+  onCleanup(bindInlineImages(row.value.$el, lightbox.open, true, '.ProseMirror img[src]'));
+});
 const isConfirmingDelete = ref(false);
 
 // author.email is the resolved address; userId may be the raw session user

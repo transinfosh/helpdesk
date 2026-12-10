@@ -22,8 +22,11 @@ import {
 import { dayjs } from "frappe-ui";
 import {
   ActivityTimeline,
+  EmailItem,
   useActivityTimeline,
+  type EmailActivity,
 } from "@framework/ui/components/ActivityTimeline";
+import { ImageAttachmentChips, ImageLightbox, provideImageLightbox } from "@helpdesk/shared/image-lightbox";
 import { plainTextToHtml } from "@helpdesk/shared/utils";
 import { useSession } from "@app/stores/session";
 import { conversationLayout } from "@app/stores/settings";
@@ -82,6 +85,7 @@ const TicketEmails = defineComponent({
     reserve: { type: Number, default: 0 },
   },
   setup(props) {
+    const lightbox = provideImageLightbox();
     const { activities, loading, paginate, reload } = useActivityTimeline(
       "HD Ticket",
       props.ticket,
@@ -198,7 +202,7 @@ const TicketEmails = defineComponent({
         {
           ref: wrapper,
           class: [
-            "portal-thread flex flex-col [--timeline-email-max-height:clamp(720px,110vh,1200px)]",
+            "portal-thread flex flex-col [--timeline-email-max-height:clamp(720px,110vh,1200px)] [--timeline-email-image-preview:1]",
             // Both keep their gutter inside the scroller, so the scrollbar sits
             // at the container edge; chat's lines up with the composer.
             props.authors
@@ -207,6 +211,8 @@ const TicketEmails = defineComponent({
             revealed.value && "portal-reveal",
             !settled.value && "is-settling relative",
           ],
+          onLoadCapture: lightbox.onFrameworkFrameLoad,
+          "onTimeline:image-preview": lightbox.fromFrameEvent,
           style: { "--composer-reserve": `${props.reserve}px` },
         },
         [
@@ -225,7 +231,17 @@ const TicketEmails = defineComponent({
                 activities: rows.value,
                 loading: loading.value,
                 paginate,
+              }, {
+                "item-email": ({ activity }: { activity: EmailActivity }) =>
+                  h(EmailItem, { email: activity }, {
+                    footer: () => activity.data.attachments?.length
+                      ? h("div", { class: "mt-2 flex flex-wrap gap-2" }, [
+                          h(ImageAttachmentChips, { files: activity.data.attachments }),
+                        ])
+                      : null,
+                  }),
               }),
+          h(ImageLightbox, { lightbox }),
         ]
       );
   },

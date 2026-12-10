@@ -1,4 +1,5 @@
 import { expect, test, uid, usePersona } from "../../helpers/fixtures";
+import { resetDefaultTicketView } from "../../helpers/list";
 import { personas } from "../../helpers/personas";
 
 usePersona("agent");
@@ -9,6 +10,7 @@ test("translated status labels still filter and save the English keys", async ({
   apiAs,
 }) => {
   const user = personas.agent.email;
+  await resetDefaultTicketView(api, user);
   const { language } = await api.get("User", user);
   const customer = await apiAs("customer");
   const subject = `Localized status ${uid()}`;
@@ -44,6 +46,7 @@ test("translated status labels still filter and save the English keys", async ({
     await expect(filter).toContainText("已解决");
   } finally {
     await api.update("User", user, { language });
+    await resetDefaultTicketView(api, user);
   }
 });
 

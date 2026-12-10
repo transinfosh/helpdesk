@@ -132,7 +132,7 @@
                         class="font-base shrink-0 rounded-1 px-2 py-0.5 text-xs"
                         :class="getStatusColor(t.status as string)"
                       >
-                        {{ t.status }}
+                        {{ __(t.status as string) }}
                       </span>
                     </div>
                   </div>

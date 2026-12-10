@@ -13584,3 +13584,9 @@ msgstr "{0} 秒"
 #, python-brace-format
 msgid "{0}y {1}mo"
 msgstr "{0} 年 {1} 个月"
+
+msgid "Image preview"
+msgstr "图片预览"
+
+msgid "Zoom in"
+msgstr "放大"

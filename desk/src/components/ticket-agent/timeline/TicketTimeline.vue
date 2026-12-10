@@ -1,5 +1,5 @@
 <template>
-  <div class="relative flex min-h-0 flex-1 flex-col">
+  <div class="relative flex min-h-0 flex-1 flex-col [--timeline-email-max-height:clamp(720px,110vh,1200px)]">
     <!-- floats over the feed, so pins coming and going never move the rows -->
     <PinnedCommentsBar
       class="absolute inset-x-0 top-0 z-10"
@@ -29,6 +29,10 @@
         <!-- reuse the framework row, bolding tag names alongside the actor -->
         <template #item-log="{ activity }">
           <LogItem :activity="formatTagActivity(activity)" />
+        </template>
+
+        <template #item-version="{ activity }">
+          <VersionItem :activity="translateStatusChange(activity)" />
         </template>
 
         <template #item-comment="{ activity }">
@@ -150,12 +154,15 @@ import {
   EmailItem,
   LogItem,
   TimelineContainer,
+  VersionItem,
   useActivityTimeline,
   type Activity,
   type CommentActivity,
   type CustomActivity,
   type EmailActivity,
   type LogActivity,
+  type VersionActivity,
+  type VersionChange,
 } from "@framework/ui/ActivityTimeline";
 import { Button, Dropdown, call } from "frappe-ui";
 import {
@@ -346,6 +353,30 @@ function formatTagActivity(activity: LogActivity): LogActivity {
       ...activity.data,
       text: prefix + action,
       assignees: [...(activity.data.assignees ?? []), ...names],
+    },
+  };
+}
+
+function translateStatusChange(activity: VersionActivity): VersionActivity {
+  function translateChange(change: VersionChange): VersionChange {
+    if (change.type !== "diff" || change.fieldname !== "status") return change;
+    return {
+      ...change,
+      from: change.from && __(change.from),
+      to: __(change.to),
+      history: change.history?.map((entry) => ({
+        ...entry,
+        from: __(entry.from),
+        to: __(entry.to),
+      })),
+    };
+  }
+
+  return {
+    ...activity,
+    data: {
+      ...translateChange(activity.data),
+      group: activity.data.group?.map(translateChange),
     },
   };
 }

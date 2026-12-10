@@ -100,7 +100,7 @@
         </div>
 
         <!-- Editor content + quoted reply -->
-        <div class="overflow-y-auto min-h-[7rem] max-h-[30vh] flex flex-col">
+        <div class="overflow-y-auto min-h-[7rem] max-h-[50vh] flex flex-col">
           <div class="flex-1">
             <EditorContent
               :class="[

@@ -8,7 +8,7 @@
         <div class="absolute end-0 pe-2">
           <Dropdown :options="dropdownOptions">
             <template #default="{ open }">
-              <Button :label="ticket.doc.status">
+              <Button :label="__(ticket.doc.status)">
                 <template #prefix>
                   <IndicatorIcon
                     :class="
@@ -502,7 +502,7 @@ const dropdownOptions = computed(() =>
   ticketStatusStore.statuses.data
     ?.filter((o: HDTicketStatus) => o.enabled)
     .map((o: HDTicketStatus) => ({
-      label: o.label_agent,
+      label: __(o.label_agent),
       value: o.label_agent,
       onClick: () => ticket.value.setValue.submit({ status: o.label_agent }),
       icon: () =>

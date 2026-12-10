@@ -259,7 +259,13 @@ const options = computed<Array<{ label: string; value: string }>>(() => {
   }
   if (isDate.value)
     return timespanOptions.value.filter((option) => matches(option.label));
-  if (isLink.value) return withSelectedOptions(linkSearch.results.data || []);
+  if (isLink.value) {
+    const results = withSelectedOptions(linkSearch.results.data || []);
+    if (props.field.options !== "HD Ticket Status") return results;
+    return results
+      .map((option) => ({ value: option.value, label: __(option.label) }))
+      .filter((option) => matches(option.label) || matches(option.value));
+  }
   const values =
     props.field.fieldtype === "Check"
       ? ["Yes", "No"]

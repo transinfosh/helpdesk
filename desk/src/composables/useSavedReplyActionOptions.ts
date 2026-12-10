@@ -5,6 +5,7 @@ import { useAuthStore } from "@/stores/auth";
 import { useConfigStore } from "@/stores/config";
 import { useTicketPriorityStore } from "@/stores/ticketPriority";
 import { useTicketStatusStore } from "@/stores/ticketStatus";
+import { __ } from "@/translation";
 import { SavedReplyActionType } from "@/types";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
@@ -54,7 +55,7 @@ function buildActionOptions() {
         return (statusStore.statuses.data || [])
           .filter((status) => status.enabled)
           .map((status) => ({
-            label: status.label_agent,
+            label: __(status.label_agent),
             value: status.label_agent,
           }));
       case "Set Priority":

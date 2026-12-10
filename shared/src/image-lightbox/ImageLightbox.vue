@@ -4,7 +4,7 @@
       ref="dialog"
       :aria-label="__('Image preview')"
       aria-modal="true"
-      class="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-neutral-950 p-0 text-white"
+      class="image-lightbox fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 p-0"
       @cancel.prevent="close"
       @keydown.stop="onKeydown"
     >
@@ -345,6 +345,11 @@ watchEffect((onCleanup) => {
 </script>
 
 <style scoped>
+.image-lightbox {
+  color-scheme: dark;
+  background-color: Canvas;
+  color: CanvasText;
+}
 .control {
   display: inline-flex;
   min-width: 2rem;
@@ -355,7 +360,7 @@ watchEffect((onCleanup) => {
 }
 .control:hover,
 .control:focus-visible {
-  background: rgb(255 255 255 / 15%);
+  background: color-mix(in srgb, CanvasText 15%, transparent);
 }
 .control:disabled {
   opacity: 0.5;

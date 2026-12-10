@@ -61,6 +61,7 @@ test("agent email images support keyboard navigation, pointer zoom, and safe pan
     .getByRole("button", { name: "First screenshot" });
   await source.dblclick();
   const dialog = page.getByRole("dialog", { name: "Image preview" });
+  await expect(dialog).toHaveCSS("color-scheme", "dark");
   const close = dialog.getByRole("button", { name: "Close" });
   await expect(close).toBeFocused();
   await page.keyboard.press("Tab");

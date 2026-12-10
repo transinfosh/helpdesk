@@ -172,10 +172,13 @@ export function toConditions(
 }
 
 export function useLinkSearch(doctype: string, filters?: Record<string, any>) {
+  // Statuses are a small master list. Search both label and docname locally
+  // so a translated query never goes to the server as an English name filter.
+  const localStatusSearch = doctype === "HD Ticket Status";
   const results = createResource({
     url: "frappe.desk.search.search_link",
     method: "POST",
-    params: { txt: "", doctype, filters, page_length: 10 },
+    params: { txt: "", doctype, filters, page_length: localStatusSearch ? 0 : 10 },
     transform: (data: any[]) => {
       const options = data.map((option) => ({
         value: option.value,
@@ -190,7 +193,7 @@ export function useLinkSearch(doctype: string, filters?: Record<string, any>) {
   if (doctype) results.reload();
 
   const search = useDebounceFn((txt: string) => {
-    if (!doctype) return;
+    if (!doctype || localStatusSearch) return;
     results.update({ params: { txt, doctype, filters, page_length: 10 } });
     results.reload();
   }, 300);
@@ -350,6 +353,15 @@ function displayValue(filter: ActiveFilter): string {
     return Array.isArray(value)
       ? shortList(value.map(toStars))
       : toStars(value);
+  }
+  if (
+    filter.field.options === "HD Ticket Status" &&
+    !filter.operator.includes("like") &&
+    filter.operator !== "is"
+  ) {
+    return Array.isArray(value)
+      ? shortList(value.map((status) => __(String(status))))
+      : __(String(value ?? ""));
   }
   if (Array.isArray(value)) return shortList(value);
   if (typeof value === "string") return value.replaceAll("%", "");

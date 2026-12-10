@@ -1,9 +1,10 @@
 <template>
   <div>
     <div
+      :style="clipped ? { maxHeight: `${COLLAPSED_HEIGHT}px` } : undefined"
       :class="
         clipped &&
-        'max-h-[600px] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_calc(100%-48px),transparent)]'
+        'overflow-hidden [mask-image:linear-gradient(to_bottom,#000_calc(100%-48px),transparent)]'
       "
     >
       <iframe
@@ -45,10 +46,10 @@ const props = withDefaults(defineProps<{ content?: string }>(), {
 });
 
 const frame = ref<HTMLIFrameElement | null>(null);
-// Long emails are cut at 600px until the reader asks for the rest.
+const COLLAPSED_HEIGHT = 1200;
 const height = ref(0);
 const expanded = ref(false);
-const clipped = computed(() => !expanded.value && height.value > 600);
+const clipped = computed(() => !expanded.value && height.value > COLLAPSED_HEIGHT);
 
 const body = computed(() =>
   collapseQuotes(stripEmailColors(props.content || ""))

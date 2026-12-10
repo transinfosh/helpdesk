@@ -1,3 +1,4 @@
+import { __ } from "@helpdesk/shared/translation"
 import { createListResource } from 'frappe-ui'
 
 // "Resolved" and "Closed" share this category; only the name differs.
@@ -55,7 +56,7 @@ export function isResolvedStatus(label: string) {
 export function statusMeta(label: string) {
   const status = getStatus(label)
   const shown = status?.different_view ? status.label_customer : status?.label_agent
-  return { label: shown || label || '', color: status?.color }
+  return { label: __(shown || label || ''), color: status?.color }
 }
 
 export function getPriority(name: string) {

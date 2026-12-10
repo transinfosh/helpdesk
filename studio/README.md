@@ -100,6 +100,7 @@ The stores are module-level singletons, not Pinia.
 - `translation.ts`: `__()` and `fetchTranslations()`.
 - `utils.ts`: dates, `CUSTOMER_PORTAL_ROOT`, `updateTicket`, `addHeadingIds`, `countLabel` and more.
 - `settings/`: `KnowledgeBaseForm` and `PortalPermissionsForm`, used by both the desk Settings and the portal Settings dialog.
+- `image-lightbox/`: image previews for ticket conversations and attachments. Double-click an inline image, or focus it and press Enter. Attachment chips open the same viewer with the images from that message.
 - `filter/`, `ticketCells.ts`, `ticketStatus.ts`, `tiptap.ts`, `formScripts.ts` and shared icons.
 
 Put code in `shared/src` only when both apps use it. Inside `shared/src`, use relative imports.

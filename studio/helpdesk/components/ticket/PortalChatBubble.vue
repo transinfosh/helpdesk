@@ -15,12 +15,7 @@
         class="flex flex-wrap gap-1.5"
         :class="{ 'mt-1.5': hasText }"
       >
-        <AttachmentChip
-          v-for="(file, index) in attachments"
-          :key="`${index}:${file.file_url}`"
-          :label="file.file_name"
-          :url="file.file_url"
-        />
+        <ImageAttachmentChips :files="attachments" />
       </div>
       <span v-if="isBlank" class="italic text-ink-gray-6">
         {{ __("No message") }}
@@ -49,7 +44,7 @@ import { computed } from "vue";
 import { Tooltip } from "frappe-ui";
 import { __ } from "@helpdesk/shared/translation";
 import { DATE_FORMATS, isContentEmpty } from "@helpdesk/shared/utils";
-import { AttachmentChip } from "@framework/ui/components/ActivityTimeline";
+import { ImageAttachmentChips } from "@helpdesk/shared/image-lightbox";
 import { dateFormat, dayjsLocal } from "@helpdesk/shared/timezone";
 import PortalEmailContent from "./PortalEmailContent.vue";
 

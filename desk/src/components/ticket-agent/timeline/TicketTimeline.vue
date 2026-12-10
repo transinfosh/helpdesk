@@ -1,5 +1,7 @@
 <template>
-  <div class="relative flex min-h-0 flex-1 flex-col [--timeline-email-max-height:clamp(720px,110vh,1200px)]">
+  <div class="relative flex min-h-0 flex-1 flex-col [--timeline-email-max-height:clamp(720px,110vh,1200px)] [--timeline-email-image-preview:1]"
+    @timeline:image-preview="lightbox.fromFrameEvent"
+    @load.capture="lightbox.onFrameworkFrameLoad">
     <!-- floats over the feed, so pins coming and going never move the rows -->
     <PinnedCommentsBar
       class="absolute inset-x-0 top-0 z-10"
@@ -72,6 +74,11 @@
                 />
               </Dropdown>
             </template>
+            <template #footer>
+              <div v-if="activity.data.attachments?.length" class="mt-2 flex flex-wrap gap-2">
+                <ImageAttachmentChips :files="activity.data.attachments" />
+              </div>
+            </template>
           </EmailItem>
         </template>
 
@@ -87,6 +94,7 @@
         </template>
       </ActivityTimeline>
     </TimelineContainer>
+    <ImageLightbox :lightbox="lightbox" />
   </div>
   <TicketSplitModal
     :modelValue="Boolean(splitCommunication)"
@@ -148,6 +156,7 @@ import { useUserStore } from "@/stores/user";
 import { __ } from "@/translation";
 import { TicketSymbol } from "@/types";
 import { copyActivityLink } from "@/utils";
+import { ImageAttachmentChips, ImageLightbox, provideImageLightbox } from "@helpdesk/shared/image-lightbox";
 import { plainTextToHtml } from "@helpdesk/shared/utils";
 import {
   ActivityTimeline,
@@ -188,6 +197,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ "email:reply": [payload: object] }>();
 
+const lightbox = provideImageLightbox();
 const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();

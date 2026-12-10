@@ -13240,3 +13240,42 @@ msgstr ""
 #, python-brace-format
 msgid "{0}y {1}mo"
 msgstr ""
+
+#: shared/src/image-lightbox/ImageLightbox.vue:121
+msgid "Could not load the image"
+msgstr ""
+
+#: shared/src/image-lightbox/ImageLightbox.vue:5
+#: shared/src/image-lightbox/ImageLightbox.vue:128
+#: shared/src/image-lightbox/useImageLightbox.ts:132
+msgid "Image preview"
+msgstr ""
+
+#: shared/src/image-lightbox/ImageLightbox.vue:114
+msgid "Loading image…"
+msgstr ""
+
+#: shared/src/image-lightbox/ImageLightbox.vue:34
+#: shared/src/image-lightbox/ImageLightbox.vue:35
+msgid "Next image"
+msgstr ""
+
+#: shared/src/image-lightbox/ImageLightbox.vue:24
+#: shared/src/image-lightbox/ImageLightbox.vue:25
+msgid "Previous image"
+msgstr ""
+
+#: shared/src/image-lightbox/ImageLightbox.vue:53
+#: shared/src/image-lightbox/ImageLightbox.vue:54
+msgid "Reset zoom"
+msgstr ""
+
+#: shared/src/image-lightbox/ImageLightbox.vue:63
+#: shared/src/image-lightbox/ImageLightbox.vue:64
+msgid "Zoom in"
+msgstr ""
+
+#: shared/src/image-lightbox/ImageLightbox.vue:43
+#: shared/src/image-lightbox/ImageLightbox.vue:44
+msgid "Zoom out"
+msgstr ""

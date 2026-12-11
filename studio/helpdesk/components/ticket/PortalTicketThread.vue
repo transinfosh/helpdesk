@@ -202,7 +202,7 @@ const TicketEmails = defineComponent({
         {
           ref: wrapper,
           class: [
-            "portal-thread flex flex-col [--timeline-email-max-height:clamp(720px,110vh,1200px)] [--timeline-email-image-preview:1]",
+            "portal-thread flex flex-col [--timeline-email-max-height:none] [--timeline-email-image-preview:1]",
             // Both keep their gutter inside the scroller, so the scrollbar sits
             // at the container edge; chat's lines up with the composer.
             props.authors

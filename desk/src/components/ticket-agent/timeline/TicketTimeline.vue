@@ -1,5 +1,5 @@
 <template>
-  <div class="relative flex min-h-0 flex-1 flex-col [--timeline-email-max-height:clamp(720px,110vh,1200px)] [--timeline-email-image-preview:1]"
+  <div class="relative flex min-h-0 flex-1 flex-col [--timeline-email-max-height:none] [--timeline-email-image-preview:1]"
     @timeline:image-preview="lightbox.fromFrameEvent"
     @load.capture="lightbox.onFrameworkFrameLoad">
     <!-- floats over the feed, so pins coming and going never move the rows -->

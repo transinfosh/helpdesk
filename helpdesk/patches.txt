@@ -70,3 +70,4 @@ helpdesk.patches.hd_article_category_tree
 helpdesk.patches.mark_existing_sites_set_up
 helpdesk.patches.sanitize_welcome_ticket_description
 helpdesk.patches.move_banner_presets
+helpdesk.patches.setup_remote_intake_identity

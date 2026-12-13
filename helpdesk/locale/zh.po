@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  frappe\n"
 "Report-Msgid-Bugs-To: hello@frappe.io\n"
-"POT-Creation-Date: 2026-12-04 00:10+0806\n"
+"POT-Creation-Date: 2026-12-04 09:07+0806\n"
 "PO-Revision-Date: 2026-06-29 21:58+0000\n"
 "Last-Translator: hello@frappe.io\n"
 "Language: zh_CN\n"
@@ -275,7 +275,7 @@ msgstr "分类不能作为自身的上级分类"
 msgid "A category with subcategories cannot have a parent"
 msgstr "包含子分类的分类不能设置上级分类"
 
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:47
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:71
 msgid "A default project must be enabled."
 msgstr "默认项目必须处于启用状态。"
 
@@ -341,7 +341,7 @@ msgstr "访问权限"
 msgid "Access all team tickets"
 msgstr "访问所有团队工单"
 
-#: helpdesk/auth.py:119
+#: helpdesk/auth.py:140
 #, python-brace-format
 msgid "Access not allowed for this URL: {0}"
 msgstr "无权访问此 URL：{0}"
@@ -681,11 +681,11 @@ msgstr "高级"
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:173
 #: helpdesk/helpdesk/doctype/hd_field_layout/hd_field_layout.json:104
 #: helpdesk/helpdesk/doctype/hd_notification/hd_notification.json:111
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:56
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:93
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:94
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:664
 #: helpdesk/helpdesk/doctype/hd_team/hd_team.json:89
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:619
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:630
 #: helpdesk/helpdesk/doctype/hd_ticket_activity/hd_ticket_activity.json:56
 #: helpdesk/helpdesk/doctype/hd_ticket_comment/hd_ticket_comment.json:89
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:65
@@ -713,12 +713,12 @@ msgstr "客服仪表盘"
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:162
 #: helpdesk/helpdesk/doctype/hd_field_layout/hd_field_layout.json:91
 #: helpdesk/helpdesk/doctype/hd_form_script/hd_form_script.json:122
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:61
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:98
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:106
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:165
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.json:220
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:673
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:631
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:642
 #: helpdesk/helpdesk/doctype/hd_ticket_priority/hd_ticket_priority.json:64
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.json:117
 #: helpdesk/helpdesk/doctype/hd_ticket_template/hd_ticket_template.json:103
@@ -1159,7 +1159,7 @@ msgstr "是否确认重置内容？当前内容将被覆盖。"
 #. Option for the 'Entry Point' (Select) field in DocType 'HD Ticket'
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:184
 #: helpdesk/helpdesk/doctype/hd_article_feedback/hd_article_feedback.json:32
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:451
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:452
 msgid "Article"
 msgstr "知识库文章"
 
@@ -1583,7 +1583,7 @@ msgid "Average"
 msgstr "一般"
 
 #. Label of the avg_response_time (Duration) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:273
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:274
 msgid "Average Response Time"
 msgstr "平均响应时间"
 
@@ -2416,7 +2416,7 @@ msgid "Closed"
 msgstr "已关闭"
 
 #. Option for the 'Entry Point' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:451
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:452
 msgid "Closed Ticket"
 msgstr "已关闭工单"
 
@@ -2425,7 +2425,7 @@ msgstr "已关闭工单"
 msgid "Closed by {0}"
 msgstr "由 {0} 关闭"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:64
+#: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:73
 msgid "Closed or rated tickets cannot be updated by non-agents"
 msgstr "非客服人员无法更新已关闭或已评分工单"
 
@@ -2632,7 +2632,7 @@ msgstr "已连接（仅收件）"
 #: desk/src/components/contact/NewContactDialog.vue:42
 #: desk/src/components/layouts/Sidebar.vue:382
 #: desk/src/pages/customer/Customer.vue:190
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:355
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:356
 #: helpdesk/helpdesk/report/ticket_analytics/ticket_analytics.js:56
 #: helpdesk/helpdesk/report/ticket_analytics/ticket_analytics.py:44
 #: helpdesk/helpdesk/report/ticket_summary/ticket_summary.js:43
@@ -2678,7 +2678,7 @@ msgstr "联系人已更新"
 msgid "Contact updated successfully."
 msgstr "联系人更新成功。"
 
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:312
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:311
 #, python-brace-format
 msgid "Contact {0} has no email address"
 msgstr "联系人 {0} 没有邮箱地址"
@@ -2753,6 +2753,10 @@ msgstr "已复制为 Markdown"
 msgid "Copied to clipboard."
 msgstr "已复制到剪贴板。"
 
+#: desk/src/pages/project/ProjectDialog.vue:75
+msgid "Copy"
+msgstr "复制"
+
 #: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue:148
 msgid "Copy as Markdown"
 msgstr "复制为 Markdown"
@@ -2785,6 +2789,10 @@ msgstr "复制 {0} 的链接"
 msgid "Copy steps for your admin"
 msgstr "复制给管理员的操作步骤"
 
+#: desk/src/pages/project/ProjectDialog.vue:66
+msgid "Copy this token before closing the dialog. It will only be shown once."
+msgstr "请在关闭对话框前复制此令牌。令牌只显示一次。"
+
 #: desk/src/components/command-palette/ticketCommands.ts:137
 msgid "Copy ticket ID"
 msgstr "复制工单 ID"
@@ -2805,7 +2813,7 @@ msgstr "复制工单链接"
 msgid "Could not add the comment"
 msgstr "无法添加评论"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:864
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:885
 #, python-brace-format
 msgid "Could not an email due to: {0}"
 msgstr "无法发送邮件，原因：{0}"
@@ -2936,12 +2944,12 @@ msgstr "无法保存您的公司信息"
 msgid "Could not save your password"
 msgstr "无法保存您的密码"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:1055
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:1076
 #, python-brace-format
 msgid "Could not send an acknowledgement email due to: {0}"
 msgstr "无法发送确认邮件，原因：{0}"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:223
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:224
 #, python-brace-format
 msgid "Could not send feedback email,due to: {0}"
 msgstr "无法发送反馈邮件，原因：{0}"
@@ -3011,6 +3019,7 @@ msgstr "无法连接您的邮箱"
 msgid "Couldn't connect {0}"
 msgstr "无法连接 {0}"
 
+#: desk/src/pages/project/ProjectDialog.vue:209
 #: desk/src/pages/setup/SetupProviderPicker.vue:586
 msgid "Couldn't copy. Select the text and copy it yourself."
 msgstr "无法复制，请手动选中文本后复制。"
@@ -3041,7 +3050,7 @@ msgstr "国家"
 #: desk/src/pages/customer/Customers.vue:11
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:12
 #: desk/src/pages/knowledge-base/NewArticle.vue:29
-#: desk/src/pages/project/ProjectDialog.vue:48
+#: desk/src/pages/project/ProjectDialog.vue:93
 #: desk/src/pages/project/Projects.vue:10
 #: desk/src/pages/setup/SetupPreviewDesk.vue:147
 #: desk/src/pages/setup/SetupProviderPicker.vue:280
@@ -3187,9 +3196,9 @@ msgstr "自定义图片"
 #: desk/src/pages/project/ProjectDialog.vue:24
 #: desk/src/pages/setup/SetupPreviewDesk.vue:161
 #: desk/src/pages/setup/SetupPreviewDesk.vue:559
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:31
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:18
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:363
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:35
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:27
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:364
 #: studio/helpdesk/composables/useTicketDetails.ts:39
 #: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:26
 msgid "Customer"
@@ -3420,8 +3429,8 @@ msgstr "天"
 #: desk/src/components/Settings/Sla/SlaPolicyListItem.vue:11
 #: desk/src/components/customer/CustomerProjectsTab.vue:43
 #: desk/src/pages/project/ProjectDialog.vue:37
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:49
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:25
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:53
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:34
 msgid "Default"
 msgstr "默认"
 
@@ -3662,7 +3671,7 @@ msgstr "请描述您的问题…"
 #: helpdesk/helpdesk/doctype/hd_holiday/hd_holiday.json:29
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:116
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.json:161
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:167
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:168
 #: helpdesk/helpdesk/doctype/hd_ticket_priority/hd_ticket_priority.json:17
 #: helpdesk/helpdesk/doctype/hd_ticket_type/hd_ticket_type.json:22
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:69
@@ -3692,16 +3701,16 @@ msgstr "工作台"
 #: desk/src/pages/ticket/MobileTicketAgent.vue:162
 #: desk/src/pages/ticket/MobileTicketAgent.vue:519
 #: helpdesk/helpdesk/doctype/hd_notification/hd_notification.json:70
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:160
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:161
 msgid "Details"
 msgstr "详细信息"
 
-#: helpdesk/api/remote_intake.py:758
+#: helpdesk/api/remote_intake.py:843
 msgid "Diagnostics"
 msgstr "诊断信息"
 
 #. Option for the 'Entry Point' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:451
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:452
 msgid "Direct"
 msgstr "直接访问"
 
@@ -3893,7 +3902,7 @@ msgstr "复制常用回复"
 msgid "Duplicate action: {0}"
 msgstr "重复的操作：{0}"
 
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:87
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:86
 msgid "Duplicate contacts are not allowed"
 msgstr "不允许添加重复的联系人"
 
@@ -3994,7 +4003,7 @@ msgstr "编辑客户"
 msgid "Edit Holiday"
 msgstr "编辑节假日"
 
-#: desk/src/pages/project/ProjectDialog.vue:73
+#: desk/src/pages/project/ProjectDialog.vue:118
 msgid "Edit Project"
 msgstr "编辑项目"
 
@@ -4038,7 +4047,7 @@ msgstr "邮件"
 #. Label of the email_account (Link) field in DocType 'HD Ticket'
 #. Label of a Link in the Helpdesk Workspace
 #: desk/src/components/Settings/Profile/UserEmailSettings.vue:60
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:371
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:372
 #: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:80
 msgid "Email Account"
 msgstr "电子邮箱帐号"
@@ -4159,6 +4168,10 @@ msgstr "启用评论表情回应"
 msgid "Enable feedback for Customer Portal"
 msgstr "为客户门户启用反馈功能"
 
+#: helpdesk/api/remote_intake.py:91
+msgid "Enable the project before generating an intake token."
+msgstr "请先启用项目，再生成接入令牌。"
+
 #. Label of the enabled (Check) field in DocType 'ERPNext HD Settings'
 #. Label of the enabled (Check) field in DocType 'HD Agent Status'
 #. Label of the enabled (Check) field in DocType 'HD Form Script'
@@ -4187,8 +4200,8 @@ msgstr "为客户门户启用反馈功能"
 #: helpdesk/helpdesk/doctype/erpnext_hd_settings/erpnext_hd_settings.json:16
 #: helpdesk/helpdesk/doctype/hd_agent_status/hd_agent_status.json:57
 #: helpdesk/helpdesk/doctype/hd_form_script/hd_form_script.json:48
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:41
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:23
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:45
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:32
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.json:127
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:440
 #: helpdesk/helpdesk/doctype/hd_stopword/hd_stopword.json:24
@@ -4228,7 +4241,7 @@ msgstr "以下时段的结束时间必须晚于开始时间：{0}"
 msgid "Enter Notification Message"
 msgstr "输入通知内容"
 
-#: helpdesk/api/remote_intake.py:123
+#: helpdesk/api/remote_intake.py:197
 msgid "Enter a feedback subject of 140 characters or fewer."
 msgstr "请输入不超过 140 个字符的反馈主题。"
 
@@ -4236,7 +4249,7 @@ msgstr "请输入不超过 140 个字符的反馈主题。"
 msgid "Enter a name for this HD Service Holiday List."
 msgstr "请输入此HD服务假日列表的名称。"
 
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:42
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:66
 msgid "Enter a project name."
 msgstr "请输入项目名称。"
 
@@ -4275,7 +4288,7 @@ msgid "Enter {0}"
 msgstr "输入{0}"
 
 #. Label of the entry_point (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:449
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:450
 msgid "Entry Point"
 msgstr "入口来源"
 
@@ -4462,7 +4475,7 @@ msgid "Export all {0} tickets"
 msgstr "导出全部 {0} 条工单"
 
 #. Option for the 'Entry Point' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:451
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:452
 msgid "External"
 msgstr "外部链接"
 
@@ -4470,7 +4483,7 @@ msgstr "外部链接"
 #: desk/src/components/ticket/TicketAgentDetails.vue:85
 #: desk/src/components/ticket/TicketAgentDetails.vue:129
 #: desk/src/pages/call-logs/CallLogModal.vue:212
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:212
 #: shared/src/ticketCells.ts:70
 msgid "Failed"
 msgstr "失败"
@@ -4563,7 +4576,7 @@ msgstr "精选"
 #: desk/src/pages/home/components/RecentFeedback.vue:315
 #: helpdesk/helpdesk/doctype/hd_article_feedback/hd_article_feedback.json:26
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:408
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:432
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:433
 msgid "Feedback"
 msgstr "反馈"
 
@@ -4576,12 +4589,12 @@ msgid "Feedback "
 msgstr "反馈 "
 
 #. Label of the feedback_extra (Long Text) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:393
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:394
 msgid "Feedback (Extra)"
 msgstr "反馈（附加）"
 
 #. Label of the feedback (Link) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:399
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:400
 msgid "Feedback (Option)"
 msgstr "反馈（选项）"
 
@@ -4600,23 +4613,23 @@ msgstr "反馈评分"
 msgid "Feedback Trend"
 msgstr "反馈趋势"
 
-#: helpdesk/api/remote_intake.py:663
+#: helpdesk/api/remote_intake.py:750
 msgid "Feedback attachments must be 20 MiB or smaller in total."
 msgstr "反馈附件总大小不得超过 20 MiB。"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:71
+#: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:80
 msgid "Feedback cannot be changed once given"
 msgstr "反馈提交后不可更改"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:38
+#: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:47
 msgid "Feedback cannot be given while raising a ticket"
 msgstr "提交工单时无法提供反馈"
 
-#: helpdesk/api/remote_intake.py:700
+#: helpdesk/api/remote_intake.py:786
 msgid "Feedback description must be 12,000 characters or shorter."
 msgstr "反馈说明不得超过 12,000 个字符。"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:221
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:222
 msgid "Feedback email has been sent to the customer"
 msgstr "反馈邮件已发送至客户"
 
@@ -4628,7 +4641,7 @@ msgstr "来自此联系人的反馈将在可用后显示于此。"
 msgid "Feedback insights will appear once responses are collected."
 msgstr "收集到反馈后，此处将显示反馈分析。"
 
-#: helpdesk/api/remote_intake.py:213 helpdesk/api/remote_intake.py:234
+#: helpdesk/api/remote_intake.py:272 helpdesk/api/remote_intake.py:292
 msgid "Feedback ticket is unavailable."
 msgstr "此反馈工单不可用。"
 
@@ -4755,7 +4768,7 @@ msgid "First Name"
 msgstr "姓名"
 
 #. Label of the first_responded_on (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:261
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:262
 msgid "First Responded On"
 msgstr "首次回复时间"
 
@@ -4769,13 +4782,13 @@ msgid "First Response"
 msgstr "首次响应"
 
 #. Option for the 'SLA Status' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:212
 msgid "First Response Due"
 msgstr "首次响应截止"
 
 #. Label of the first_response_failed_by (Duration) field in DocType 'HD
 #. Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:567
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:578
 msgid "First Response Failed By"
 msgstr "首次响应超时时长"
 
@@ -4783,7 +4796,7 @@ msgstr "首次响应超时时长"
 #. Priority'
 #. Label of the first_response_time (Duration) field in DocType 'HD Ticket'
 #: helpdesk/helpdesk/doctype/hd_service_level_priority/hd_service_level_priority.json:61
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:254
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:255
 #: helpdesk/helpdesk/report/first_response_time_for_tickets/first_response_time_for_tickets.py:21
 msgid "First Response Time"
 msgstr "首次响应时间"
@@ -4884,7 +4897,7 @@ msgstr "发件人为必填项"
 #. Option for the 'SLA Status' (Select) field in DocType 'HD Ticket'
 #: desk/src/components/ticket-agent/TicketSLA.vue:85
 #: desk/src/pages/setup/SetupPreviewDesk.vue:497
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:212
 #: shared/src/ticketCells.ts:70
 msgid "Fulfilled"
 msgstr "已履行"
@@ -4939,6 +4952,10 @@ msgid ""
 "General is a reserved category name. Please use a different name to "
 "proceed."
 msgstr "“常规”为系统保留分类名称，请使用其他名称继续。"
+
+#: desk/src/pages/project/ProjectDialog.vue:51
+msgid "Generate Token"
+msgstr "生成令牌"
 
 #: desk/src/components/layouts/Sidebar.vue:346
 msgid "Getting Started"
@@ -5075,7 +5092,7 @@ msgstr "HD 评论表情回应"
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:125
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:193
 #: helpdesk/helpdesk/doctype/hd_team/hd_team.json:106
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:641
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:652
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:75
 #: helpdesk/helpdesk/doctype/hd_ticket_priority/hd_ticket_priority.json:85
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.json:123
@@ -5090,7 +5107,7 @@ msgstr "HD客户"
 #: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.json:137
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:183
 #: helpdesk/helpdesk/doctype/hd_team/hd_team.json:110
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:650
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:661
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:84
 #: helpdesk/helpdesk/doctype/hd_ticket_priority/hd_ticket_priority.json:95
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.json:128
@@ -5199,7 +5216,7 @@ msgstr "HD团队成员"
 #. Name of a DocType
 #. Label of the ticket (Link) field in DocType 'HD Ticket Activity'
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement_dashboard.py:7
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:596
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:607
 #: helpdesk/helpdesk/doctype/hd_ticket_activity/hd_ticket_activity.json:17
 msgid "HD Ticket"
 msgstr "HD工单"
@@ -5289,13 +5306,13 @@ msgstr "服务台"
 msgid "Helpdesk Reports"
 msgstr "服务台报告"
 
-#: helpdesk/api/remote_intake.py:386
+#: helpdesk/api/remote_intake.py:448
 msgid ""
 "Helpdesk is signed in to another account. Switch accounts or use a "
 "separate browser profile, then open a new link from My Feedback."
 msgstr "Helpdesk 当前登录的是另一个账号。请切换账号，或使用独立的浏览器个人资料，然后从「我的反馈」重新打开工单。"
 
-#: helpdesk/api/remote_intake.py:397
+#: helpdesk/api/remote_intake.py:459
 msgid "Helpdesk link unavailable"
 msgstr "Helpdesk 链接不可用"
 
@@ -5697,6 +5714,32 @@ msgstr "立即发送邮件"
 msgid "Insufficient Permission for {0}"
 msgstr "{0} 权限不足"
 
+#: desk/src/pages/project/ProjectDialog.vue:41
+#: desk/src/pages/project/ProjectDialog.vue:72
+msgid "Intake Token"
+msgstr "接入令牌"
+
+#. Label of the intake_token_created_on (Datetime) field in DocType 'HD
+#. Project'
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:77
+msgid "Intake Token Created On"
+msgstr "接入令牌签发时间"
+
+#. Label of the intake_token_generation (Int) field in DocType 'HD Project'
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:84
+msgid "Intake Token Generation"
+msgstr "接入令牌代次"
+
+#. Label of the intake_token_hash (Data) field in DocType 'HD Project'
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:60
+msgid "Intake Token Hash"
+msgstr "接入令牌摘要"
+
+#. Label of the intake_token_prefix (Data) field in DocType 'HD Project'
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:70
+msgid "Intake Token Prefix"
+msgstr "接入令牌前缀"
+
 #: desk/src/components/Settings/settingsModal.ts:174
 msgid "Integrations"
 msgstr "集成"
@@ -5748,18 +5791,18 @@ msgstr "无效的邮箱地址：{0}"
 msgid "Invalid emoji. Only preset emojis are allowed: {0}"
 msgstr "无效的表情符号。仅允许使用预设表情：{0}"
 
-#: helpdesk/api/remote_intake.py:155 helpdesk/api/remote_intake.py:640
-#: helpdesk/api/remote_intake.py:654 helpdesk/api/remote_intake.py:658
-#: helpdesk/api/remote_intake.py:673 helpdesk/api/remote_intake.py:687
-#: helpdesk/api/remote_intake.py:729
+#: helpdesk/api/remote_intake.py:219 helpdesk/api/remote_intake.py:722
+#: helpdesk/api/remote_intake.py:738 helpdesk/api/remote_intake.py:745
+#: helpdesk/api/remote_intake.py:760 helpdesk/api/remote_intake.py:774
+#: helpdesk/api/remote_intake.py:815
 msgid "Invalid feedback attachments."
 msgstr "反馈附件无效。"
 
-#: helpdesk/api/remote_intake.py:125
+#: helpdesk/api/remote_intake.py:199
 msgid "Invalid feedback origin."
 msgstr "反馈来源无效。"
 
-#: helpdesk/api/remote_intake.py:130
+#: helpdesk/api/remote_intake.py:150 helpdesk/api/remote_intake.py:706
 msgid "Invalid feedback submission ID."
 msgstr "反馈提交编号无效。"
 
@@ -5777,7 +5820,7 @@ msgstr "无效通知"
 msgid "Invalid phone number"
 msgstr "无效的电话号码"
 
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:299
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:298
 #, python-brace-format
 msgid "Invalid role {0}"
 msgstr "无效的角色 {0}"
@@ -5995,7 +6038,7 @@ msgstr "知识库"
 #. Label of the key (Data) field in DocType 'HD Ticket'
 #. Label of a field in the email-feedback Web Form
 #: helpdesk/helpdesk/doctype/hd_email_feedback/hd_email_feedback.json:31
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:527
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:538
 #: helpdesk/helpdesk/web_form/email_feedback/email_feedback.json:41
 msgid "Key"
 msgstr "键值"
@@ -6111,17 +6154,17 @@ msgid "Last 90 Days"
 msgstr "过去90天"
 
 #. Label of the last_agent_response (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:543
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:554
 msgid "Last Agent Response"
 msgstr "客服最后响应时间"
 
 #. Label of the last_customer_response (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:550
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:561
 msgid "Last Customer Response"
 msgstr "客户最后响应时间"
 
 #: helpdesk/api/doc.py:69 helpdesk/api/doc.py:168 helpdesk/api/doc.py:440
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:31
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:40
 msgid "Last Modified"
 msgstr "最后修改时间"
 
@@ -6610,7 +6653,7 @@ msgid "Merge with ticket #{0}"
 msgstr "与工单 #{0} 合并"
 
 #. Label of the merged_with (Link) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:519
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:530
 msgid "Merged With"
 msgstr "合并至"
 
@@ -6917,7 +6960,7 @@ msgstr "新节假日列表名称"
 msgid "New Password"
 msgstr "新密码"
 
-#: desk/src/pages/project/ProjectDialog.vue:72
+#: desk/src/pages/project/ProjectDialog.vue:117
 msgid "New Project"
 msgstr "新建项目"
 
@@ -7071,7 +7114,7 @@ msgstr "未找到通话记录"
 msgid "No Data Found"
 msgstr "暂无数据"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:620
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:641
 #, python-brace-format
 msgid "No Email Account found for {0}"
 msgstr "未找到 {0} 对应的邮件账户"
@@ -7166,7 +7209,7 @@ msgstr "尚未添加图表"
 msgid "No commands found"
 msgstr "未找到命令"
 
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:284
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:283
 #, python-brace-format
 msgid "No contact has the email {0}"
 msgstr "没有联系人的邮箱为 {0}"
@@ -7182,7 +7225,7 @@ msgid ""
 " filters."
 msgstr "未找到符合当前筛选条件的联系人，请尝试调整或清除筛选条件。"
 
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:278
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:277
 msgid "No contacts to add"
 msgstr "没有可添加的联系人"
 
@@ -7417,7 +7460,7 @@ msgstr "没有符合您搜索条件的工单。"
 msgid "No tickets selected"
 msgstr "未选择工单"
 
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:183
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:182
 #, python-brace-format
 msgid "No user linked to contact {0}"
 msgstr "联系人 {0} 未关联用户"
@@ -7508,6 +7551,10 @@ msgstr "空值"
 msgid "Not Specified"
 msgstr "未指定"
 
+#: desk/src/pages/project/ProjectDialog.vue:47
+msgid "Not generated"
+msgstr "尚未生成"
+
 #: desk/src/components/erpnext-integration/ERPNextIntegrationSettings.vue:14
 msgid "Not installed"
 msgstr "未安装"
@@ -7565,7 +7612,7 @@ msgid "On Hold"
 msgstr "已暂停"
 
 #. Label of the on_hold_since (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:234
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:235
 msgid "On Hold Since"
 msgstr "挂起时间"
 
@@ -7675,7 +7722,7 @@ msgstr "打开工作台"
 msgid "Open Google Admin console"
 msgstr "打开 Google 管理控制台"
 
-#: helpdesk/api/remote_intake.py:276
+#: helpdesk/api/remote_intake.py:335
 msgid "Open Helpdesk ticket"
 msgstr "打开 Helpdesk 工单"
 
@@ -7740,16 +7787,16 @@ msgid "Opened"
 msgstr "创建于"
 
 #. Label of the opening_date (Date) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:303
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:304
 msgid "Opening Date"
 msgstr "问题提交日期"
 
 #. Label of the opening_time (Time) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:313
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:314
 msgid "Opening Time"
 msgstr "问题提交时间"
 
-#: helpdesk/api/remote_intake.py:277
+#: helpdesk/api/remote_intake.py:336
 msgid "Opening your Helpdesk ticket…"
 msgstr "正在打开 Helpdesk 工单…"
 
@@ -7891,7 +7938,7 @@ msgstr "密码、双因素认证及个人资料设置。"
 
 #. Option for the 'SLA Status' (Select) field in DocType 'HD Ticket'
 #. Option for the 'Category' (Select) field in DocType 'HD Ticket Status'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:212
 #: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.json:61
 #: shared/src/ticketCells.ts:30
 msgid "Paused"
@@ -8282,7 +8329,7 @@ msgstr "首选"
 msgid "Primary Contact"
 msgstr "首选联系人"
 
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:90
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:89
 msgid "Primary contact must be one of the listed contacts"
 msgstr "主要联系人必须是已列出的联系人之一"
 
@@ -8316,7 +8363,7 @@ msgstr "优先级"
 #: desk/src/pages/setup/SetupPreviewDesk.vue:550 helpdesk/api/dashboard.py:567
 #: helpdesk/helpdesk/doctype/hd_service_level_priority/hd_service_level_priority.json:22
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:312
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:122
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:123
 #: helpdesk/helpdesk/doctype/hd_ticket_type/hd_ticket_type.json:28
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:94
 #: studio/helpdesk/composables/useTicketDetails.ts:38
@@ -8393,17 +8440,16 @@ msgstr "个人资料更新成功."
 
 #. Label of the project (Link) field in DocType 'HD Ticket'
 #. Label of a Link in the Helpdesk Workspace
-#: desk/src/pages/project/ProjectDialog.vue:73
-#: helpdesk/api/remote_intake.py:735
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:582
+#: desk/src/pages/project/ProjectDialog.vue:118
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:593
 #: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:98
 msgid "Project"
 msgstr "项目"
 
 #. Label of the title (Data) field in DocType 'HD Project'
 #: desk/src/pages/project/ProjectDialog.vue:10
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:22
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:12
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:26
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:21
 msgid "Project Name"
 msgstr "项目名称"
 
@@ -8482,7 +8528,7 @@ msgid "Raise the limit or choose a smaller plan to end your trial."
 msgstr "提升限额或选择更低配的方案以结束试用。"
 
 #. Label of the raised_by (Data) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:100
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:101
 msgid "Raised By (Email)"
 msgstr "提单人（电子邮件）"
 
@@ -8510,7 +8556,7 @@ msgstr "已评分工单"
 #: desk/src/components/ticket/TicketFeedback.vue:4
 #: desk/src/pages/home/components/RecentFeedback.vue:314
 #: helpdesk/api/dashboard.py:435 helpdesk/api/dashboard.py:441
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:406
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:407
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:20
 #: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:31
 msgid "Rating"
@@ -8557,11 +8603,11 @@ msgstr "接听方"
 msgid "Recent"
 msgstr "最近"
 
-#: helpdesk/api/remote_intake.py:761
+#: helpdesk/api/remote_intake.py:846
 msgid "Recent Console Errors"
 msgstr "近期控制台错误"
 
-#: helpdesk/api/remote_intake.py:762
+#: helpdesk/api/remote_intake.py:847
 msgid "Recent Console Warnings"
 msgstr "近期控制台警告"
 
@@ -8604,7 +8650,7 @@ msgid "Red"
 msgstr "红色"
 
 #. Label of the reference_tab (Tab Break) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:427
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:428
 msgid "Reference"
 msgstr "参考"
 
@@ -8634,16 +8680,30 @@ msgstr "刷新应用"
 msgid "Refund for a duplicate charge"
 msgstr "重复扣款退款"
 
+#: desk/src/pages/project/ProjectDialog.vue:51
+#: desk/src/pages/project/ProjectDialog.vue:190
+msgid "Regenerate"
+msgstr "重新生成"
+
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.js:6
 msgid "Regenerate Search Index"
 msgstr "重新生成搜索索引"
+
+#: desk/src/pages/project/ProjectDialog.vue:188
+msgid "Regenerate intake token?"
+msgstr "重新生成接入令牌？"
 
 #: studio/helpdesk/components/knowledge_base/PortalRelatedArticles.vue:13
 msgid "Related articles:"
 msgstr "相关文章："
 
+#. Label of the remote_intake_project (Link) field in DocType 'HD Ticket'
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:506
+msgid "Remote Intake Project"
+msgstr "远程受理项目"
+
 #. Label of the remote_submission_key (Data) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:496
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:497
 msgid "Remote Submission Key"
 msgstr "远程提交标识"
 
@@ -8850,7 +8910,7 @@ msgstr "回复工单"
 msgid "Reply to ticket"
 msgstr "回复工单"
 
-#: helpdesk/api/remote_intake.py:575
+#: helpdesk/api/remote_intake.py:646
 msgid "Reporter email or username is required."
 msgstr "请输入反馈人的邮箱地址或用户名。"
 
@@ -8926,7 +8986,7 @@ msgstr "调整编辑器大小"
 #: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:727
 #: desk/src/components/ticket/TicketAgentDetails.vue:154
 #: desk/src/pages/setup/SetupPreviewDesk.vue:502
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:422
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:423
 #: studio/helpdesk/composables/useTicketDetails.ts:117
 #: studio/helpdesk/composables/useTicketDetails.ts:118
 #: studio/helpdesk/composables/useTicketDetails.ts:120
@@ -8935,27 +8995,27 @@ msgid "Resolution"
 msgstr "解决方案"
 
 #. Label of the resolution_by (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:219
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:220
 msgid "Resolution By"
 msgstr "分辨率"
 
 #. Label of the resolution_date (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:324
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:325
 msgid "Resolution Date"
 msgstr "问题解决日期"
 
 #. Label of the resolution_details (Text Editor) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:286
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:287
 msgid "Resolution Details"
 msgstr "解决方案"
 
 #. Option for the 'SLA Status' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:212
 msgid "Resolution Due"
 msgstr "解决到期日"
 
 #. Label of the resolution_failed_by (Duration) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:575
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:586
 msgid "Resolution Failed By"
 msgstr "解决超时时长"
 
@@ -8963,7 +9023,7 @@ msgstr "解决超时时长"
 #. Priority'
 #. Label of the resolution_time (Duration) field in DocType 'HD Ticket'
 #: helpdesk/helpdesk/doctype/hd_service_level_priority/hd_service_level_priority.json:36
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:334
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:335
 msgid "Resolution Time"
 msgstr "解决时间"
 
@@ -9025,12 +9085,12 @@ msgstr "响应时间"
 
 #. Label of the response_tab (Tab Break) field in DocType 'HD Ticket'
 #: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:90
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:417
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:418
 msgid "Response"
 msgstr "响应"
 
 #. Label of the response_by (Datetime) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:195
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:196
 msgid "Response By"
 msgstr "回复人"
 
@@ -9126,6 +9186,11 @@ msgstr "重试上传 {0}"
 msgid "Reviews"
 msgstr "审核记录"
 
+#: desk/src/pages/project/ProjectDialog.vue:58
+#: desk/src/pages/project/ProjectDialog.vue:199
+msgid "Revoke"
+msgstr "撤销"
+
 #: desk/src/components/customer/RevokeInviteButton.vue:12
 msgid "Revoke Invite"
 msgstr "撤销邀请"
@@ -9133,6 +9198,10 @@ msgstr "撤销邀请"
 #: desk/src/components/customer/ContactCard.vue:213
 msgid "Revoke Manager Access"
 msgstr "撤销管理员权限"
+
+#: desk/src/pages/project/ProjectDialog.vue:197
+msgid "Revoke intake token?"
+msgstr "撤销接入令牌？"
 
 #: studio/helpdesk/stores/settings/organization.ts:177
 msgid "Revoke manager access"
@@ -9210,7 +9279,7 @@ msgstr "仅在知识库页面运行，面向所有读者，包括知识库公开
 #. Label of the sla_tab (Tab Break) field in DocType 'HD Ticket'
 #: desk/src/pages/home/components/PendingTickets.vue:215
 #: desk/src/pages/ticket/MobileTicketAgent.vue:140
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:186
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:187
 msgid "SLA"
 msgstr "服务级别协议"
 
@@ -9220,7 +9289,7 @@ msgstr "SLA 提醒"
 
 #. Label of the service_level_agreement_creation (Datetime) field in DocType
 #. 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:227
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:228
 msgid "SLA Creation"
 msgstr "SLA创建"
 
@@ -9239,7 +9308,7 @@ msgid "SLA Policies"
 msgstr "SLA 策略"
 
 #. Label of the agreement_status (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:210
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:211
 msgid "SLA Status"
 msgstr "SLA状态"
 
@@ -9339,7 +9408,7 @@ msgstr "星期六"
 #: desk/src/pages/call-logs/CallLogModal.vue:230
 #: desk/src/pages/home/Home.vue:27
 #: desk/src/pages/knowledge-base/Article.vue:158
-#: desk/src/pages/project/ProjectDialog.vue:48
+#: desk/src/pages/project/ProjectDialog.vue:93
 #: helpdesk/helpdesk/web_form/email_feedback/email_feedback.json:10
 #: shared/src/settings/PinnedListDialog.vue:186
 #: studio/helpdesk/components/list/PortalViewModal.vue:7
@@ -9422,7 +9491,7 @@ msgstr "脚本"
 #: desk/src/pages/SearchAgent.vue:7
 #: desk/src/pages/setup/SetupPreviewDesk.vue:44
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:327
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:451
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:452
 #: studio/helpdesk/components/settings/PortalMemberList.vue:7
 #: studio/helpdesk/components/settings/PortalOrganizationList.vue:4
 #: studio/helpdesk/components/settings/PortalOrganizationTickets.vue:7
@@ -9649,12 +9718,11 @@ msgstr "选择客服"
 msgid "Select an Option"
 msgstr "选择一个选项"
 
-#: helpdesk/api/remote_intake.py:150
+#: helpdesk/api/remote_intake.py:212
 msgid "Select an active ticket type."
 msgstr "请选择已启用的工单类型。"
 
-#: helpdesk/api/remote_intake.py:146
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:148
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:149
 msgid "Select an enabled project belonging to this customer."
 msgstr "请选择属于该客户的已启用项目。"
 
@@ -9678,6 +9746,10 @@ msgstr "选择国家/地区"
 #: desk/src/components/Settings/Preferences/components/LanguageTimezoneSetting.vue:18
 msgid "Select language"
 msgstr "选择语言"
+
+#: helpdesk/api/remote_intake.py:153
+msgid "Select one feedback attachment to upload."
+msgstr "请选择一个要上传的反馈附件。"
 
 #: desk/src/components/Settings/EmailNotifications/ShareFeedback.vue:19
 #: desk/src/components/Settings/FieldDependency/FieldDependencyFieldsSelection.vue:10
@@ -10261,12 +10333,12 @@ msgid "Source"
 msgstr "来源"
 
 #. Label of the source_article (Link) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:460
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:461
 msgid "Source Article"
 msgstr "来源文章"
 
 #. Label of the source_search (Data) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:475
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:476
 msgid "Source Search"
 msgstr "来源搜索"
 
@@ -10282,7 +10354,7 @@ msgstr "源工单和目标工单不能相同"
 msgid "Source and target tickets which are to be merged cannot be the same."
 msgstr "要合并的源工单和目标工单不能相同。"
 
-#: helpdesk/api/remote_intake.py:735
+#: helpdesk/api/remote_intake.py:822
 msgid "Source site"
 msgstr "来源站点"
 
@@ -10296,7 +10368,7 @@ msgstr "拆分工单"
 
 #. Label of the split_and_merge_section (Section Break) field in DocType 'HD
 #. Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:505
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:516
 msgid "Split and Merge"
 msgstr "拆分与合并"
 
@@ -10375,7 +10447,7 @@ msgstr "正在启动 SLA 计时…"
 #: desk/src/pages/setup/SetupPreviewDesk.vue:195
 #: helpdesk/helpdesk/doctype/hd_article/hd_article.json:87
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:527
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:110
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:111
 #: helpdesk/helpdesk/report/ticket_analytics/ticket_analytics.js:44
 #: helpdesk/helpdesk/report/ticket_summary/ticket_summary.js:31
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:56 helpdesk/utils.py:311
@@ -10390,7 +10462,7 @@ msgid "Status "
 msgstr "状态 "
 
 #. Label of the status_category (Data) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:536
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:547
 msgid "Status Category"
 msgstr "状态类别"
 
@@ -10481,7 +10553,7 @@ msgstr "子域名"
 #: desk/src/pages/home/components/PendingTickets.vue:27
 #: desk/src/pages/setup/SetupPreviewDesk.vue:154
 #: desk/src/pages/setup/SetupPreviewDesk.vue:194
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:91
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:92
 #: helpdesk/helpdesk/report/ticket_search_analysis/ticket_search_analysis.py:30
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:43
 #: studio/helpdesk/components/settings/PortalOrganizationTickets.vue:19
@@ -10506,7 +10578,7 @@ msgid "Submit"
 msgstr "提交"
 
 #. Label of the summary (Text Editor) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:437
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:438
 msgid "Summary"
 msgstr "概要"
 
@@ -10520,10 +10592,6 @@ msgstr "概要"
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:74
 msgid "Sunday"
 msgstr "星期天"
-
-#: helpdesk/api/remote_intake.py:142
-msgid "Supply either a project ID or a legacy project name."
-msgstr "项目编号和旧版项目名称只能填写一项。"
 
 #: desk/src/components/layouts/MobileSidebar.vue:112
 #: desk/src/components/layouts/Sidebar.vue:148
@@ -10634,7 +10702,7 @@ msgstr "系统默认"
 #: helpdesk/helpdesk/doctype/hd_field_layout/hd_field_layout.json:78
 #: helpdesk/helpdesk/doctype/hd_form_script/hd_form_script.json:110
 #: helpdesk/helpdesk/doctype/hd_notification/hd_notification.json:100
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:70
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.json:107
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:82
 #: helpdesk/helpdesk/doctype/hd_service_holiday_list/hd_service_holiday_list.json:153
 #: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.json:208
@@ -10642,7 +10710,7 @@ msgstr "系统默认"
 #: helpdesk/helpdesk/doctype/hd_stopword/hd_stopword.json:48
 #: helpdesk/helpdesk/doctype/hd_synonyms/hd_synonyms.json:43
 #: helpdesk/helpdesk/doctype/hd_team/hd_team.json:77
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:608
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:619
 #: helpdesk/helpdesk/doctype/hd_ticket_activity/hd_ticket_activity.json:44
 #: helpdesk/helpdesk/doctype/hd_ticket_comment/hd_ticket_comment.json:77
 #: helpdesk/helpdesk/doctype/hd_ticket_feedback_option/hd_ticket_feedback_option.json:53
@@ -10721,7 +10789,7 @@ msgstr "青蓝色"
 #: desk/src/pages/ticket/MobileTicketAgent.vue:62 helpdesk/api/dashboard.py:507
 #: helpdesk/helpdesk/doctype/hd_saved_reply/hd_saved_reply.json:38
 #: helpdesk/helpdesk/doctype/hd_saved_reply_team/hd_saved_reply_team.json:15
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:142
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:143
 #: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:34
 #: studio/helpdesk/composables/useTicketDetails.ts:40
 #: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:29
@@ -10799,7 +10867,7 @@ msgid "Telephony settings updated successfully."
 msgstr "电话集成设置更新成功。"
 
 #. Label of the template (Link) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:175
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:176
 msgid "Template"
 msgstr "模板"
 
@@ -10838,6 +10906,14 @@ msgstr "分派条件 JSON '{0}' 无效：</br> {1}"
 msgid "The Gmail or Google Workspace email ID you're connecting."
 msgstr "您要连接的 Gmail 或 Google Workspace 邮箱地址。"
 
+#: helpdesk/setup/remote_intake.py:94
+msgid "The HD Remote Intake role is reserved for the service account."
+msgstr "远程受理角色仅供专用服务账号使用。"
+
+#: helpdesk/setup/remote_intake.py:81
+msgid "The Helpdesk remote intake service account is unavailable."
+msgstr "Helpdesk 远程受理服务账号不可用。"
+
 #: helpdesk/extends/assignment_rule.py:28
 #, python-brace-format
 msgid "The Unassign Condition JSON '{0}' is invalid: </br> {1}"
@@ -10854,7 +10930,7 @@ msgid ""
 msgstr "文章将移出所在分类，读者将无法打开。之后可将其恢复为草稿。"
 
 #. Description of the 'Source Article' (Link) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:457
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:458
 msgid ""
 "The article the customer was reading. Empty if they cannot read it or it "
 "no longer exists."
@@ -10875,18 +10951,25 @@ msgstr "分派条件 JSON '{0}' 无效：{1}"
 msgid "The attachment type does not match its contents."
 msgstr "附件类型与内容不符。"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:443
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:464
 #, python-brace-format
 msgid ""
 "The contact {0} is linked to multiple customers. Please select the "
 "customer manually."
 msgstr "联系人 {0} 关联了多个客户，请手动选择客户。"
 
+#: desk/src/pages/project/ProjectDialog.vue:189
+#: desk/src/pages/project/ProjectDialog.vue:198
+msgid ""
+"The current token and outstanding portal links will stop working "
+"immediately."
+msgstr "当前令牌及尚未兑换的门户链接将立即失效。"
+
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.py:68
 msgid "The default agent status must be enabled."
 msgstr "默认客服状态必须处于启用状态。"
 
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:81
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:105
 msgid "The default project changed. Reload and try again."
 msgstr "默认项目已更改，请刷新后重试。"
 
@@ -10905,6 +10988,10 @@ msgstr "当用户尝试从客户门户关闭工单时，将显示反馈弹窗。
 msgid "The holiday on {0} is not between From Date and To Date"
 msgstr "在{0}这个节日之间不在开始日期和结束日期之间"
 
+#: helpdesk/api/remote_intake.py:192
+msgid "The intake token belongs to a different project."
+msgstr "此接入令牌属于另一个项目。"
+
 #: studio/helpdesk/stores/settings/organization.ts:205
 #, python-brace-format
 msgid "The invitation sent to {0} will no longer be usable."
@@ -10922,19 +11009,19 @@ msgstr "天数必须大于或等于 1"
 msgid "The passwords you entered do not match."
 msgstr "您输入的两次密码不一致。"
 
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:44
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:68
 msgid "The project customer cannot be changed."
 msgstr "无法更改项目所属客户。"
 
-#: helpdesk/api/remote_intake.py:611
+#: helpdesk/api/remote_intake.py:682
 msgid "The reporter email is already linked to another Helpdesk account."
 msgstr "反馈人邮箱已关联到另一个服务台账户。"
 
-#: helpdesk/api/remote_intake.py:593 helpdesk/api/remote_intake.py:602
+#: helpdesk/api/remote_intake.py:664 helpdesk/api/remote_intake.py:673
 msgid "The reporter email is already used by an incompatible Helpdesk account."
 msgstr "反馈人邮箱已被不兼容的服务台账户使用。"
 
-#: helpdesk/api/remote_intake.py:589
+#: helpdesk/api/remote_intake.py:660
 msgid "The reporter email matches multiple Helpdesk accounts."
 msgstr "反馈人邮箱与多个服务台账号匹配。"
 
@@ -10970,7 +11057,7 @@ msgid ""
 "agents."
 msgstr "所选文章将仅对已登录的客户和客服可见。"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:420
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:441
 #, python-brace-format
 msgid ""
 "The selected customer {0} is not linked to the contact {1}.Please select "
@@ -10988,7 +11075,7 @@ msgid ""
 msgstr "每当客服回复工单时，工单状态将自动变更。"
 
 #. Description of the 'UTM Source' (Data) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:483
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:484
 msgid ""
 "The utm_source tag on the link from the other site, for example frappe-"
 "cloud."
@@ -11022,7 +11109,7 @@ msgid ""
 "the {2} to ensure proper team structure."
 msgstr "此分派规则关联到团队 {0}。</br>用户 {1} 已添加到该分派规则中，但不在关联的团队中。请将用户添加到 {2} 中，以确保团队结构正确。"
 
-#: helpdesk/api/remote_intake.py:279 helpdesk/api/remote_intake.py:399
+#: helpdesk/api/remote_intake.py:338 helpdesk/api/remote_intake.py:461
 msgid "This Helpdesk link is unavailable. Open a new link from My Feedback."
 msgstr "此 Helpdesk 链接已失效。请从「我的反馈」重新打开工单。"
 
@@ -11075,8 +11162,8 @@ msgid ""
 " view tickets raised by all other contacts in the organisation."
 msgstr "此联系人将成为主要联系人，并可查看该组织内所有其他联系人提交的工单。"
 
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:58
-#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:76
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:82
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:100
 msgid "This customer already has a project with that name."
 msgstr "该客户已有同名项目。"
 
@@ -11229,7 +11316,7 @@ msgstr "已复制工单 #{0}"
 msgid "Ticket #{0} is already merged"
 msgstr "工单 #{0} 已合并"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:1042
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:1063
 #, python-brace-format
 msgid "Ticket #{0}: We've received your request"
 msgstr "工单 #{0}：我们已收到您的请求"
@@ -11251,7 +11338,7 @@ msgid "Ticket ID"
 msgstr "工单 ID"
 
 #. Option for the 'Entry Point' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:451
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:452
 msgid "Ticket List"
 msgstr "工单列表"
 
@@ -11260,7 +11347,7 @@ msgid "Ticket Management"
 msgstr "工单管理"
 
 #. Label of the is_merged (Check) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:511
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:522
 msgid "Ticket Merged"
 msgstr "工单已合并"
 
@@ -11269,7 +11356,7 @@ msgid "Ticket Not Found"
 msgstr "工单未找到"
 
 #. Label of the origin_section (Section Break) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:443
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:444
 msgid "Ticket Origin"
 msgstr "工单来源"
 
@@ -11301,7 +11388,7 @@ msgid "Ticket Settings"
 msgstr "工单设置"
 
 #. Label of the ticket_split_from (Link) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:150
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:151
 msgid "Ticket Split From"
 msgstr "工单拆分自"
 
@@ -11332,7 +11419,7 @@ msgstr "工单趋势"
 #: desk/src/components/layouts/Sidebar.vue:387
 #: desk/src/pages/setup/SetupPreviewDesk.vue:559
 #: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:190
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:134
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:135
 #: helpdesk/helpdesk/report/ticket_analytics/ticket_analytics.py:66
 #: helpdesk/helpdesk/report/ticket_summary/ticket_summary.py:95
 #: helpdesk/helpdesk/workspace/helpdesk/helpdesk.json:108
@@ -11380,7 +11467,7 @@ msgstr "工单合并成功。"
 msgid "Ticket must be Open or Paused."
 msgstr "工单必须处于“开启”或“已暂停”状态。"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:504
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:525
 msgid "Ticket must be resolved with a feedback"
 msgstr "工单必须附带反馈才能解决"
 
@@ -11402,7 +11489,7 @@ msgstr "给工单设置优先级后，此处将显示优先级分布。"
 
 #. Label of the raised_outside_working_hours (Check) field in DocType 'HD
 #. Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:558
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:569
 msgid "Ticket raised outside working hours"
 msgstr "在工作时间之外提交的工单"
 
@@ -11636,13 +11723,17 @@ msgstr "今天 10:42"
 msgid "Toggle theme"
 msgstr "切换主题"
 
+#: desk/src/pages/project/ProjectDialog.vue:207
+msgid "Token copied"
+msgstr "已复制令牌"
+
 #: desk/src/components/view-controls/Filter.vue:650
 #: desk/src/stores/statusExpiry.ts:52 shared/src/filter/filter.ts:392
 #: shared/src/utils.ts:101
 msgid "Tomorrow"
 msgstr "明天"
 
-#: helpdesk/api/remote_intake.py:320
+#: helpdesk/api/remote_intake.py:379
 msgid "Too many attempts. Wait a moment and open a new link from My Feedback."
 msgstr "尝试次数过多。请稍候，再从「我的反馈」重新打开工单。"
 
@@ -11663,7 +11754,7 @@ msgid "Total"
 msgstr "总计"
 
 #. Label of the total_hold_time (Duration) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:241
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:242
 msgid "Total Hold Time"
 msgstr "总保持时间"
 
@@ -11794,7 +11885,7 @@ msgid "URL/Method"
 msgstr "URL/方法"
 
 #. Label of the utm_source (Data) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:486
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:487
 msgid "UTM Source"
 msgstr "UTM 来源"
 
@@ -11802,7 +11893,7 @@ msgstr "UTM 来源"
 msgid "Unable to make call."
 msgstr "无法拨打电话。"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:829
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:850
 msgid "Unable to send email. Please setup default outgoing email account."
 msgstr "无法发送邮件，请先设置默认发件邮件账户。"
 
@@ -12045,7 +12136,7 @@ msgid "User Image"
 msgstr "用户头像"
 
 #. Label of the user_resolution_time (Duration) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:341
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:342
 msgid "User Resolution Time"
 msgstr "用户解决时间"
 
@@ -12087,7 +12178,7 @@ msgstr "值不能为空"
 
 #. Label of the via_customer_portal (Check) field in DocType 'HD Ticket'
 #. Label of a field in the tickets Web Form
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:383
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:384
 #: helpdesk/helpdesk/web_form/tickets/tickets.json:108
 msgid "Via Customer Portal"
 msgstr "通过客户门户"
@@ -12270,7 +12361,7 @@ msgid "What should happen to the articles in {0}?"
 msgstr "如何处理“{0}”中的文章？"
 
 #. Description of the 'Source Search' (Data) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:472
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:473
 msgid "What the customer searched for, cut to 140 characters."
 msgstr "客户搜索的内容，最多截取 140 个字符。"
 
@@ -12305,7 +12396,7 @@ msgid "Where"
 msgstr "条件"
 
 #. Description of the 'Entry Point' (Select) field in DocType 'HD Ticket'
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:446
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:447
 msgid ""
 "Where the customer started when they raised this ticket in the portal. "
 "Empty for tickets from outside the portal.\n"
@@ -12432,7 +12523,7 @@ msgstr "您无权查看其他客服的统计数据。"
 msgid "You are not allowed to view this dashboard data."
 msgstr "您无权查看此仪表板数据。"
 
-#: helpdesk/api/remote_intake.py:524
+#: helpdesk/api/remote_intake.py:583
 msgid "You are not permitted to access remote feedback."
 msgstr "您无权访问远程反馈。"
 
@@ -12441,7 +12532,7 @@ msgid "You are not permitted to access this resource."
 msgstr "您无权访问此资源"
 
 #: helpdesk/extends/comment.py:21
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:709
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:730
 msgid "You are not permitted to add a comment"
 msgstr "您无权添加评论"
 
@@ -12467,7 +12558,7 @@ msgstr "您无权管理 {0}"
 msgid "You are not permitted to remove members"
 msgstr "您无权移除成员"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:773
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:794
 msgid "You are not permitted to reply as an agent"
 msgstr "您无权以客服身份回复"
 
@@ -12506,7 +12597,7 @@ msgstr "每小时最多可邀请 {0} 人"
 msgid "You can invite up to {0} people at a time"
 msgstr "每次最多可邀请 {0} 人"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:377
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:393
 msgid "You can only raise tickets for your own contact."
 msgstr "您只能为自己的联系人提交工单。"
 
@@ -12520,7 +12611,7 @@ msgstr "最多可置顶 {0} 篇文章"
 msgid "You cannot change your own role"
 msgstr "您不能更改自己的角色"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:103
+#: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:112
 #, python-brace-format
 msgid "You cannot change {0} after the ticket is raised"
 msgstr "工单提交后，您无法更改 {0}"
@@ -12533,12 +12624,12 @@ msgstr "您无法设置多个默认优先级。"
 msgid "You do not have permission to access Assignment Rules"
 msgstr "您没有访问分派规则的权限"
 
-#: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:101
+#: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:110
 #, python-brace-format
 msgid "You do not have permission to change {0}"
 msgstr "您没有权限更改 {0}"
 
-#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:303
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:302
 msgid "You do not have permission to update contacts"
 msgstr "您没有权限更新联系人"
 

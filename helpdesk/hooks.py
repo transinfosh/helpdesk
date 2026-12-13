@@ -131,6 +131,7 @@ studio_app_boot = {"helpdesk": "helpdesk.helpdesk.hooks.studio_app.get_boot"}
 update_website_context = "helpdesk.helpdesk.hooks.studio_app.update_website_context"
 
 doc_events = {
+    "User": {"validate": "helpdesk.setup.remote_intake.validate_service_role"},
     "Assignment Rule": {
         "on_trash": "helpdesk.extends.assignment_rule.on_assignment_rule_trash",
         "validate": "helpdesk.extends.assignment_rule.on_assignment_rule_validate",
@@ -245,3 +246,4 @@ setup_wizard_auto_complete = True
 
 before_tests = "helpdesk.test_utils.before_tests"
 auth_hooks = ["helpdesk.auth.authenticate"]
+on_login = "helpdesk.setup.remote_intake.prevent_service_login"

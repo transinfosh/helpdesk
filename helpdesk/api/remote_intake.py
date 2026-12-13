@@ -16,7 +16,7 @@ from bs4 import BeautifulSoup
 from frappe import STANDARD_USERS, _
 from frappe.rate_limiter import rate_limit
 from frappe.twofactor import should_run_2fa
-from frappe.utils import cint, md_to_html, validate_email_address
+from frappe.utils import cint, md_to_html, now_datetime, validate_email_address
 from redis.exceptions import RedisError
 from werkzeug.utils import redirect
 from werkzeug.wrappers import Response
@@ -28,9 +28,15 @@ from helpdesk.api.feedback_attachment import (
     TOTAL_FILE_BYTES,
     validate_attachment,
 )
+from helpdesk.setup.remote_intake import (
+    SERVICE_USER,
+    ensure_remote_intake_identity,
+    service_user_is_enabled,
+)
 from helpdesk.utils import CUSTOMER_PORTAL_ROOT
 
 ORIGIN = "remote-desk-widget"
+UPLOAD_TTL_SECONDS = 60 * 60
 PORTAL_LANDING = "/api/method/helpdesk.api.remote_intake.ticket_portal_login"
 PORTAL_CONSUME = "/api/method/helpdesk.api.remote_intake.redeem_ticket_portal_link"
 PORTAL_TOKEN_PATTERN = r"[A-Za-z0-9_-]{43}"
@@ -77,18 +83,54 @@ CONSOLE_SECRET = re.compile(
 )
 
 
+@frappe.whitelist(methods=["POST"])
+def generate_project_intake_token(project_name: str) -> dict:
+    project = frappe.get_doc("HD Project", project_name, for_update=True)
+    project.check_permission("write")
+    if not project.enabled:
+        frappe.throw(_("Enable the project before generating an intake token."))
+    ensure_remote_intake_identity()
+
+    token = f"hdt_{secrets.token_urlsafe(32)}"
+    _write_project_token(project, token)
+    frappe.local.response_headers["Cache-Control"] = "no-store"
+    return {
+        "token": token,
+        "prefix": project.intake_token_prefix,
+        "created_on": project.intake_token_created_on,
+        "project": project.name,
+        "title": project.title,
+        "customer": project.customer,
+    }
+
+
+@frappe.whitelist(methods=["POST"])
+def revoke_project_intake_token(project_name: str) -> None:
+    project = frappe.get_doc("HD Project", project_name, for_update=True)
+    project.check_permission("write")
+    _write_project_token(project, None)
+
+
+def _write_project_token(project, token: str | None) -> None:
+    project.flags._updating_intake_token = True
+    project.flags.ignore_permlevel_for_fields = ["intake_token_hash"]
+    project.intake_token_hash = (
+        hashlib.sha256(token.encode()).hexdigest() if token else None
+    )
+    project.intake_token_prefix = token[:12] if token else None
+    project.intake_token_created_on = now_datetime() if token else None
+    project.intake_token_generation = cint(project.intake_token_generation) + 1
+    project.save(ignore_version=True)
+
+
 @frappe.whitelist(methods=["GET"])
-def get_intake_metadata(customer_name: str = "") -> dict:
-    _, customer = _integration(customer_name, require_customer=False)
+def get_intake_metadata() -> dict:
+    project, customer = _integration()
+    title = frappe.get_doc("HD Project", project, check_permission="read").title
     return {
         "customer_name": customer,
-        "projects": frappe.get_list(
-            "HD Project",
-            filters={"customer": customer, "enabled": 1},
-            fields=["name", "title", "is_default"],
-            order_by="is_default desc, title asc, name asc",
-            limit=0,
-        ),
+        "bound_project": {"name": project, "title": title},
+        "projects": [{"name": project, "title": title, "is_default": 1}],
         "ticket_types": frappe.get_list(
             "HD Ticket Type",
             filters={"disabled": 0},
@@ -100,55 +142,77 @@ def get_intake_metadata(customer_name: str = "") -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@rate_limit(limit=60, seconds=60)
+def upload_attachment(submission_id: str) -> dict:
+    project, _ = _integration()
+    submission = _submission_uuid(submission_id)
+    if frappe.request.form.getlist("submission_id") != [submission_id]:
+        frappe.throw(_("Invalid feedback submission ID."))
+    files = frappe.request.files.getlist("file")
+    if len(files) != 1 or not files[0].filename:
+        frappe.throw(_("Select one feedback attachment to upload."))
+    upload = files[0]
+    content = upload.stream.read(FILE_BYTES + 1)
+    validate_attachment(upload.filename, content, upload.mimetype)
+    file = frappe.get_doc(
+        {
+            "doctype": "File",
+            "file_name": upload.filename,
+            "is_private": 1,
+            "content": content,
+        }
+    ).insert()
+    frappe.cache.set(
+        _upload_cache_key(file.name),
+        _digest(project, submission),
+        ex=UPLOAD_TTL_SECONDS,
+    )
+    return {"name": file.name, "file_url": file.file_url}
+
+
+@frappe.whitelist(methods=["POST"])
 def submit_ticket(
     subject: str,
     description: str,
-    customer_name: str,
     reporter: dict,
     submission_id: str,
     ticket_type: str = "",
     attachments: list[str] | None = None,
-    project: str = "",
     source_site: str = "",
     origin: dict | None = None,
     diagnostics: dict | None = None,
     description_format: str = "",
     attachment_tokens: list | None = None,
-    project_id: str = "",
+    project_id: str | None = None,
 ) -> dict:
-    owner, customer = _integration(customer_name)
+    project, customer = _integration(for_update=True)
     frappe.has_permission("HD Ticket", "create", throw=True)
+    if project_id is not None and project_id != project:
+        frappe.throw(
+            _("The intake token belongs to a different project."),
+            frappe.PermissionError,
+        )
     subject = subject.strip()
     if not subject or len(subject) > 140:
         frappe.throw(_("Enter a feedback subject of 140 characters or fewer."))
     if origin is not None and origin != {"utm_source": ORIGIN}:
         frappe.throw(_("Invalid feedback origin."))
-    email = _reporter_email(owner, reporter.get("email"), reporter.get("username"))
-    try:
-        key = _digest(owner, customer, email, str(UUID(submission_id)))
-    except ValueError:
-        frappe.throw(_("Invalid feedback submission ID."))
+    email = _reporter_email(project, reporter.get("email"), reporter.get("username"))
+    submission = _submission_uuid(submission_id)
+    key = _digest(project, customer, email, submission)
 
-    # A repeat waits for the first request to commit before looking up its ticket.
-    frappe.db.get_value("User", owner, for_update=True)
-    scope = _scope(owner, customer, email)
+    scope = _scope(project, customer, email)
     scope["remote_submission_key"] = key
-    if previous := frappe.get_list(
-        "HD Ticket", filters=scope, fields=TICKET_FIELDS, limit=1
-    ):
+    if previous := _scoped_tickets(scope, TICKET_FIELDS, limit=1):
         return previous[0]
 
-    if project and project_id:
-        frappe.throw(_("Supply either a project ID or a legacy project name."))
-    if project_id and not frappe.get_list(
-        "HD Project", filters={"name": project_id, "customer": customer, "enabled": 1}, limit=1
-    ):
-        frappe.throw(_("Select an enabled project belonging to this customer."))
     if ticket_type and not frappe.get_list(
         "HD Ticket Type", filters={"name": ticket_type, "disabled": 0}, limit=1
     ):
         frappe.throw(_("Select an active ticket type."))
-    files = _get_uploads([] if attachments is None else attachments, owner)
+    files = _get_uploads(
+        [] if attachments is None else attachments, project, submission
+    )
     inline_images = None
     if description_format or attachment_tokens is not None:
         if description_format != "html":
@@ -160,9 +224,9 @@ def submit_ticket(
             "doctype": "HD Ticket",
             "subject": subject,
             "description": _description(
-                description, project, source_site, diagnostics or {}, inline_images
+                description, source_site, diagnostics or {}, inline_images
             ),
-            "project": project_id or None,
+            "project": project,
             "ticket_type": ticket_type,
             "raised_by": email,
             "contact": contact,
@@ -179,17 +243,15 @@ def submit_ticket(
 
 @frappe.whitelist(methods=["GET"])
 def list_my_tickets(
-    customer_name: str,
     reporter_email: str = "",
     limit: int = 20,
     reporter_username: str = "",
 ) -> list[dict]:
-    owner, customer = _integration(customer_name)
-    email = _reporter_email(owner, reporter_email, reporter_username)
-    rows = frappe.get_list(
-        "HD Ticket",
-        filters=_scope(owner, customer, email),
-        fields=TICKET_FIELDS,
+    project, customer = _integration()
+    email = _reporter_email(project, reporter_email, reporter_username)
+    rows = _scoped_tickets(
+        _scope(project, customer, email),
+        TICKET_FIELDS,
         order_by="creation desc, name desc",
         limit=min(max(cint(limit), 1), 50),
     )
@@ -199,16 +261,13 @@ def list_my_tickets(
 @frappe.whitelist(methods=["GET"])
 def get_ticket_detail(
     ticket_name: str,
-    customer_name: str,
     reporter_email: str = "",
     reporter_username: str = "",
 ) -> dict:
-    owner, customer = _integration(customer_name)
-    email = _reporter_email(owner, reporter_email, reporter_username)
-    filters = {**_scope(owner, customer, email), "name": ticket_name}
-    rows = frappe.get_list(
-        "HD Ticket", filters=filters, fields=(*TICKET_FIELDS, "description"), limit=1
-    )
+    project, customer = _integration()
+    email = _reporter_email(project, reporter_email, reporter_username)
+    filters = {**_scope(project, customer, email), "name": ticket_name}
+    rows = _scoped_tickets(filters, (*TICKET_FIELDS, "description"), limit=1)
     if not rows:
         frappe.throw(_("Feedback ticket is unavailable."), frappe.PermissionError)
     ticket = _hydrate_ticket_summaries(rows)[0]
@@ -221,15 +280,14 @@ def get_ticket_detail(
 @frappe.whitelist(methods=["POST"])
 def create_ticket_portal_link(
     ticket_name: str,
-    customer_name: str,
     reporter_email: str = "",
     reporter_username: str = "",
 ) -> dict:
-    owner, customer = _integration(customer_name)
-    reporter = _reporter_email(owner, reporter_email, reporter_username)
-    scope = {**_scope(owner, customer, reporter), "name": ticket_name}
-    if not re.fullmatch(r"[0-9]+", ticket_name) or not frappe.get_list(
-        "HD Ticket", filters=scope, pluck="name", limit=1
+    project, customer = _integration()
+    reporter = _reporter_email(project, reporter_email, reporter_username)
+    scope = {**_scope(project, customer, reporter), "name": ticket_name}
+    if not re.fullmatch(r"[0-9]+", ticket_name) or not _scoped_tickets(
+        scope, ("name",), limit=1
     ):
         frappe.throw(_("Feedback ticket is unavailable."), frappe.PermissionError)
     frappe.has_permission("HD Ticket", "read", doc=ticket_name, throw=True)
@@ -237,18 +295,19 @@ def create_ticket_portal_link(
     account = _reporter_account(reporter)
     path = _customer_ticket_path(ticket_name)
     if not account:
-        return {"path": path, "sso": False}
+        return {"path": path}
     roles = _stored_roles(account.name)
     if _internal_account(account, roles):
-        return {"path": f"/helpdesk/tickets/{ticket_name}", "sso": False}
+        return {"path": f"/helpdesk/tickets/{ticket_name}"}
     if not _portal_access(account, roles, customer, reporter, ticket_name):
-        return {"path": path, "sso": False}
+        return {"path": path}
 
     token = secrets.token_urlsafe(32)
     payload = json.dumps(
         {
-            "issuer": owner,
+            "project": project,
             "customer": customer,
+            "generation": frappe.flags.remote_intake_generation,
             "reporter": reporter,
             "user": account.name,
             "ticket": ticket_name,
@@ -260,8 +319,8 @@ def create_ticket_portal_link(
     except RedisError:
         stored = False
     if not stored:
-        return {"path": path, "sso": False}
-    return {"path": f"{PORTAL_LANDING}#{token}", "sso": True}
+        return {"path": path}
+    return {"path": f"{PORTAL_LANDING}#{token}"}
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
@@ -353,19 +412,22 @@ def _redeem_portal_post() -> Response:
 
     grant = frappe._dict(json.loads(raw))
     if (
-        not _bound_integration_agent(grant.issuer, grant.customer)
-        or not frappe.has_permission(
-            "HD Customer", "read", doc=grant.customer, user=grant.issuer
+        not grant.project
+        or grant.generation is None
+        or not _project_credentials_match(
+            grant.project, grant.customer, grant.generation
         )
+        or not service_user_is_enabled()
+        or not frappe.db.exists("HD Customer", grant.customer)
         or not frappe.db.exists(
             "HD Ticket",
             {
-                **_scope(grant.issuer, grant.customer, grant.reporter),
+                **_scope(grant.project, grant.customer, grant.reporter),
                 "name": grant.ticket,
             },
         )
         or not frappe.has_permission(
-            "HD Ticket", "read", doc=grant.ticket, user=grant.issuer
+            "HD Ticket", "read", doc=grant.ticket, user=SERVICE_USER
         )
     ):
         return _portal_error()
@@ -488,7 +550,7 @@ def _hydrate_ticket_summaries(rows: list[dict]) -> list[dict]:
     status_colors = (
         {
             row.name: (row.color or "").strip().lower()
-            for row in frappe.get_list(
+            for row in frappe.get_all(
                 "HD Ticket Status",
                 filters={"name": ["in", statuses]},
                 fields=["name", "color"],
@@ -504,45 +566,41 @@ def _hydrate_ticket_summaries(rows: list[dict]) -> list[dict]:
     return rows
 
 
-def _integration(
-    requested_customer: str, *, require_customer: bool = True
-) -> tuple[str, str]:
-    user = frappe.session.user
-    request = frappe.request
-    header = request.headers.get("Authorization", "") if request else ""
-    customer = (frappe.conf.get("helpdesk_remote_intake_customers") or {}).get(user)
+def _integration(*, for_update: bool = False) -> tuple[str, str]:
+    project = frappe.flags.remote_intake_project
+    customer = frappe.flags.remote_intake_customer
     if (
-        not customer
-        or (require_customer and not requested_customer)
-        or (requested_customer and requested_customer != customer)
-        or not re.fullmatch(r"(?i:token) [^\s:]+:[^\s:]+", header)
-        or request.cookies.get("sid") not in (None, "", "Guest")
-        or request.headers.get("Frappe-Authorization-Source")
-        or not _active_integration_agent(user, frappe.get_roles(user))
+        frappe.session.user != SERVICE_USER
+        or not project
+        or (
+            for_update
+            and not _project_credentials_match(
+                project, customer, frappe.flags.remote_intake_generation
+            )
+        )
     ):
         frappe.throw(
             _("You are not permitted to access remote feedback."),
             frappe.PermissionError,
         )
     frappe.has_permission("HD Customer", "read", doc=customer, throw=True)
-    return user, customer
+    return project, customer
 
 
-def _active_integration_agent(user: str, roles: list[str]) -> bool:
-    return (
-        "Agent" in roles
-        and not {"Administrator", "System Manager", "Agent Manager"}.intersection(roles)
-        and frappe.db.get_value("HD Agent", user, "is_active")
+def _project_credentials_match(project: str, customer: str, generation: int) -> bool:
+    row = frappe.db.get_value(
+        "HD Project",
+        project,
+        ["customer", "enabled", "intake_token_generation", "intake_token_hash"],
+        as_dict=True,
+        for_update=True,
     )
-
-
-def _bound_integration_agent(user: str, customer: str) -> bool:
-    return (
-        (frappe.conf.get("helpdesk_remote_intake_customers") or {}).get(user)
-        == customer
-        and user not in STANDARD_USERS
-        and frappe.db.get_value("User", user, "enabled")
-        and _active_integration_agent(user, _stored_roles(user))
+    return bool(
+        row
+        and row.enabled
+        and row.intake_token_hash
+        and row.customer == customer
+        and row.intake_token_generation == generation
     )
 
 
@@ -552,9 +610,10 @@ def _stored_roles(user: str) -> list[str]:
     )
 
 
-def _scope(owner: str, customer: str, email: str) -> dict:
+def _scope(project: str, customer: str, email: str) -> dict:
     return {
-        "owner": owner,
+        "owner": SERVICE_USER,
+        "remote_intake_project": project,
         "customer": customer,
         "raised_by": email,
         "utm_source": ORIGIN,
@@ -562,7 +621,19 @@ def _scope(owner: str, customer: str, email: str) -> dict:
     }
 
 
-def _reporter_email(owner: str, raw_email: str | None, raw_username: str | None) -> str:
+def _scoped_tickets(
+    filters: dict, fields: tuple[str, ...], *, limit: int, order_by: str | None = None
+) -> list[dict]:
+    frappe.has_permission("HD Ticket", "read", throw=True)
+    # The authenticated project and reporter scope governs the summary's internal fields.
+    return frappe.get_all(
+        "HD Ticket", filters=filters, fields=fields, limit=limit, order_by=order_by
+    )
+
+
+def _reporter_email(
+    project: str, raw_email: str | None, raw_username: str | None
+) -> str:
     email = _text(raw_email, 140).lower()
     if (
         email
@@ -573,7 +644,7 @@ def _reporter_email(owner: str, raw_email: str | None, raw_username: str | None)
     username = _text(raw_username, 140)
     if not username:
         frappe.throw(_("Reporter email or username is required."))
-    return f"{_digest(owner, username)[:32]}@{_digest(owner)[:24]}.feedback"
+    return f"{_digest(project, username)[:32]}@{_digest(project)[:24]}.feedback"
 
 
 def _reporter_account(email: str, *, for_update=False):
@@ -628,7 +699,18 @@ def _resolve_contact(email: str, name: str) -> str | None:
     return contact.name
 
 
-def _get_uploads(names: list[str], owner: str) -> list:
+def _submission_uuid(submission_id: str) -> str:
+    try:
+        return str(UUID(submission_id))
+    except ValueError:
+        frappe.throw(_("Invalid feedback submission ID."))
+
+
+def _upload_cache_key(name: str) -> bytes:
+    return frappe.cache.make_key(f"helpdesk:remote-intake:upload:{name}")
+
+
+def _get_uploads(names: list[str], project: str, submission: str) -> list:
     if (
         not isinstance(names, list)
         or len(names) > FILE_LIMIT
@@ -640,10 +722,12 @@ def _get_uploads(names: list[str], owner: str) -> list:
         frappe.throw(_("Invalid feedback attachments."))
     uploads = []
     total = 0
+    binding = _digest(project, submission).encode()
     for name in sorted(names):
         upload = frappe.get_doc("File", name, for_update=True, check_permission="write")
         if (
-            upload.owner != owner
+            upload.owner != SERVICE_USER
+            or frappe.cache.get(_upload_cache_key(name)) != binding
             or upload.attached_to_doctype
             or upload.attached_to_name
             or not upload.is_private
@@ -654,7 +738,10 @@ def _get_uploads(names: list[str], owner: str) -> list:
             frappe.throw(_("Invalid feedback attachments."))
         upload.validate_file_path()
         upload.validate_file_url()
-        if Path(upload.file_url).suffix.lower() != Path(upload.file_name).suffix.lower():
+        if (
+            Path(upload.file_url).suffix.lower()
+            != Path(upload.file_name).suffix.lower()
+        ):
             frappe.throw(_("Invalid feedback attachments."))
         with open(upload.get_full_path(), "rb") as attachment_file:
             data = attachment_file.read(FILE_BYTES + 1)
@@ -691,7 +778,6 @@ def _inline_images(
 
 def _description(
     description: str,
-    project: str,
     source_site: str,
     diagnostics: dict,
     inline_images: dict | None = None,
@@ -732,9 +818,8 @@ def _description(
                     del link["href"]
             cleaned = str(fragment)
         parts.append(cleaned)
-    for label, value in ((_("Project"), project), (_("Source site"), source_site)):
-        if value := _text(value, 140):
-            parts.append(f"<p><strong>{escape(label)}</strong> {escape(value)}</p>")
+    if value := _text(source_site, 140):
+        parts.append(f"<p><strong>{escape(_('Source site'))}</strong> {escape(value)}</p>")
     details = {
         field: "".join(
             char for char in _text(diagnostics.get(field), 320) if char.isprintable()

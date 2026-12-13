@@ -4,7 +4,7 @@
  "title": "Project",
  "module": "Helpdesk",
  "engine": "InnoDB",
- "modified": "2026-12-03 12:00:00",
+ "modified": "2026-12-04 12:00:00",
  "title_field": "title",
  "show_title_field_in_link": 1,
  "search_fields": "title,customer",
@@ -13,7 +13,11 @@
   "title",
   "customer",
   "enabled",
-  "is_default"
+  "is_default",
+  "intake_token_hash",
+  "intake_token_prefix",
+  "intake_token_created_on",
+  "intake_token_generation"
  ],
  "fields": [
   {
@@ -49,6 +53,39 @@
    "label": "Default",
    "default": "0",
    "in_list_view": 1
+  },
+  {
+   "fieldname": "intake_token_hash",
+   "fieldtype": "Data",
+   "label": "Intake Token Hash",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "permlevel": 9,
+   "search_index": 1
+  },
+  {
+   "fieldname": "intake_token_prefix",
+   "fieldtype": "Data",
+   "label": "Intake Token Prefix",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "intake_token_created_on",
+   "fieldtype": "Datetime",
+   "label": "Intake Token Created On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "intake_token_generation",
+   "fieldtype": "Int",
+   "label": "Intake Token Generation",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "default": "0"
   }
  ],
  "permissions": [

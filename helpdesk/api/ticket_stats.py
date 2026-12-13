@@ -3,7 +3,8 @@ from datetime import date, timedelta
 import frappe
 from frappe import _
 from frappe.query_builder import DocType
-from frappe.query_builder.functions import Count, Function
+from frappe.query_builder.functions import Count, DateFormat, Function
+from frappe.query_builder.terms import ParameterizedValueWrapper
 from frappe.utils import add_days, nowdate
 
 from helpdesk.api.agent_home.utils import calculate_percentage_change
@@ -140,25 +141,25 @@ def _get_sla_violations(
 
     def _query(from_date, to_date, grouped=False):
         Ticket = DocType("HD Ticket")
-        to_date_plus_one = Function(
-            "DATE_ADD", to_date, frappe.qb.terms.PseudoColumn("INTERVAL 1 DAY")
-        )
+        to_date_plus_one = add_days(to_date, 1)
         if grouped:
             if bucket == "daily":
                 key = Function("DATE", Ticket.creation)
-                sort = key
             elif bucket == "weekly":
                 # ISO year-week e.g. "2026-12"
-                key = Function("DATE_FORMAT", Ticket.creation, "%x-%v")
-                sort = key
+                week_format = "IYYY-IW" if frappe.db.db_type == "postgres" else "%x-%v"
+                key = DateFormat(
+                    Ticket.creation, ParameterizedValueWrapper(week_format)
+                )
             else:  # monthly
-                key = Function("DATE_FORMAT", Ticket.creation, "%b %Y")
-                sort = Function("DATE_FORMAT", Ticket.creation, "%Y%m")
+                month_format = "YYYY-MM" if frappe.db.db_type == "postgres" else "%Y-%m"
+                key = DateFormat(
+                    Ticket.creation, ParameterizedValueWrapper(month_format)
+                )
             q = (
                 frappe.qb.from_(Ticket)
                 .select(key.as_("date"), Count(Ticket.name).as_("count"))
-                .groupby(sort)
-                .orderby(sort)
+                .groupby("date")
             )
         else:
             q = frappe.qb.from_(Ticket).select(Count(Ticket.name).as_("count"))
@@ -198,15 +199,15 @@ def _get_sla_violations(
         data = [{"date": v["label"], "count": v["count"]} for v in week_dict.values()]
     else:  # monthly
         num_months = days // 30
-        month_dict: dict[str, int] = {}
+        month_dict: dict[str, dict] = {}
         for i in range(num_months - 1, -1, -1):
             m = now - relativedelta(months=i)
-            month_dict[m.strftime("%b %Y")] = 0
+            month_dict[m.strftime("%Y-%m")] = {"label": m.strftime("%b %Y"), "count": 0}
         for row in current_rows:
             key = str(row["date"])
             if key in month_dict:
-                month_dict[key] = row["count"]
-        data = [{"date": label, "count": count} for label, count in month_dict.items()]
+                month_dict[key]["count"] = row["count"]
+        data = [{"date": v["label"], "count": v["count"]} for v in month_dict.values()]
 
     return {
         "data": data,

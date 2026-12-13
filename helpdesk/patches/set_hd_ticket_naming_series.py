@@ -1,9 +1,9 @@
 import frappe
-from frappe import _
+from frappe.query_builder.functions import Function, Max
+from pypika.functions import Cast
 
 
 def execute():
-
     alter_hd_ticket_name_column()
 
     max_id = get_largest_hd_ticket_id()
@@ -13,67 +13,38 @@ def execute():
 
     update_series_counter(max_id)
 
-    frappe.db.commit()
-
-
-def get_current_column_type():
-    result = frappe.db.sql(
-        """
-        SELECT DATA_TYPE
-        FROM INFORMATION_SCHEMA.COLUMNS
-        WHERE TABLE_SCHEMA = DATABASE()
-        AND TABLE_NAME = 'tabHD Ticket'
-        AND COLUMN_NAME = 'name'
-        """,
-        as_dict=True,
-    )
-    return result[0]["DATA_TYPE"].lower() if result else None
-
 
 def alter_hd_ticket_name_column():
-    current_type = get_current_column_type()
-
-    if current_type is None:
-        frappe.throw(_("Could not find the `name` column in tabHD Ticket"))
-
-    if current_type == "varchar":
-        print("alter_hd_ticket_name_to_varchar: column is already VARCHAR, skipping")
-        return
-
-    frappe.db.sql_ddl(
-        "ALTER TABLE `tabHD Ticket` MODIFY COLUMN `name` VARCHAR(140) NOT NULL"
-    )
-
-    print(
-        f"alter_hd_ticket_name_to_varchar: changed `name` from {current_type} to VARCHAR(140)"
-    )
+    current_type = frappe.db.get_column_type("HD Ticket", "name").lower()
+    if not current_type.startswith(("varchar", "character varying")):
+        frappe.db.change_column_type("HD Ticket", "name", "VARCHAR(140)")
 
 
 def get_largest_hd_ticket_id():
-    result = frappe.db.sql(
-        """
-                               SELECT MAX(CAST(name as UNSIGNED))
-                               FROM `tabHD Ticket`
-                               """
-    )
-
-    return result[0][0] if result else 0
+    ticket = frappe.qb.DocType("HD Ticket")
+    if frappe.db.db_type == "postgres":
+        # Only numeric ticket names contribute to the naming series.
+        number = Function("SUBSTRING", ticket.name, r"^[0-9]+$")
+        ticket_id = Cast(number, "BIGINT")
+    else:
+        ticket_id = Cast(ticket.name, "UNSIGNED")
+    return frappe.qb.from_(ticket).select(Max(ticket_id)).run(pluck=True)[0]
 
 
 def update_series_counter(max_id):
-    series_name = ""
-    existing_counter_val = frappe.db.sql(
-        "SELECT current FROM `tabSeries` WHERE name=%s", (series_name,)
+    series = frappe.qb.DocType("Series")
+    current = (
+        frappe.qb.from_(series)
+        .select(series.current)
+        .where(series.name == "")
+        .for_update()
+        .run(pluck=True)
     )
-    current_counter_val = existing_counter_val[0][0] if existing_counter_val else None
-
-    if current_counter_val is None:
-        frappe.db.sql(
-            "INSERT INTO `tabSeries` (name, current) VALUES (%s, %s)",
-            (series_name, max_id),
-        )
-
-    elif max_id > current_counter_val:
-        frappe.db.sql(
-            "UPDATE `tabSeries` SET current=%s WHERE name=%s", (max_id, series_name)
-        )
+    if not current:
+        frappe.qb.into(series).columns(series.name, series.current).insert(
+            "", max_id
+        ).run()
+    elif current[0] is None or max_id > current[0]:
+        frappe.qb.update(series).set(series.current, max_id).where(
+            series.name == ""
+        ).run()

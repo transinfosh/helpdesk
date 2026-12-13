@@ -1,7 +1,5 @@
 import frappe
-from frappe.utils import get_table_name
-
-from helpdesk.utils import alphanumeric_to_int
+from frappe.query_builder.functions import Max
 
 DOCTYPES = [
     "HD Preset Filter Item",
@@ -21,13 +19,19 @@ def execute():
 
 def modify_table():
     for doctype in DOCTYPES:
-        table = f"`{get_table_name(doctype)}`"
-        frappe.db.sql_ddl(f"ALTER TABLE {table} MODIFY COLUMN name BIGINT(20)")
+        if not frappe.db.table_exists(doctype):
+            continue
+        if frappe.db.db_type == "postgres":
+            frappe.db.change_column_type(doctype, "name", "BIGINT", use_cast=True)
+        else:
+            frappe.db.change_column_type(doctype, "name", "BIGINT(20)")
         frappe.reload_doc(MODULE, "DocType", doctype)
 
 
 def create_sequence():
     for doctype in DOCTYPES:
+        if not frappe.db.table_exists(doctype):
+            continue
         sequence_name = frappe.scrub(doctype + SEQ_SUFFIX)
         frappe.db.sql_ddl(f"DROP SEQUENCE IF EXISTS {sequence_name}")
         start_value = sequence_start(doctype)
@@ -37,14 +41,6 @@ def create_sequence():
 
 
 def sequence_start(doctype: str):
-    try:
-        last_doc = frappe.get_last_doc(doctype, order_by="name desc")
-        last_id = last_doc.name
-
-        if isinstance(last_id, int):
-            return last_id
-
-        last_id = alphanumeric_to_int(last_id) or 0
-        return last_id + 1
-    except Exception:
-        return 1
+    table = frappe.qb.DocType(doctype)
+    last_id = frappe.qb.from_(table).select(Max(table.name)).run(pluck=True)[0]
+    return int(last_id or 0) + 1

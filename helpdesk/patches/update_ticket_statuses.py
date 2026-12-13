@@ -14,5 +14,9 @@ def execute():
     if frappe.db.get_single_value("HD Settings", "auto_close_tickets"):
         frappe.db.set_single_value("HD Settings", "auto_close_status", "Replied")
 
-    frappe.db.sql("DELETE FROM `tabHD Pause Service Level Agreement On Status`")
-    frappe.db.sql("DELETE FROM `tabHD Service Level Agreement Fulfilled On Status`")
+    for doctype in (
+        "HD Pause Service Level Agreement On Status",
+        "HD Service Level Agreement Fulfilled On Status",
+    ):
+        if frappe.db.table_exists(doctype):
+            frappe.db.delete(doctype)

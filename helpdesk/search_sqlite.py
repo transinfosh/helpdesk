@@ -72,6 +72,16 @@ class HelpdeskSearch(SQLiteSearch):
         },
     }
 
+    def get_documents_paginated(
+        self, doctype, limit=1000, last_indexed_modified=None, last_indexed_name=None
+    ):
+        # SQLite stores a fresh cursor as text "0", which is not a timestamp.
+        if last_indexed_modified == "0":
+            last_indexed_modified = None
+        return super().get_documents_paginated(
+            doctype, limit, last_indexed_modified, last_indexed_name
+        )
+
     def search(self, query, title_only: bool = False, filters: dict | None = None):
         result = super().search(query, title_only=title_only, filters=filters)
         if not is_agent():

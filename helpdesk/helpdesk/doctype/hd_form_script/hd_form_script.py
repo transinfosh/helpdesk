@@ -3,6 +3,7 @@
 
 import frappe
 from frappe.model.document import Document
+from frappe.utils import cint
 
 from helpdesk.api.settings.field_dependency import (
     get_fields_criteria,
@@ -72,8 +73,8 @@ def get_form_script(
         .where(FormScript.dt == dt)
         .where(FormScript.apply_to == apply_to)
         .where(FormScript.enabled == 1)
-        .where(FormScript.apply_on_new_page == apply_on_new_page)
-        .where(FormScript.apply_to_customer_portal == is_customer_portal)
+        .where(FormScript.apply_on_new_page == cint(apply_on_new_page))
+        .where(FormScript.apply_to_customer_portal == cint(is_customer_portal))
         .where(FormScript.apply_to_knowledge_base == 0)
     )
 

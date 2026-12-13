@@ -463,6 +463,10 @@ def add_default_agent_status():
 
 
 def add_fts_index():
+    # Helpdesk search uses SQLite. These legacy FULLTEXT indexes are MariaDB-only.
+    if frappe.db.db_type != "mariadb":
+        return
+
     indexes = [
         {"table": "tabHD Ticket", "column": "subject", "index_name": "ft_subject"},
         {

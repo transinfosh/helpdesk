@@ -7,7 +7,7 @@ from frappe.core.doctype.communication.communication import Communication
 from frappe.email.doctype.email_account.email_account import EmailAccount
 from frappe.email.doctype.email_queue.email_queue import EmailQueue
 from frappe.email.receive import InboundMail
-from frappe.utils import parse_addr
+from frappe.utils import cint, parse_addr
 
 
 def auto_generated_reason(msg) -> str | None:
@@ -102,6 +102,31 @@ class CustomInboundMail(InboundMail):
 
 
 class CustomEmailAccount(EmailAccount):
+    def build_email_sync_rule(self):
+        if (
+            frappe.db.db_type != "postgres"
+            or not self.use_imap
+            or self.email_sync_option != "ALL"
+        ):
+            return super().build_email_sync_rule()
+
+        # The framework's MAX(uid) inquiry adds a default ORDER BY creation.
+        max_uid = frappe.qb.get_query(
+            "Communication",
+            filters={
+                "communication_medium": "Email",
+                "sent_or_received": "Received",
+                "email_account": self.name,
+                "uid": (">", 0),
+            },
+            fields=[{"MAX": "uid"}],
+        ).run(pluck=True)[0]
+        next_uid = cint(max_uid) + 1
+        last_uid = (
+            next_uid + int(self.initial_sync_count or 100) if next_uid == 1 else "*"
+        )
+        return f"UID {next_uid}:{last_uid}"
+
     def handle_bad_emails(self, uid, raw, reason):
         """The framework version only records for IMAP; POP3 and Frappe
         Mail drops deserve the same trace, so this one has no gate."""

@@ -28,6 +28,13 @@ class TestSearchPermissionFilter(FrappeTestCase):
     def tearDown(self):
         frappe.set_user("Administrator")
 
+    def test_fresh_index_cursor_reads_tickets(self):
+        rows = HelpdeskSearch().get_documents_paginated(
+            "HD Ticket", last_indexed_modified="0"
+        )
+
+        self.assertIn(self.own_ticket.name, [row.name for row in rows])
+
     def test_small_sites_bind_an_exact_prefilter(self):
         search = HelpdeskSearch()
         filters = search.get_search_filters()

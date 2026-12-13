@@ -2,6 +2,7 @@ import { parseLinkFilters } from "@helpdesk/shared/utils";
 
 // ps: used to be form customizations but now is formScripts is extracted to shared module in formScripts.ts
 export function parseField(field, doc) {
+  const filters = field.link_filters && parseLinkFilters(field.link_filters);
   return {
     display_via_depends_on: evaluateDependsOnValue(field?.depends_on, doc),
     ...field,
@@ -9,7 +10,9 @@ export function parseField(field, doc) {
       field.required ||
       (field.mandatory_depends_on &&
         evaluateDependsOnValue(field.mandatory_depends_on, doc)),
-    filters: field.link_filters && parseLinkFilters(field.link_filters),
+    filters: field.options === "HD Project"
+      ? { ...filters, customer: doc.customer || "", enabled: 1 }
+      : filters,
     disabled: field.disabled,
     readonly:
       field.readonly ||

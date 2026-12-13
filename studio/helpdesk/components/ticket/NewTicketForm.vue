@@ -377,7 +377,9 @@ const fields = computed(() =>
     dependsOn: row.depends_on,
     mandatoryDependsOn: row.mandatory_depends_on,
     readOnlyDependsOn: row.read_only_depends_on,
-    filters: row.link_filters ? parseLinkFilters(row.link_filters) : undefined,
+    filters: row.options === "HD Project"
+      ? { ...(row.link_filters && parseLinkFilters(row.link_filters)), customer: model.customer || "", enabled: 1 }
+      : row.link_filters ? parseLinkFilters(row.link_filters) : undefined,
     readOnly: Boolean(row.read_only || row.disabled),
     ui: {
       ...uiFor(row),

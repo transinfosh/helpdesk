@@ -435,6 +435,7 @@ const ticketFields = computed(() => {
           __("Enter {0}", [__(fieldMeta?.label || f.fieldname)]),
         readonly: Boolean(fieldMeta.read_only),
         disabled: Boolean(fieldMeta.read_only),
+        filters: fieldMeta.filters,
         url_method: f.url_method || "",
         required: f.required || fieldMeta?.reqd || false,
         visible:

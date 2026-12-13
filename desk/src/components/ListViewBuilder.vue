@@ -164,7 +164,8 @@
       selectable: options.selectable,
       showTooltip: false,
       resizeColumn: true,
-      getRowRoute: (row) => ({
+      onRowClick: options.onRowClick,
+      getRowRoute: options.onRowClick ? undefined : (row) => ({
         name: options.rowRoute?.name,
         params: { [options.rowRoute?.prop]: row.name },
         query: { view: route.query?.view },
@@ -349,6 +350,7 @@ interface P {
     showSelectBanner?: boolean;
     selectBannerActions?: Record<string, any>;
     default_page_length?: number;
+    onRowClick?: (row: { name: string }) => void;
     rowRoute?: Record<string, string>;
   };
 }
@@ -715,6 +717,7 @@ function listCell(column: any, row: any, item: any, idx: number) {
 }
 
 function handleFieldClick(e: MouseEvent, column, row, item) {
+  if (options.value.onRowClick) return;
   const noFilterFields = ["Data", "Datetime", "Rating", "Int", "Float"];
   if (noFilterFields.includes(column.type)) {
     if (options.value.rowRoute?.name !== "") {

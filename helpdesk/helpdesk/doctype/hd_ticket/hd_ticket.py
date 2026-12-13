@@ -56,7 +56,7 @@ from ..hd_service_level_agreement.utils import get_sla
 from .customer_edit_controller import CustomerEditController
 from .ticket_origin import resolve_ticket_origin
 
-customer_not_allowed_fields = ["customer"]
+customer_not_allowed_fields = {"customer", "project"}
 
 
 class HDTicket(Document, CustomerEditController):
@@ -128,9 +128,25 @@ class HDTicket(Document, CustomerEditController):
         self.set_contact()
         self.set_customer()
         self.set_ticket_origin()
+        self.set_remote_submission_key()
 
     def validate(self):
         self.validate_feedback()
+        self.validate_project()
+
+    def validate_project(self):
+        if not self.project:
+            return
+        changed = self.is_new() or self.has_value_changed("project")
+        if not changed and not self.has_value_changed("customer"):
+            return
+        filters = {"name": self.project, "customer": self.customer}
+        if changed:
+            filters["enabled"] = 1
+        if not self.customer or not frappe.qb.get_query(
+            "HD Project", filters=filters, for_update=True, ignore_permissions=False, limit=1,
+        ).run():
+            frappe.throw(_("Select an enabled project belonging to this customer."))
 
     def before_save(self):
         self.set_resolution_date()
@@ -213,7 +229,9 @@ class HDTicket(Document, CustomerEditController):
         publish_event("helpdesk:new-ticket")
         self.tag_first_ticket()
 
-        if self.get("description"):
+        if self.flags.remote_submission_key:
+            self.save_remote_opening()
+        elif self.get("description"):
             self.create_communication_via_contact(self.description, new_ticket=True)
             self.handle_inline_media_new_ticket()
 
@@ -226,6 +244,40 @@ class HDTicket(Document, CustomerEditController):
             and send_ack_email
         ):
             self.send_acknowledgement_email()
+
+    def set_remote_submission_key(self):
+        if self.is_new():
+            self.remote_submission_key = self.flags.remote_submission_key
+        else:
+            before = self.get_doc_before_save()
+            self.remote_submission_key = (
+                before.remote_submission_key
+                if before is not None
+                else frappe.db.get_value("HD Ticket", self.name, "remote_submission_key")
+            )
+
+    def save_remote_opening(self):
+        if self.description:
+            frappe.get_doc(
+                {
+                    "doctype": "Communication",
+                    "communication_type": "Communication",
+                    "communication_medium": "Email",
+                    "sent_or_received": "Received",
+                    "email_status": "Open",
+                    "subject": f"Re: {self.subject}",
+                    "sender": self.raised_by,
+                    "content": self.description,
+                    "status": "Linked",
+                    "reference_doctype": "HD Ticket",
+                    "reference_name": self.name,
+                }
+            ).insert()
+
+        for upload in self.flags.remote_uploads or ():
+            upload.attached_to_doctype = "HD Ticket"
+            upload.attached_to_name = self.name
+            upload.save()
 
     def capture_ticket_created_telemetry_events(self):
         if self.subject == "Welcome to Helpdesk":
@@ -1284,6 +1336,13 @@ class HDTicket(Document, CustomerEditController):
                 "width": "8rem",
             },
             {
+                "label": "Project",
+                "type": "Link",
+                "options": "HD Project",
+                "key": "project",
+                "width": "10rem",
+            },
+            {
                 "label": "Priority",
                 "type": "Link",
                 "options": "HD Ticket Priority",
@@ -1431,10 +1490,7 @@ class HDTicket(Document, CustomerEditController):
 
     @staticmethod
     def filter_standard_fields(fields):
-        for f in fields:
-            if f["name"] in customer_not_allowed_fields:
-                fields.remove(f)
-        return fields
+        return [field for field in fields if field["name"] not in customer_not_allowed_fields]
 
     def notify_customers(self):
         ping_customers(self)
@@ -1497,6 +1553,10 @@ def publish_assignment_update(todo, method=None):
     )
     if ticket:
         ping_customers(ticket)
+
+
+def on_doctype_update():
+    frappe.db.add_index("HD Ticket", ["owner", "customer", "raised_by", "creation"])
 
 
 def get_site_file_url(src: str | None) -> str | None:

@@ -6767,3 +6767,181 @@ msgstr ""
 msgid "{} people reacted to your comment"
 msgstr ""
 
+
+#: helpdesk/api/remote_intake.py:56
+msgid "Enter a feedback subject of 140 characters or fewer."
+msgstr "请输入不超过 140 个字符的反馈主题。"
+
+#: helpdesk/api/remote_intake.py:58
+msgid "Invalid feedback origin."
+msgstr "反馈来源无效。"
+
+#: helpdesk/api/remote_intake.py:63
+msgid "Invalid feedback submission ID."
+msgstr "反馈提交编号无效。"
+
+#: helpdesk/api/remote_intake.py:75
+msgid "Select an active ticket type."
+msgstr "请选择已启用的工单类型。"
+
+#: helpdesk/api/remote_intake.py:121
+msgid "Feedback ticket is unavailable."
+msgstr "此反馈工单不可用。"
+
+#: helpdesk/api/remote_intake.py:144
+msgid "You are not permitted to access remote feedback."
+msgstr "您无权访问远程反馈。"
+
+#: helpdesk/api/remote_intake.py:165
+msgid "Reporter email or username is required."
+msgstr "请输入反馈人的邮箱地址或用户名。"
+
+#: helpdesk/api/remote_intake.py:172
+msgid "The reporter email is already used by an incompatible Helpdesk account."
+msgstr "反馈人邮箱已被不兼容的服务台账户使用。"
+
+#: helpdesk/api/remote_intake.py:177
+msgid "The reporter email is already linked to another Helpdesk account."
+msgstr "反馈人邮箱已关联到另一个服务台账户。"
+
+#: helpdesk/api/remote_intake.py:196
+msgid "Invalid feedback attachments."
+msgstr "反馈附件无效。"
+
+#: helpdesk/api/remote_intake.py:217
+msgid "Feedback screenshots must be 9 MB or smaller in total."
+msgstr "反馈截图的总大小不得超过 9 MB。"
+
+#: helpdesk/api/remote_intake.py:225
+msgid "Each feedback screenshot must be 4 MB or smaller."
+msgstr "每张反馈截图不得超过 4 MB。"
+
+#: helpdesk/api/remote_intake.py:229
+msgid "The screenshot dimensions are too large."
+msgstr "截图的像素尺寸过大。"
+
+#: helpdesk/api/remote_intake.py:232
+msgid "Upload a valid PNG, JPEG, or WebP screenshot."
+msgstr "请上传有效的 PNG、JPEG 或 WebP 截图。"
+
+#: helpdesk/api/remote_intake.py:237
+msgid "Feedback description must be 12,000 characters or shorter."
+msgstr "反馈说明不得超过 12,000 个字符。"
+
+#: helpdesk/api/remote_intake.py:241
+msgid "Source site"
+msgstr "来源站点"
+
+#: helpdesk/api/remote_intake.py:259
+msgid "Diagnostics"
+msgstr "诊断信息"
+
+#: DocType: HD Ticket
+msgid "Remote Submission Key"
+msgstr "远程提交标识"
+
+#: helpdesk/api/remote_intake.py:324
+msgid "Recent Console Errors"
+msgstr "近期控制台错误"
+
+#: helpdesk/api/remote_intake.py:325
+msgid "Recent Console Warnings"
+msgstr "近期控制台警告"
+
+#: api/feedback_attachment.py:53
+msgid "This feedback attachment type is not allowed."
+msgstr "不允许上传此类型的反馈附件。"
+
+#: api/feedback_attachment.py:61 api/feedback_attachment.py:96
+msgid "The attachment type does not match its contents."
+msgstr "附件类型与内容不符。"
+
+#: api/feedback_attachment.py:56
+msgid "The feedback attachment exceeds the file size limit or is empty."
+msgstr "反馈附件超过大小限制或为空文件。"
+
+#: api/remote_intake.py:271
+msgid "Feedback attachments must be 20 MiB or smaller in total."
+msgstr "反馈附件总大小不得超过 20 MiB。"
+
+#: api/remote_intake.py:219
+msgid "The reporter email matches multiple Helpdesk accounts."
+msgstr "反馈人邮箱与多个服务台账号匹配。"
+
+msgid "Project"
+msgstr "项目"
+
+msgid "Projects"
+msgstr "项目"
+
+msgid "Project Name"
+msgstr "项目名称"
+
+msgid "HD Project"
+msgstr "项目"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Enter a project name."
+msgstr "请输入项目名称。"
+
+msgid "The project customer cannot be changed."
+msgstr "无法更改项目所属客户。"
+
+msgid "A default project must be enabled."
+msgstr "默认项目必须处于启用状态。"
+
+msgid "This customer already has a project with that name."
+msgstr "该客户已有同名项目。"
+
+msgid "Select an enabled project belonging to this customer."
+msgstr "请选择属于该客户的已启用项目。"
+
+msgid "Supply either a project ID or a legacy project name."
+msgstr "项目编号和旧版项目名称只能填写一项。"
+
+msgid "The default project changed. Reload and try again."
+msgstr "默认项目已更改，请刷新后重试。"
+
+#: desk/src/pages/project/ProjectDialog.vue:68
+msgid "New Project"
+msgstr "新建项目"
+
+#: desk/src/pages/project/ProjectDialog.vue:69
+msgid "Edit Project"
+msgstr "编辑项目"
+
+#: desk/src/pages/project/Projects.vue:56
+msgid "No projects found"
+msgstr "未找到项目"
+
+#: helpdesk/helpdesk/doctype/hd_project/hd_project.py:31
+msgid "Last Modified"
+msgstr "最后修改时间"
+
+#: desk/src/pages/project/Projects.vue:49
+msgid "Yes"
+msgstr "是"
+
+#: desk/src/pages/project/Projects.vue:49
+msgid "No"
+msgstr "否"
+
+msgid "Open Helpdesk ticket"
+msgstr "打开 Helpdesk 工单"
+
+msgid "Opening your Helpdesk ticket…"
+msgstr "正在打开 Helpdesk 工单…"
+
+msgid "This Helpdesk link is unavailable. Open a new link from My Feedback."
+msgstr "此 Helpdesk 链接已失效。请从「我的反馈」重新打开工单。"
+
+msgid "Too many attempts. Wait a moment and open a new link from My Feedback."
+msgstr "尝试次数过多。请稍候，再从「我的反馈」重新打开工单。"
+
+msgid "Helpdesk is signed in to another account. Switch accounts or use a separate browser profile, then open a new link from My Feedback."
+msgstr "Helpdesk 当前登录的是另一个账号。请切换账号，或使用独立的浏览器个人资料，然后从「我的反馈」重新打开工单。"
+
+msgid "Helpdesk link unavailable"
+msgstr "Helpdesk 链接不可用"

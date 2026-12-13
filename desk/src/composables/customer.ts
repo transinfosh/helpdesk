@@ -149,7 +149,7 @@ interface SelectOption {
   value: string;
   icon?: ReturnType<typeof markRaw> | ReturnType<typeof h>;
 }
-export const customerTypeOptions: SelectOption[] = [
+export const customerTypeOptions = computed<SelectOption[]>(() => [
   {
     label: __("Company"),
     value: "Company",
@@ -165,9 +165,9 @@ export const customerTypeOptions: SelectOption[] = [
     value: "Partnership",
     icon: markRaw(LucideUsers),
   },
-];
+]);
 
-export const customerFields: FieldConfig[] = [
+export const customerFields = computed<FieldConfig[]>(() => [
   {
     key: "name",
     type: "text",
@@ -178,7 +178,7 @@ export const customerFields: FieldConfig[] = [
     key: "customerType",
     type: "select",
     label: __("Customer Type"),
-    options: customerTypeOptions,
+    options: customerTypeOptions.value,
   },
   {
     key: "country",
@@ -195,4 +195,4 @@ export const customerFields: FieldConfig[] = [
     placeholder: "frappe.io",
     prefix: h(LucideGlobe, { class: "size-4" }),
   },
-];
+]);

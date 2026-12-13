@@ -1,7 +1,7 @@
 <template>
   <FormControl
     v-if="filter.type == 'Check'"
-    :label="filter.label"
+    :label="__(filter.label)"
     type="checkbox"
     :checked="props.value"
     @change.stop="updateFilter(filter, $event.target.checked)"
@@ -13,14 +13,14 @@
     type="select"
     :model-value="props.value || undefined"
     :options="filter.options"
-    :placeholder="filter.label"
+    :placeholder="__(filter.label)"
     @update:modelValue="(v) => updateFilter(filter, v || '')"
   />
   <Link
     v-else-if="filter.type === 'Link'"
     :model-value="props.value"
     :doctype="filter.options"
-    :placeholder="filter.label"
+    :placeholder="__(filter.label)"
     :title="
       props.value ? linkTitle?.(props.value) || String(props.value) : undefined
     "
@@ -33,13 +33,13 @@
     :is="filter.type === 'Date' ? DatePicker : DateTimePicker"
     :model-value="props.value"
     @change="(v) => updateFilter(filter, v)"
-    :placeholder="filter.label"
+    :placeholder="__(filter.label)"
   />
   <TextInput
     v-else
     :value="props.value"
     type="text"
-    :placeholder="filter.label"
+    :placeholder="__(filter.label)"
     @input.stop="debouncedFn(filter, $event.target.value)"
     class="border-none !min-w-36 max-w-36 [&_input]:truncate"
   />

@@ -12,7 +12,7 @@
       >
         <div class="w-full truncate">
           {{
-            options?.find((option) => option.value == model)?.label || "Select"
+            __(options?.find((option) => option.value == model)?.label || "Select option")
           }}
         </div>
       </Button>
@@ -35,7 +35,7 @@
             "
           >
             <div class="w-full truncate">
-              {{ option.label }}
+              {{ __(option.label) }}
             </div>
             <LucideCheck v-if="model == option.value" class="size-4 ms-2" />
           </div>

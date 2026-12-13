@@ -22,7 +22,7 @@
           @click="
             copyToClipboard(
               ticket.doc.name,
-              `Ticket #${ticket.doc.name} copied`
+              __('Ticket #{0} copied', ticket.doc.name)
             )
           "
         >
@@ -51,6 +51,7 @@
 </template>
 
 <script setup lang="ts">
+import { __ } from "@/translation";
 import { useShortcut } from "@helpdesk/shared/shortcuts";
 import { useTelephonyStore } from "@/stores/telephony";
 import { useUserStore } from "@/stores/user";
@@ -92,13 +93,13 @@ const callContact = () => {
 };
 
 useShortcut({ meta: true, shift: true, key: "." }, () => {
-  copyToClipboard(window.location.href, `Ticket URL copied`);
+  copyToClipboard(window.location.href, __("Ticket URL copied"));
 });
 
 useShortcut({ meta: true, key: "." }, () => {
   copyToClipboard(
     ticket.value.doc.name,
-    `Ticket #${ticket.value.doc.name} copied`
+    __("Ticket #{0} copied", ticket.value.doc.name)
   );
 });
 </script>

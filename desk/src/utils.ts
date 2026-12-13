@@ -142,7 +142,9 @@ export function copyActivityLink(
 }
 
 export const ClearFormattingUtility = {
-  label: "Clear formatting",
+  get label() {
+    return __("Clear formatting");
+  },
   icon: LucideBrushCleaning,
   action: (editor) => {
     editor.chain().focus().unsetAllMarks().clearNodes().cleanStyles().run();

@@ -5,7 +5,7 @@
     <div class="flex items-center gap-2 px-2 text-md-semibold text-ink-gray-8">
       {{ __("My Recent Activity") }}
       <Tooltip
-        :text="__('Tickets you\'ve recently worked on or viewed')"
+        :text="activityTooltip"
         side="top"
       >
         <LucideInfo class="size-3.5 cursor-pointer text-ink-gray-5" />
@@ -97,6 +97,8 @@ const props = defineProps({
     required: true,
   },
 });
+
+const activityTooltip = computed(() => __("Tickets you've recently worked on or viewed"));
 
 const typeLabels: Record<string, string> = {
   replied: __("Replied"),

@@ -28,7 +28,7 @@
 
         <!-- reuse the framework row, bolding tag names alongside the actor -->
         <template #item-log="{ activity }">
-          <LogItem :activity="withTagNamesBold(activity)" />
+          <LogItem :activity="formatTagActivity(activity)" />
         </template>
 
         <template #item-comment="{ activity }">
@@ -313,20 +313,38 @@ async function refreshAndScroll() {
   nextTick(() => timelineRef.value?.scrollToLatest());
 }
 
-// "added tags a, b & removed tag c" -> names into assignees, which splitBold
-// renders dark like the actor
-function withTagNamesBold(activity: LogActivity): LogActivity {
+function formatTagActivity(activity: LogActivity): LogActivity {
   if (activity.data?.subtype !== "info") return activity;
   const text = activity.data.text ?? "";
-  const names = [...text.matchAll(/(?:added|removed) tags? ([^&]+)/g)]
-    .flatMap((m) => m[1].split(","))
+  const actor = activity.author?.fullname ?? "";
+  const prefix = `${actor} `;
+  if (!text.startsWith(prefix)) return activity;
+  // Info comments are stored as English so each reader can see their own locale.
+  const match = text.slice(prefix.length).match(
+    /^(?:added tags? (.+?)(?: & removed tags? (.+))?|removed tags? (.+))$/
+  );
+  if (!match) return activity;
+  const added = match[1];
+  const removed = match[2] ?? match[3];
+  const names = [added, removed]
+    .filter(Boolean)
+    .flatMap((tags) => tags.split(","))
     .map((s) => s.trim())
     .filter(Boolean);
-  if (!names.length) return activity;
+  const addedText = added?.includes(",")
+    ? __("added tags {0}", added)
+    : added && __("added tag {0}", added);
+  const removedText = removed?.includes(",")
+    ? __("removed tags {0}", removed)
+    : removed && __("removed tag {0}", removed);
+  const action = addedText && removedText
+    ? __("{0} and {1}", addedText, removedText)
+    : addedText || removedText;
   return {
     ...activity,
     data: {
       ...activity.data,
+      text: prefix + action,
       assignees: [...(activity.data.assignees ?? []), ...names],
     },
   };

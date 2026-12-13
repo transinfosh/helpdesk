@@ -2,6 +2,7 @@ import json
 from datetime import date, timedelta
 
 import frappe
+from frappe import _
 from dateutil.relativedelta import relativedelta
 from frappe.query_builder import DocType
 from frappe.query_builder.functions import Avg, Count, DateFormat, Function
@@ -455,17 +456,17 @@ def _get_upcoming_sla_tickets(limit=10):
             due_time = ticket.get("resolution_by")
             time_until = format_time_difference(due_time, context="until")
             reason_text = (
-                f"Resolution due in {time_until}"
+                _("Resolution due in {0}").format(time_until)
                 if time_until != "overdue"
-                else "Resolution overdue"
+                else _("Resolution overdue")
             )
         else:
             due_time = ticket.get("response_by")
             time_until = format_time_difference(due_time, context="until")
             reason_text = (
-                f"Response due in {time_until}"
+                _("Response due in {0}").format(time_until)
                 if time_until != "overdue"
-                else "Response overdue"
+                else _("Response overdue")
             )
 
         # Calculate seconds until due for frontend urgency coloring
@@ -531,7 +532,7 @@ def _get_new_tickets(limit=10):
     for ticket in tickets:
         ticket["reason"] = {
             "type": "new_tickets",
-            "text": "Recently assigned",
+            "text": _("Recently assigned"),
         }
 
     total_count = get_ticket_count(filters=filters)
@@ -569,7 +570,7 @@ def _get_pending_response_tickets(limit=10):
         time_ago = format_time_difference(t.get("last_customer_response"))
         t["reason"] = {
             "type": "pending",
-            "text": f"Pending for {time_ago}",
+            "text": _("Pending for {0}").format(time_ago),
         }
 
     return tickets, total_count
@@ -707,15 +708,6 @@ def _activity_events(
     ]
 
 
-# significance order decides which change to show, not the DocType field order
-FEED_FIELD_LABELS = {
-    "status": "status",
-    "priority": "priority",
-    "agent_group": "team",
-    "ticket_type": "type",
-}
-
-
 def _updated_label(data: str | None) -> str | None:
     """Most significant tracked field change in a Version row as display text
     ('Set status to Resolved')."""
@@ -724,10 +716,16 @@ def _updated_label(data: str | None) -> str | None:
     except (ValueError, TypeError):
         return None
     changed = {field: new for field, _old, new in changes}
-    for field, label in FEED_FIELD_LABELS.items():
+    # Order by significance to the agent.
+    labels = {
+        "status": _("status"),
+        "priority": _("priority"),
+        "agent_group": _("team"),
+        "ticket_type": _("type"),
+    }
+    for field, label in labels.items():
         if field not in changed:
             continue
         new = changed[field]
-        text = f"set {label} to {new}" if new else f"cleared {label}"
-        return text[:1].upper() + text[1:]
+        return _("Set {0} to {1}").format(label, new) if new else _("Cleared {0}").format(label)
     return None

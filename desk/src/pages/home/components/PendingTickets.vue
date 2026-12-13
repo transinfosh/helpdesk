@@ -55,7 +55,7 @@
               {{ ticket.subject }}
             </td>
             <td class="p-2 py-3 min-w-16 truncate">
-              {{ ticket.status }}
+              {{ __(getStatus(ticket.status)?.label_agent || ticket.status) }}
             </td>
             <td class="p-2 py-3 min-w-28 truncate">
               <TicketPriority :priority="ticket.priority" />
@@ -165,6 +165,7 @@ import LucideInfo from "~icons/lucide/info";
 import EmptyState from "@/components/EmptyState.vue";
 import TicketPriority from "@/components/TicketPriority.vue";
 import { useView } from "@/composables/useView";
+import { useTicketStatusStore } from "@/stores/ticketStatus";
 import { __ } from "@/translation";
 import { View } from "@/types";
 import { createResource, TabButtons } from "frappe-ui";
@@ -207,6 +208,7 @@ const props = defineProps({
 
 const router = useRouter();
 const { views } = useView("HD Ticket");
+const { getStatus } = useTicketStatusStore();
 const currentTab = ref("upcoming_sla");
 const chartTabs = [
   {
@@ -290,24 +292,14 @@ const showSkeleton = computed(
   () => getPendingTicketsResource.loading && !hasLoadedOnce.value
 );
 
-function getReasonColorClass(reason: {
-  text: string;
-  seconds_until_due?: number;
-}) {
-  if (reason.text.includes("overdue")) {
-    return "text-ink-red-6";
-  }
-
-  if (
-    reason.seconds_until_due !== undefined &&
-    reason.seconds_until_due !== null
-  ) {
+function getReasonColorClass({ seconds_until_due }: TicketReason) {
+  if (seconds_until_due != null) {
     const oneHour = 3600;
     const twoHours = 7200;
-    if (reason.seconds_until_due <= oneHour) {
+    if (seconds_until_due <= oneHour) {
       return "text-ink-red-6";
     }
-    if (reason.seconds_until_due <= twoHours) {
+    if (seconds_until_due <= twoHours) {
       return "text-ink-orange-5";
     }
   }

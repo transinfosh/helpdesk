@@ -381,7 +381,7 @@ def first_response_node(details: frappe._dict, working_seconds: WorkingSeconds) 
             return {
                 **node,
                 "state": "done",
-                "badge": badge(f"Responded in {fmt(took)}", "green"),
+                "badge": badge(_("Responded in {0}").format(fmt(took)), "green"),
                 "took": took,
                 "target": None,
             }
@@ -405,12 +405,16 @@ def resolution_node(details: frappe._dict, working_seconds: WorkingSeconds) -> d
             return {
                 **node,
                 "state": "done",
-                "badge": badge(f"Resolved in {fmt(took)}", "green"),
+                "badge": badge(_("Resolved in {0}").format(fmt(took)), "green"),
                 "took": took,
                 "target": None,
             }
         return milestone(
-            node, "done", took, took + spare, badge_text=f"{fmt(spare)} to spare"
+            node,
+            "done",
+            took,
+            took + spare,
+            badge_text=_("{0} to spare").format(fmt(spare)),
         )
 
     # Resolved category without a resolution_date means auto-closed
@@ -433,9 +437,9 @@ def milestone(
     badge_text: str | None = None,
 ) -> dict:
     if state == "breach":
-        text, tone = f"Failed by {fmt(failed_by)}", "red"
+        text, tone = _("Failed by {0}").format(fmt(failed_by)), "red"
     else:
-        text, tone = badge_text or f"Fulfilled in {fmt(took)}", "green"
+        text, tone = badge_text or _("Fulfilled in {0}").format(fmt(took)), "green"
     return {
         **node,
         "state": state,
@@ -467,7 +471,7 @@ def pending_milestone(
             **node,
             "state": "breach",
             "eta": due_by,
-            "badge": badge(f"Overdue by {fmt(-remaining)}", "red"),
+            "badge": badge(_("Overdue by {0}").format(fmt(-remaining)), "red"),
             "took": spent,
             "target": target,
         }
@@ -475,7 +479,7 @@ def pending_milestone(
         **node,
         "state": "pending",
         "eta": due_by,
-        "badge": badge(f"Due in {fmt(remaining)}", "gray"),
+        "badge": badge(_("Due in {0}").format(fmt(remaining)), "gray"),
         "took": spent,
         "target": target,
     }
@@ -496,7 +500,7 @@ def hold_node(
         "timestamp": details.on_hold_since if active else None,
         "window": window,
         "took": paused,
-        "badge": badge(f"{fmt(paused)} paused", "amber"),
+        "badge": badge(_("{0} paused").format(fmt(paused)), "amber"),
     }
 
 
@@ -522,9 +526,9 @@ def fmt(seconds: int | None) -> str:
     minutes, days = (seconds // 60) % 60, seconds // 86400
     hours = (seconds // 3600) % 24
     if days:
-        return f"{days}d {hours}h" if hours else f"{days}d"
+        return _("{0}d {1}h").format(days, hours) if hours else _("{0}d").format(days)
     if hours:
-        return f"{hours}h {minutes}m" if minutes else f"{hours}h"
+        return _("{0}h {1}m").format(hours, minutes) if minutes else _("{0}h").format(hours)
     if minutes:
-        return f"{minutes}m"
-    return f"{seconds}s"
+        return _("{0}m").format(minutes)
+    return _("{0}s").format(seconds)

@@ -1,25 +1,13 @@
+import { __ } from "@/translation";
+
 export const getRepetitionText = (repetition: any) => {
-  const parts: string[] = [];
+  if (repetition.all) return __("Every week");
 
-  if (repetition.all) {
-    parts.push("week");
-  } else {
-    if (repetition.first) parts.push("first");
-    if (repetition.second) parts.push("second");
-    if (repetition.third) parts.push("third");
-    if (repetition.fourth) parts.push("fourth");
-    if (repetition.fifth) parts.push("fifth");
-
-    if (parts.length === 0) return "";
-
-    if (parts.length > 1) {
-      const last = parts.pop();
-      parts[parts.length - 1] = `${parts[parts.length - 1]} and ${last}`;
-    }
-
-    parts[0] = parts[0].charAt(0) + parts[0].slice(1);
-    return `Every ${parts.join(", ")} week`;
-  }
-
-  return parts[0] ? `Every ${parts[0]}` : "";
+  return [
+    repetition.first && __("Every first week"),
+    repetition.second && __("Every second week"),
+    repetition.third && __("Every third week"),
+    repetition.fourth && __("Every fourth week"),
+    repetition.fifth && __("Every fifth week"),
+  ].filter(Boolean).join(", ");
 };

@@ -62,7 +62,7 @@
             </div>
             <div class="flex shrink-0 items-center justify-end gap-x-2">
               <Button
-                label="Discard"
+                :label="__('Discard')"
                 @click="
                   () => {
                     newComment = '';

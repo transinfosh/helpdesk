@@ -273,7 +273,7 @@
             class="absolute inset-0 z-10"
             variant="overlay"
             :title="__('No feedback')"
-            :description="__('You haven\'t received any feedback yet')"
+            :description="emptyFeedbackDescription"
             text="md"
           />
         </div>
@@ -309,6 +309,7 @@ import { View } from "@/types";
 import EmptyState from "@/components/EmptyState.vue";
 
 const router = useRouter();
+const emptyFeedbackDescription = computed(() => __("You haven't received any feedback yet"));
 const chartTabs = [
   { label: __("Rating"), value: "rating" },
   { label: __("Feedback"), value: "feedback" },

@@ -48,6 +48,7 @@
 </template>
 
 <script setup lang="ts">
+import { __ } from "@/translation";
 import CommunicationArea from "@/components/CommunicationArea.vue";
 import {
   ActivityIcon,
@@ -60,7 +61,6 @@ import TicketCallActions from "@/components/ticket/TicketCallActions.vue";
 import { useActiveTabManager } from "@/composables/useActiveTabManager";
 import { reloadTicketFeed } from "@/composables/useTicket";
 import { useTelephonyStore } from "@/stores/telephony";
-import { __ } from "@/translation";
 import { TabObject, TicketSymbol } from "@/types";
 import { TabList, TabPanel, TabTrigger, Tabs } from "frappe-ui";
 import { storeToRefs } from "pinia";

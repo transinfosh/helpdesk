@@ -77,7 +77,7 @@
               class="w-full !justify-start !text-ink-gray-5"
               variant="ghost"
               @click="reset(close)"
-              label="Reset Changes"
+              :label="__('Reset Changes')"
             >
               <template #prefix>
                 <ReloadIcon class="h-4" />
@@ -104,15 +104,15 @@
               <FormControl
                 type="text"
                 size="md"
-                label="Label"
+                :label="__('Label')"
                 v-model="column.label"
                 class="sm:w-full w-52"
-                placeholder="First Name"
+                :placeholder="__('First Name')"
               />
               <FormControl
                 type="text"
                 size="md"
-                label="Width"
+                :label="__('Width')"
                 class="sm:w-full w-52"
                 v-model="column.width"
                 placeholder="10rem"
@@ -123,13 +123,13 @@
             <div class="flex w-full gap-2 border-t pt-2">
               <Button
                 variant="subtle"
-                label="Cancel"
+                :label="__('Cancel')"
                 class="w-full flex-1"
                 @click="cancelUpdate"
               />
               <Button
                 variant="solid"
-                label="Update"
+                :label="__('Update')"
                 class="w-full flex-1"
                 @click="updateColumn(column)"
               />
@@ -205,23 +205,23 @@ const rows = computed({
 });
 
 const fields = computed(() => {
-  let allFields = list.data?.fields;
-  if (!allFields) return [];
-  if (columns.value === "") return allFields;
-  return allFields.filter((field) => {
-    return !columns.value.find((column) => column.key === field.value);
-  });
+  return (list.data?.fields || [])
+    .filter((field) =>
+      columns.value === "" ||
+      !columns.value.some((column) => column.key === field.value)
+    )
+    .map((field) => ({ ...field, label: __(field.label) }));
 });
 
 function addColumn(c) {
-  // Combobox normalisation overwrites the option's `type` with "option", so
-  // read the real fieldtype back from the source list.
-  const type = list.data?.fields?.find((f) => f.value === c.value)?.type;
+  // Save the field's source type and label independently of the displayed option.
+  const field = list.data?.fields?.find((f) => f.value === c.value);
+  const type = field?.type;
   let align = ["Float", "Int", "Percent", "Currency"].includes(type)
     ? "right"
     : "left";
   let _column = {
-    label: c.label,
+    label: field?.label ?? c.label,
     type,
     key: c.value,
     width: "10rem",

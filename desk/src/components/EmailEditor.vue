@@ -191,7 +191,7 @@
             <EditorTableMenu />
           </div>
           <div class="flex shrink-0 items-center justify-end gap-x-2">
-            <Button label="Discard" @click="handleDiscard" />
+            <Button :label="__('Discard')" @click="handleDiscard" />
             <!-- A disabled button fires no pointer events, so the span
                  carries the hover for the tooltip -->
             <Tooltip
@@ -533,7 +533,7 @@ function submitMail() {
     !bccEmailsClone.value.length
   ) {
     toast.warning(
-      "Email has no recipients. Please add at least one recipient (To, Cc, or Bcc) before sending."
+      __("Email has no recipients. Please add at least one recipient (To, Cc, or Bcc) before sending.")
     );
     return false;
   }

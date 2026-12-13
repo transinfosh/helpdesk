@@ -125,15 +125,15 @@ const emit = defineEmits<{ "update:modelValue": [theme: ColorScheme] }>();
 
 const { colorScheme, setColorScheme } = useColorScheme();
 
-const themeOptions: {
+const themeOptions = computed<{
   value: ColorScheme;
   label: string;
   panes: Pane[];
   bars: boolean;
-}[] = [
+}[]>(() => [
   {
     value: "light",
-    label: "Light",
+    label: __("Light"),
     bars: true,
     panes: [
       {
@@ -145,7 +145,7 @@ const themeOptions: {
   },
   {
     value: "dark",
-    label: "Dark",
+    label: __("Dark"),
     bars: true,
     panes: [
       {
@@ -157,7 +157,7 @@ const themeOptions: {
   },
   {
     value: "system",
-    label: "System",
+    label: __("System"),
     bars: false,
     panes: [
       {
@@ -174,7 +174,7 @@ const themeOptions: {
       },
     ],
   },
-];
+]);
 
 const logoIsImage = computed(
   () => typeof props.logo === "string" && props.logo.length > 0

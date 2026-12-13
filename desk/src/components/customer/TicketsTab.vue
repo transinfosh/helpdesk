@@ -112,7 +112,7 @@
                 v-if="!isMobileView"
                 class="flex min-w-0 items-center gap-1.5"
               >
-                <span>{{ ticket.priority }}</span>
+                <span>{{ __(ticket.priority) }}</span>
               </div>
 
               <!-- First Response -->

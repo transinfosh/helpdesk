@@ -2,14 +2,16 @@
   <div class="flex gap-5 w-full">
     <FormControl
       type="combobox"
-      label="Default ticket status"
+      :label="__('Default ticket status')"
+      :placeholder="__('Select option')"
       :options="openStatuses"
       class="flex-1"
       v-model="slaData.default_ticket_status"
     />
     <FormControl
       type="combobox"
-      label="Ticket reopen status"
+      :label="__('Ticket reopen status')"
+      :placeholder="__('Select option')"
       :options="openStatuses"
       class="flex-1"
       v-model="slaData.reopen_ticket_status"
@@ -21,6 +23,7 @@
 import { computed, ComputedRef } from "vue";
 import { slaData } from "@/stores/sla";
 import { useTicketStatusStore } from "@/stores/ticketStatus";
+import { __ } from "@/translation";
 import { HDTicketStatus } from "@/types/doctypes";
 
 const { statuses } = useTicketStatusStore();
@@ -31,7 +34,7 @@ const openStatuses: ComputedRef<HDTicketStatus[]> = computed(() => {
       ?.filter((s: HDTicketStatus) => s.category === "Open")
       ?.map((s: HDTicketStatus) => {
         return {
-          label: s.label_agent,
+          label: __(s.label_agent),
           value: s.label_agent,
         };
       }) || []

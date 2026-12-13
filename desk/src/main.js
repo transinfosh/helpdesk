@@ -2,6 +2,7 @@ import { createApp, h } from "vue";
 import {
   Badge,
   Button,
+  dayjs,
   Dialog,
   ErrorMessage,
   FormControl,
@@ -12,6 +13,7 @@ import {
   toast,
   Tooltip,
 } from "frappe-ui";
+import "dayjs/esm/locale/zh-cn";
 import { createPinia } from "pinia";
 import App from "./App.vue";
 import { spritePlugin } from "frappe-ui/experimental";
@@ -78,7 +80,17 @@ for (const c in globalComponents) {
 
 app.config.globalProperties.$dialog = createDialog;
 
-let socket;
+function mountApp() {
+  const language = window.lang || document.documentElement.lang || "";
+  if (language.toLowerCase().startsWith("zh")) dayjs.locale("zh-cn");
+
+  socket = initSocket();
+  app.config.globalProperties.$socket = socket;
+  // The router decides the first page as it is installed, so it waits for the boot values.
+  app.use(router);
+  app.mount("#app");
+}
+
 if (import.meta.env.DEV) {
   frappeRequest({
     url: "/api/method/helpdesk.www.helpdesk.index.get_context_for_dev",
@@ -88,15 +100,8 @@ if (import.meta.env.DEV) {
     }
     if (window.dir) document.documentElement.dir = window.dir;
     if (window.lang) document.documentElement.lang = window.lang;
-    socket = initSocket();
-    app.config.globalProperties.$socket = socket;
-    // The router decides the first page as it is installed, so it waits for the boot values.
-    app.use(router);
-    app.mount("#app");
+    mountApp();
   });
 } else {
-  app.use(router);
-  socket = initSocket();
-  app.config.globalProperties.$socket = socket;
-  app.mount("#app");
+  mountApp();
 }

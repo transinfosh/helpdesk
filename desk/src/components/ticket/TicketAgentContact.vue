@@ -8,7 +8,7 @@
         </div>
       </Tooltip>
       <div class="flex gap-1.5">
-        <Tooltip :text="`Call ${contact.name}`" v-if="isCallingEnabled">
+        <Tooltip :text="__('Call {0}', contact.name)" v-if="isCallingEnabled">
           <Button @click="callContact">
             <template #icon>
               <PhoneIcon class="size-4" />
@@ -37,7 +37,7 @@
               }
             "
           >
-            <Tooltip text="Show Contact Tickets">
+            <Tooltip :text="__('Show Contact Tickets')">
               <TicketIcon class="h-4 w-4" />
             </Tooltip>
           </Button>

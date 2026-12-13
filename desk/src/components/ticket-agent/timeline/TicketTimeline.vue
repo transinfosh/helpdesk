@@ -1,5 +1,7 @@
 <template>
-  <div class="relative flex min-h-0 flex-1 flex-col">
+  <div class="relative flex min-h-0 flex-1 flex-col [--timeline-email-max-height:none] [--timeline-email-image-preview:1]"
+    @timeline:image-preview="lightbox.fromFrameEvent"
+    @load.capture="lightbox.onFrameworkFrameLoad">
     <!-- floats over the feed, so pins coming and going never move the rows -->
     <PinnedCommentsBar
       class="absolute inset-x-0 top-0 z-10"
@@ -29,6 +31,10 @@
         <!-- reuse the framework row, bolding tag names alongside the actor -->
         <template #item-log="{ activity }">
           <LogItem :activity="formatTagActivity(activity)" />
+        </template>
+
+        <template #item-version="{ activity }">
+          <VersionItem :activity="translateStatusChange(activity)" />
         </template>
 
         <template #item-comment="{ activity }">
@@ -68,6 +74,11 @@
                 />
               </Dropdown>
             </template>
+            <template #footer>
+              <div v-if="activity.data.attachments?.length" class="mt-2 flex flex-wrap gap-2">
+                <ImageAttachmentChips :files="activity.data.attachments" />
+              </div>
+            </template>
           </EmailItem>
         </template>
 
@@ -83,6 +94,7 @@
         </template>
       </ActivityTimeline>
     </TimelineContainer>
+    <ImageLightbox :lightbox="lightbox" />
   </div>
   <TicketSplitModal
     :modelValue="Boolean(splitCommunication)"
@@ -144,18 +156,22 @@ import { useUserStore } from "@/stores/user";
 import { __ } from "@/translation";
 import { TicketSymbol } from "@/types";
 import { copyActivityLink } from "@/utils";
+import { ImageAttachmentChips, ImageLightbox, provideImageLightbox } from "@helpdesk/shared/image-lightbox";
 import { plainTextToHtml } from "@helpdesk/shared/utils";
 import {
   ActivityTimeline,
   EmailItem,
   LogItem,
   TimelineContainer,
+  VersionItem,
   useActivityTimeline,
   type Activity,
   type CommentActivity,
   type CustomActivity,
   type EmailActivity,
   type LogActivity,
+  type VersionActivity,
+  type VersionChange,
 } from "@framework/ui/ActivityTimeline";
 import { Button, Dropdown, call } from "frappe-ui";
 import {
@@ -181,6 +197,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ "email:reply": [payload: object] }>();
 
+const lightbox = provideImageLightbox();
 const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
@@ -346,6 +363,30 @@ function formatTagActivity(activity: LogActivity): LogActivity {
       ...activity.data,
       text: prefix + action,
       assignees: [...(activity.data.assignees ?? []), ...names],
+    },
+  };
+}
+
+function translateStatusChange(activity: VersionActivity): VersionActivity {
+  function translateChange(change: VersionChange): VersionChange {
+    if (change.type !== "diff" || change.fieldname !== "status") return change;
+    return {
+      ...change,
+      from: change.from && __(change.from),
+      to: __(change.to),
+      history: change.history?.map((entry) => ({
+        ...entry,
+        from: __(entry.from),
+        to: __(entry.to),
+      })),
+    };
+  }
+
+  return {
+    ...activity,
+    data: {
+      ...translateChange(activity.data),
+      group: activity.data.group?.map(translateChange),
     },
   };
 }

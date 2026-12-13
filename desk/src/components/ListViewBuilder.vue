@@ -740,7 +740,7 @@ function handleFieldClick(e: MouseEvent, column, row, item) {
   e.preventDefault();
 
   if (column.key === "status" && options.value.doctype === "HD Ticket") {
-    item = getStatus(item)?.label_agent;
+    item = getStatus(item)?.label_agent || item;
   }
 
   if (column.type === "MultipleAvatar") {
@@ -873,6 +873,7 @@ function groupCellText(
 ): string {
   const raw = row[column.key];
   if (column.options === "User" && raw) return getUser(String(raw)).full_name;
+  if (options.value.doctype === "HD Ticket" && column.key === "status") return __(value);
   return value;
 }
 

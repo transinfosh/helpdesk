@@ -1,9 +1,10 @@
 <template>
   <div>
     <div
+      :style="clipped ? { maxHeight: `${COLLAPSED_HEIGHT}px` } : undefined"
       :class="
         clipped &&
-        'max-h-[600px] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_calc(100%-48px),transparent)]'
+        'overflow-hidden [mask-image:linear-gradient(to_bottom,#000_calc(100%-48px),transparent)]'
       "
     >
       <iframe
@@ -28,6 +29,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { __ } from "@helpdesk/shared/translation";
+import { bindInlineImages, injectImageLightbox } from "@helpdesk/shared/image-lightbox";
 import {
   applyCssToIframe,
   stripEmailColors,
@@ -45,10 +47,11 @@ const props = withDefaults(defineProps<{ content?: string }>(), {
 });
 
 const frame = ref<HTMLIFrameElement | null>(null);
-// Long emails are cut at 600px until the reader asks for the rest.
+const lightbox = injectImageLightbox();
+const COLLAPSED_HEIGHT = 1200;
 const height = ref(0);
 const expanded = ref(false);
-const clipped = computed(() => !expanded.value && height.value > 600);
+const clipped = computed(() => !expanded.value && height.value > COLLAPSED_HEIGHT);
 
 const body = computed(() =>
   collapseQuotes(stripEmailColors(props.content || ""))
@@ -58,7 +61,6 @@ function collapseQuotes(html: string) {
   const doc = new DOMParser().parseFromString(html, "text/html");
   stripActiveContent(doc);
   trimEmptyEdges(doc);
-  linkImages(doc);
   const selector = QUOTE_SELECTORS.find((s) => doc.querySelector(s));
   if (!selector) return doc.body.innerHTML;
 
@@ -84,17 +86,6 @@ function stripActiveContent(doc: Document) {
       if (name.startsWith("on") || SCRIPT_URL.test(url))
         element.removeAttribute(attribute.name);
     }
-  });
-}
-
-// Images are capped in height; the link opens one at full size.
-function linkImages(doc: Document) {
-  doc.querySelectorAll("img[src]").forEach((image) => {
-    if (image.closest("a")) return;
-    const link = doc.createElement("a");
-    link.href = image.getAttribute("src")!;
-    image.replaceWith(link);
-    link.appendChild(image);
   });
 }
 
@@ -173,7 +164,8 @@ const srcdoc = computed(
   .email-content pre { background: var(--surface-gray-3); color: var(--ink-gray-8); }
   .email-content table { display: block; max-width: 100%; overflow-x: auto; }
   .email-content :is(th, td) { padding: 4px 12px; }
-  .email-content img { max-height: 360px; width: auto; height: auto; object-fit: contain; }</style>
+  .email-content img { max-height: 360px; width: auto; height: auto; object-fit: contain; }
+  .email-content img[role="button"] { cursor: zoom-in; }</style>
   </head><body class="m-0">
   <div class="email-content prose prose-sm max-w-none break-words prose-img:m-0 prose-img:border-0">${body.value}</div>
   </body></html>`
@@ -181,6 +173,7 @@ const srcdoc = computed(
 
 let observer: ResizeObserver | null = null;
 let lastWidth = 0;
+let unbindImages: (() => void) | undefined;
 
 watch(
   frame,
@@ -189,6 +182,9 @@ watch(
     element.onload = () => {
       applyCssToIframe(element, () => resize(element));
       resize(element);
+      unbindImages?.();
+      const content = element.contentDocument?.querySelector(".email-content");
+      if (content) unbindImages = bindInlineImages(content, lightbox.open);
     };
     // Re-measure on width change, or rewrapped text clips.
     observer?.disconnect();
@@ -203,7 +199,10 @@ watch(
   { immediate: true }
 );
 
-onBeforeUnmount(() => observer?.disconnect());
+onBeforeUnmount(() => {
+  observer?.disconnect();
+  unbindImages?.();
+});
 
 watch(
   srcdoc,

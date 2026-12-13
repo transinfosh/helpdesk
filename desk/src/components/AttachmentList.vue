@@ -5,6 +5,7 @@
       :key="attachment.file_url"
       :label="attachment.file_name"
       :url="attachment.file_url"
+      @preview-image="lightbox.fromAttachment(attachments, attachment, $event)"
     >
       <template #suffix>
         <LucideX
@@ -13,11 +14,13 @@
         />
       </template>
     </AttachmentItem>
+    <ImageLightbox :lightbox="lightbox" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { AttachmentItem } from "@/components";
+import { ImageLightbox, useImageLightbox } from "@helpdesk/shared/image-lightbox";
 import LucideX from "~icons/lucide/x";
 
 interface Attachment {
@@ -29,5 +32,6 @@ withDefaults(defineProps<{ attachments?: Attachment[] }>(), {
   attachments: () => [],
 });
 
+const lightbox = useImageLightbox();
 const emit = defineEmits<{ remove: [attachment: Attachment] }>();
 </script>

@@ -260,6 +260,7 @@
 <script setup lang="ts">
 import SelectDropdown from "@/components/SelectDropdown.vue";
 import { useTicketStatusStore } from "@/stores/ticketStatus";
+import { __ } from "@/translation";
 import { HDSettingsSymbol } from "@/types";
 import { HDTicketStatus } from "@/types/doctypes";
 import {
@@ -325,7 +326,7 @@ const autoUpdateTicketStatusList = computed(() => {
   return (
     statuses.data?.map((s: HDTicketStatus) => {
       return {
-        label: s.label_agent,
+        label: __(s.label_agent),
         value: s.label_agent,
       };
     }) || []
@@ -341,7 +342,7 @@ const autoCloseTicketStatusList = computed(() => {
       )
       ?.map((s: HDTicketStatus) => {
         return {
-          label: s.label_agent,
+          label: __(s.label_agent),
           value: s.label_agent,
         };
       }) || []

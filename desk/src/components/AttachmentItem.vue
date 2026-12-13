@@ -1,11 +1,11 @@
 <template>
   <span>
-    <a :href="preview ? undefined : url" target="_blank">
+    <a :href="preview || isImage ? undefined : url" target="_blank">
       <Button
         :label="label"
         theme="gray"
         variant="outline"
-        @click="toggleDialog()"
+        @click="openPreview($event)"
       >
         <template #prefix>
           <LucidePaperclip class="h-4 w-4" />
@@ -15,7 +15,7 @@
         </template>
       </Button>
     </a>
-    <Dialog v-model:open="showDialog" :title="label" size="4xl">
+    <Dialog v-if="preview" v-model:open="showDialog" :title="label" size="4xl">
       <template #default>
         <div
           v-if="preview === 'text'"
@@ -23,11 +23,6 @@
         >
           {{ content }}
         </div>
-        <img
-          v-if="preview === 'image'"
-          :src="url"
-          class="m-auto rounded-4 border"
-        />
         <video
           v-if="preview === 'video'"
           :src="url"
@@ -40,6 +35,7 @@
 </template>
 
 <script setup lang="ts">
+import { isImageAttachment } from "@helpdesk/shared/image-lightbox";
 import { Button, Dialog } from "frappe-ui";
 import { getType as getMime } from "mime";
 import { ref } from "vue";
@@ -56,18 +52,9 @@ const props = withDefaults(defineProps<P>(), {
 
 // browsers render only some image/video mimes (.dwg is image/vnd.dwg, .avi is
 // video/x-msvideo) — anything absent here becomes a download link like pdf
-type Preview = "image" | "video" | "text";
+type Preview = "video" | "text";
 
 const PREVIEWS: Record<string, Preview> = {
-  "image/png": "image",
-  "image/jpeg": "image",
-  "image/gif": "image",
-  "image/webp": "image",
-  "image/svg+xml": "image",
-  "image/avif": "image",
-  "image/bmp": "image",
-  "image/apng": "image",
-  "image/vnd.microsoft.icon": "image",
   "video/mp4": "video",
   "video/webm": "video",
   "video/ogg": "video",
@@ -75,12 +62,18 @@ const PREVIEWS: Record<string, Preview> = {
   "text/plain": "text",
 };
 
+const emit = defineEmits<{ "preview-image": [event: MouseEvent] }>();
+const isImage = isImageAttachment({ file_name: props.label, file_url: props.url });
 const showDialog = ref(false);
 const mimeType = getMime(props.label) || "";
 const preview = props.url ? PREVIEWS[mimeType] : undefined;
 const content = ref("");
 
-function toggleDialog() {
+function openPreview(event: MouseEvent) {
+  if (isImage) {
+    emit("preview-image", event);
+    return;
+  }
   if (!preview) return;
   if (preview === "text") {
     fetch(props.url).then((res) => res.text().then((t) => (content.value = t)));

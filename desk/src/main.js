@@ -84,7 +84,7 @@ function mountApp() {
   const language = window.lang || document.documentElement.lang || "";
   if (language.toLowerCase().startsWith("zh")) dayjs.locale("zh-cn");
 
-  socket = initSocket();
+  const socket = initSocket();
   app.config.globalProperties.$socket = socket;
   // The router decides the first page as it is installed, so it waits for the boot values.
   app.use(router);
